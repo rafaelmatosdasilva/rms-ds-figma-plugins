@@ -557,14 +557,14 @@
   },
   "docs": {
     "auto": true,
-    "_note": "The style guide (styleguide.out) is checked by the style guide check; the hand-written page that was listed here is gone."
+    "_note": "The control center (controlCenter.out) is checked by the control center check; the hand-written page that was listed here is gone."
   },
-  "_systemScripts_note": "The system's own script: the style guide runs it, so its components behave as in a product (the sliding pill, tooltips, toasts).",
+  "_systemScripts_note": "The system's own script: the control center runs it, so its components behave as in a product (the sliding pill, tooltips, toasts).",
   "systemScripts": [
     "packages/ui/src/ui-shared.js"
   ],
-  "styleguide": {
-    "out": "apps/style-guide/index.html",
+  "controlCenter": {
+    "out": "apps/control-center/index.html",
     "iconSource": "../rms-figma-impact-atlas/ui.html",
     "plugins": [
       {

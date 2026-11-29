@@ -1,7 +1,7 @@
 name: control center
 
 # Publishes the design system's living control center on GitHub Pages, so anyone can see it without the Figma file.
-# rms-design-system-engine builds it (--styleguide) from what is committed here: the theme, the shared UI, the Figma
+# rms-design-system-engine builds it (--control-center) from what is committed here: the theme, the shared UI, the Figma
 # snapshots and the contracts. The products are checked out beside this repository, as the engine expects
 # (ds-config.json, pluginDirs), and products.json gives the links to each one. The engine builds a local page and knows
 # nothing about Pages; publishing is this workflow's job only. The page must pass the engine's control center check
@@ -101,11 +101,11 @@ jobs:
           for f in differences.json census.json a11y.json; do
             curl -fsSL "${{ steps.pages.outputs.base_url }}/data/$f" -o ".design-system-engine-out/$f" 2>/dev/null && cp ".design-system-engine-out/$f" ../site/data/ || rm -f ".design-system-engine-out/$f"
           done
-          node ../engine/audit.mjs --styleguide --no-a11y-bake
-          node ../engine/audit.mjs --styleguide-check apps/style-guide/index.html
-          node ../engine/styleguide-files.mjs apps/style-guide/index.html ../site   # the page and the files it links beside it
+          node ../engine/audit.mjs --control-center --no-a11y-bake
+          node ../engine/audit.mjs --control-center-check apps/control-center/index.html
+          node ../engine/control-center-files.mjs apps/control-center/index.html ../site   # the page and the files it links beside it
           { echo "quick"; echo "${{ needs.changed.outputs.sources }}" | base64 -d; } > ../site/sources.txt
-          cp docs/style-guide-*-preview.png ../site/   # the engine README's pictures, served from this page
+          cp docs/control-center-*-preview.png ../site/   # the engine README's pictures, served from this page
       - uses: actions/upload-pages-artifact@v3
         with:
           name: quick-pages
@@ -149,7 +149,7 @@ jobs:
       # first build leaves out the accessibility tried in a browser (--no-a11y-bake); the second one keeps it in the page.
       - name: Build the control center the audit measures on
         working-directory: rms-ds-figma-plugins
-        run: node ../engine/audit.mjs --styleguide --no-a11y-bake
+        run: node ../engine/audit.mjs --control-center --no-a11y-bake
       - name: Audit against Figma (writes the differences the page shows; a failing audit still publishes)
         working-directory: rms-ds-figma-plugins
         run: node ../engine/audit.mjs || true
@@ -162,14 +162,14 @@ jobs:
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
         run: |
-          node ../engine/audit.mjs --styleguide
-          node ../engine/audit.mjs --styleguide-check apps/style-guide/index.html
-          node ../engine/styleguide-files.mjs apps/style-guide/index.html ../site   # the page and the files it links beside it
+          node ../engine/audit.mjs --control-center
+          node ../engine/audit.mjs --control-center-check apps/control-center/index.html
+          node ../engine/control-center-files.mjs apps/control-center/index.html ../site   # the page and the files it links beside it
           cp .design-system-engine-out/differences.md ../site/differences.md 2>/dev/null || true
           mkdir -p ../site/data   # this audit's results, for the next build's first page
           for f in differences.json census.json a11y.json; do cp ".design-system-engine-out/$f" ../site/data/ 2>/dev/null || true; done
           echo "${{ needs.changed.outputs.sources }}" | base64 -d > ../site/sources.txt
-          cp docs/style-guide-*-preview.png ../site/   # the engine README's pictures, served from this page
+          cp docs/control-center-*-preview.png ../site/   # the engine README's pictures, served from this page
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
