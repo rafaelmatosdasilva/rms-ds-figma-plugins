@@ -19,6 +19,6 @@ design-system-engine-baseline.json
 .parity-out/
 packages/ui/src/design-intent.json
 packages/ui/src/design-intent.src.md
-apps/style-guide/index.html
+apps/control-center/index.html
 component-prop-result.json
 drafts/
