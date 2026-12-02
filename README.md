@@ -5,7 +5,7 @@
 
 The design system behind my Figma plugins, and the index of everything built with it.
 
-**[See the living control center](https://rafaelmatosdasilva.github.io/rms-ds-figma-plugins/)**: every token and component of the system, in light and dark.
+**[See the living control center](https://rafaelmatosdasilva.github.io/rms-design-system-engine-demo/)**: every token and component of the system, in light and dark.
 
 Each product lives in its own repository, with its own releases, issues and history. Click **Watch → Custom →
 Releases** on a product's repository to be notified about its new versions.
@@ -72,16 +72,16 @@ The source of the system is a Figma file, kept private.
 
 ### The control center
 
-The [living control center](https://rafaelmatosdasilva.github.io/rms-ds-figma-plugins/) is built from this repository by
+The [living control center](https://rafaelmatosdasilva.github.io/rms-design-system-engine-demo/) is built from this repository by
 [rms-design-system-engine](https://github.com/rafaelmatosdasilva/rms-design-system-engine) and published on GitHub Pages
-by the `control center` workflow, on its own: on every commit to the system, at once when the engine changes (the engine
-starts it), and within ten minutes after a product changes (a run every ten minutes builds only when one of them has a
-commit the page was not built from). Each build publishes twice: about two minutes in, the page from the new commits
-with the last audit's results, then, about six minutes in, the page with this audit's results and every variant tried
-in a browser. The page opens its newest copy even where GitHub Pages still caches the older one. It shows only what Figma and the code
+by [rms-design-system-engine-demo](https://github.com/rafaelmatosdasilva/rms-design-system-engine-demo), on its own:
+within ten minutes of a commit to this system, to the engine or to a product. Each build publishes twice: about two
+minutes in, the page from the new commits with the last audit's results, then, about six minutes in, the page with
+this audit's results and every variant tried in a browser. The demo adds two themes of its own (Blue and Orange) to its
+build's copy, never to this repository. It shows only what Figma and the code
 agree on, with a link to this repository in its sidebar. Nothing in it is written by hand: to
 change it, change the system. Its look is the system's own (its tokens, its text styles, its segmented control and
-text field), each component says which products use it and what still differs from Figma, and the workflow publishes
+text field), each component says which products use it and what still differs from Figma, and the demo publishes
 it only when the engine's control center check passes. With the `FIGMA_TOKEN` repository secret set (a Figma personal
 access token that can read the file), each component's Figma image of every variant appears beside the code.
 
@@ -116,7 +116,7 @@ rms-design-system-engine
 Refreshing the snapshots needs the Figma file, so only its owner does it (`rms-design-system-engine --recipe refresh-figma`).
 
 Every full check writes the differences between Figma and the code in one list, `.design-system-engine-out/differences.md`;
-the published control center carries [the latest one](https://rafaelmatosdasilva.github.io/rms-ds-figma-plugins/differences.md).
+the published control center carries [the latest one](https://rafaelmatosdasilva.github.io/rms-design-system-engine-demo/differences.md).
 
 ## Contact
 
