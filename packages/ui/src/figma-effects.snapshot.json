@@ -1,5 +1,5 @@
 {
- "_updated": "2026-11-23T08:45:59.738Z",
+ "_updated": "2026-12-07T15:51:04.483Z",
  "_note": "Each component's effects, gradient and image fills, Clip content, blend mode and opacity, read from Figma (effects-parity.mjs EFFECTS_CAPTURE_JS).",
  "components": {
   "toast": {},
@@ -75,10 +75,71 @@
        "colorVar": null
       }
      ]
+    },
+    "Slot": {
+     "parts": {
+      "loader": {
+       "effects": [
+        {
+         "type": "DROP_SHADOW",
+         "color": {
+          "r": 33,
+          "g": 33,
+          "b": 33,
+          "a": 1
+         },
+         "x": 0,
+         "y": 3,
+         "radius": 12,
+         "spread": 0,
+         "colorVar": "loader/shadow/color"
+        }
+       ],
+       "clips": true
+      }
+     }
     }
    }
   },
   "overflow": {
+   "clips": true
+  },
+  "modal": {
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "color": {
+      "r": 33,
+      "g": 33,
+      "b": 33,
+      "a": 1
+     },
+     "x": 0,
+     "y": 3,
+     "radius": 12,
+     "spread": 0,
+     "colorVar": "modal/shadow/color"
+    }
+   ],
+   "clips": true
+  },
+  "loader": {
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "color": {
+      "r": 33,
+      "g": 33,
+      "b": 33,
+      "a": 1
+     },
+     "x": 0,
+     "y": 3,
+     "radius": 12,
+     "spread": 0,
+     "colorVar": "loader/shadow/color"
+    }
+   ],
    "clips": true
   },
   "highlight": {

@@ -1,9 +1,11 @@
 {
-  "_updated": "2026-10-20T09:31:22.269Z",
+  "_updated": "2026-12-07T16:32:59.088Z",
   "_modeOrder": {
     "Sizing": [
-      "desktop",
-      "phone"
+      "phone",
+      "tablet",
+      "laptop",
+      "desktop"
     ],
     "color": [
       "dark",
@@ -69,13 +71,13 @@
       "loader/title/color": "#0a0a0a",
       "loader/description/color": "#595959",
       "loader/background/color": "#ffffff",
+      "loader/shadow/color": "#d6d6d6",
       "listItem/icon/color": "#828282",
       "listItem/title/color": "#0a0a0a",
       "input/value/filled/color": "#0a0a0a",
       "input/value/empty/color": "#595959",
       "input/background/filled/color": "#f7f7f7",
       "input/border/default/color": "#828282",
-      "modal/background/color": "#ffffff",
       "modal/title/color": "#0a0a0a",
       "node/background/idle/color": "#f7f7f7",
       "node/background/hover/color": "#f7f7f7",
@@ -168,9 +170,11 @@
       "input/border/focus/color": "#0a0a0a",
       "input/border/disabled/color": "#e8e8e8",
       "modal/icon/color": "#0a0a0a",
+      "modal/background/color": "#ffffff",
       "semantic/surface/elevationMedium/color": "#f7f7f7",
       "semantic/surface/elevationLow/color": "#e8e8e8",
-      "panel/background/secondary/color": "#e8e8e8"
+      "panel/background/secondary/color": "#e8e8e8",
+      "modal/shadow/color": "#d6d6d6"
     },
     "dark": {
       "semantic/surface/elevationHigh/color": "#2c2c2c",
@@ -229,13 +233,13 @@
       "loader/title/color": "#f5f5f5",
       "loader/description/color": "#878787",
       "loader/background/color": "#1c1c1c",
+      "loader/shadow/color": "#212121",
       "listItem/icon/color": "#878787",
       "listItem/title/color": "#f5f5f5",
       "input/value/filled/color": "#f5f5f5",
       "input/value/empty/color": "#bfbfbf",
       "input/background/filled/color": "#2b2b2b",
       "input/border/default/color": "#878787",
-      "modal/background/color": "#1c1c1c",
       "modal/title/color": "#f5f5f5",
       "node/background/idle/color": "#2b2b2b",
       "node/background/hover/color": "#2b2b2b",
@@ -328,15 +332,17 @@
       "input/border/focus/color": "#f5f5f5",
       "input/border/disabled/color": "#2b2b2b",
       "modal/icon/color": "#f5f5f5",
+      "modal/background/color": "#1c1c1c",
       "semantic/surface/elevationMedium/color": "#212121",
       "semantic/surface/elevationLow/color": "#1c1c1c",
-      "panel/background/secondary/color": "#1c1c1c"
+      "panel/background/secondary/color": "#1c1c1c",
+      "modal/shadow/color": "#212121"
     }
   },
   "sizing": {
-    "viewport/min-width": "1680px",
-    "gap/xxxl": "32px",
-    "gap/xxl": "24px",
+    "viewport/min-width": "360px",
+    "gap/xxxl": "24px",
+    "gap/xxl": "20px",
     "radii/input": "24px",
     "radii/button": "24px",
     "radii/swatch": "24px",
@@ -345,13 +351,13 @@
     "radii/tooltip": "8px",
     "radii/toast": "24px",
     "radii/checkbox": "4px",
-    "gap/xl": "16px",
     "general/min-height": "60px",
-    "gap/l": "12px",
-    "padding/xl": "24px",
-    "gap/m": "8px",
+    "gap/xl": "12px",
+    "gap/l": "8px",
+    "gap/m": "4px",
+    "padding/xl": "20px",
     "padding/l": "16px",
-    "gap/s": "4px",
+    "gap/s": "3px",
     "gap/xs": "2px",
     "padding/m": "12px",
     "general/thickness": "1.5px",
@@ -362,20 +368,48 @@
     "icon/xsmall": "1.2px",
     "icon/small": "1.5px",
     "icon/large": "2px",
-    "button/min-height": "24px",
+    "button/min-height": "32px",
     "dividerSection/height": "6px",
+    "typography/xxl/font-size": "17px",
+    "typography/xxl/line-height": "19px",
+    "typography/xl/font-size": "15px",
+    "typography/xl/line-height": "18px",
     "typography/l/font-size": "13px",
     "typography/l/line-height": "17px",
     "typography/m/font-size": "11px",
     "typography/m/line-height": "16px",
     "typography/s/font-size": "10px",
-    "typography/s/line-height": "15px"
+    "typography/s/line-height": "15px",
+    "typography/xs/font-size": "9px",
+    "typography/xs/line-height": "13px"
   },
   "typography": {
-    "l": {
-      "size": "13px",
+    "xxl": {
+      "size": "19px",
       "weight": "600",
-      "lh": "17px",
+      "lh": "22px",
+      "family": "inter",
+      "vars": {
+        "size": "typography/xxl/font-size",
+        "lh": "typography/xxl/line-height",
+        "family": "font-family"
+      }
+    },
+    "xl": {
+      "size": "16px",
+      "weight": "600",
+      "lh": "19px",
+      "family": "inter",
+      "vars": {
+        "size": "typography/xl/font-size",
+        "lh": "typography/xl/line-height",
+        "family": "font-family"
+      }
+    },
+    "l": {
+      "size": "14px",
+      "weight": "600",
+      "lh": "18px",
       "family": "inter",
       "vars": {
         "size": "typography/l/font-size",
@@ -384,9 +418,9 @@
       }
     },
     "m": {
-      "size": "11px",
+      "size": "12px",
       "weight": "600",
-      "lh": "16px",
+      "lh": "17px",
       "family": "inter",
       "vars": {
         "size": "typography/m/font-size",
@@ -395,13 +429,24 @@
       }
     },
     "s": {
-      "size": "10px",
+      "size": "11px",
       "weight": "700",
-      "lh": "15px",
+      "lh": "16px",
       "family": "inter",
       "vars": {
         "size": "typography/s/font-size",
         "lh": "typography/s/line-height",
+        "family": "font-family"
+      }
+    },
+    "xs": {
+      "size": "10px",
+      "weight": "700",
+      "lh": "14px",
+      "family": "inter",
+      "vars": {
+        "size": "typography/xs/font-size",
+        "lh": "typography/xs/line-height",
         "family": "font-family"
       }
     }
@@ -601,6 +646,9 @@
       "loader/background/color": [
         "primitives/Neutral 1000"
       ],
+      "loader/shadow/color": [
+        "primitives/Neutral 700"
+      ],
       "listItem/icon/color": [
         "primitives/Neutral 500"
       ],
@@ -618,9 +666,6 @@
       ],
       "input/border/default/color": [
         "primitives/Neutral 500"
-      ],
-      "modal/background/color": [
-        "primitives/Neutral 1000"
       ],
       "modal/title/color": [
         "primitives/Neutral 100"
@@ -915,6 +960,9 @@
       "modal/icon/color": [
         "primitives/Neutral 100"
       ],
+      "modal/background/color": [
+        "primitives/Neutral 1000"
+      ],
       "semantic/surface/elevationMedium/color": [
         "primitives/Neutral 900"
       ],
@@ -924,6 +972,9 @@
       "panel/background/secondary/color": [
         "semantic/surface/elevationLow/color",
         "primitives/Neutral 800"
+      ],
+      "modal/shadow/color": [
+        "primitives/Neutral 700"
       ]
     },
     "dark": {
@@ -1114,6 +1165,9 @@
       "loader/background/color": [
         "primitives/Neutral 1000"
       ],
+      "loader/shadow/color": [
+        "primitives/Neutral 900"
+      ],
       "listItem/icon/color": [
         "primitives/Neutral 400"
       ],
@@ -1131,9 +1185,6 @@
       ],
       "input/border/default/color": [
         "primitives/Neutral 400"
-      ],
-      "modal/background/color": [
-        "primitives/Neutral 1000"
       ],
       "modal/title/color": [
         "primitives/Neutral 100"
@@ -1429,6 +1480,9 @@
       "modal/icon/color": [
         "primitives/Neutral 100"
       ],
+      "modal/background/color": [
+        "primitives/Neutral 1000"
+      ],
       "semantic/surface/elevationMedium/color": [
         "primitives/Neutral 900"
       ],
@@ -1438,6 +1492,9 @@
       "panel/background/secondary/color": [
         "semantic/surface/elevationLow/color",
         "primitives/Neutral 1000"
+      ],
+      "modal/shadow/color": [
+        "primitives/Neutral 900"
       ]
     }
   },
@@ -1484,11 +1541,23 @@
       "modes": [
         {
           "name": "Desktop",
-          "snapshotKey": "desktop"
+          "snapshotKey": "desktop",
+          "cssSelector": "root"
+        },
+        {
+          "name": "Laptop",
+          "snapshotKey": "laptop",
+          "cssSelector": "media:(max-width: 1679px)"
+        },
+        {
+          "name": "Tablet",
+          "snapshotKey": "tablet",
+          "cssSelector": "media:(max-width: 1279px)"
         },
         {
           "name": "Phone",
-          "snapshotKey": "phone"
+          "snapshotKey": "phone",
+          "cssSelector": "media:(max-width: 767px)"
         }
       ],
       "vars": {
@@ -1496,55 +1565,213 @@
           "kind": "scalar",
           "values": {
             "desktop": "1680px",
-            "phone": "350px"
+            "laptop": "1280px",
+            "tablet": "768px",
+            "phone": "360px"
+          }
+        },
+        "gap/xxxl": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "32px",
+            "laptop": "32px",
+            "tablet": "24px",
+            "phone": "24px"
+          }
+        },
+        "gap/xxl": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "24px",
+            "laptop": "24px",
+            "tablet": "20px",
+            "phone": "20px"
+          }
+        },
+        "gap/xl": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "16px",
+            "laptop": "16px",
+            "tablet": "12px",
+            "phone": "12px"
+          }
+        },
+        "gap/l": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "12px",
+            "laptop": "12px",
+            "tablet": "8px",
+            "phone": "8px"
+          }
+        },
+        "gap/m": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "8px",
+            "laptop": "8px",
+            "tablet": "4px",
+            "phone": "4px"
           }
         },
         "padding/xl": {
           "kind": "scalar",
           "values": {
             "desktop": "24px",
+            "laptop": "20px",
+            "tablet": "20px",
             "phone": "20px"
+          }
+        },
+        "gap/s": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "4px",
+            "laptop": "4px",
+            "tablet": "3px",
+            "phone": "3px"
           }
         },
         "padding/m": {
           "kind": "scalar",
           "values": {
-            "desktop": "12px",
-            "phone": "14px"
+            "desktop": "14px",
+            "laptop": "12px",
+            "tablet": "12px",
+            "phone": "12px"
           }
         },
         "padding/s": {
           "kind": "scalar",
           "values": {
-            "desktop": "8px",
-            "phone": "10px"
-          }
-        },
-        "padding/xs": {
-          "kind": "scalar",
-          "values": {
-            "desktop": "4px",
+            "desktop": "10px",
+            "laptop": "10px",
+            "tablet": "8px",
             "phone": "8px"
-          }
-        },
-        "padding/xxs": {
-          "kind": "scalar",
-          "values": {
-            "desktop": "2px",
-            "phone": "4px"
           }
         },
         "button/min-height": {
           "kind": "scalar",
           "values": {
             "desktop": "24px",
+            "laptop": "24px",
+            "tablet": "32px",
             "phone": "32px"
+          }
+        },
+        "typography/xxl/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "19px",
+            "laptop": "19px",
+            "tablet": "17px",
+            "phone": "17px"
+          }
+        },
+        "typography/xxl/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "22px",
+            "laptop": "21px",
+            "tablet": "19px",
+            "phone": "19px"
+          }
+        },
+        "typography/xl/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "16px",
+            "laptop": "16px",
+            "tablet": "15px",
+            "phone": "15px"
+          }
+        },
+        "typography/xl/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "19px",
+            "laptop": "19px",
+            "tablet": "18px",
+            "phone": "18px"
+          }
+        },
+        "typography/l/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "14px",
+            "laptop": "14px",
+            "tablet": "13px",
+            "phone": "13px"
+          }
+        },
+        "typography/l/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "18px",
+            "laptop": "18px",
+            "tablet": "17px",
+            "phone": "17px"
+          }
+        },
+        "typography/m/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "12px",
+            "laptop": "12px",
+            "tablet": "11px",
+            "phone": "11px"
+          }
+        },
+        "typography/m/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "17px",
+            "laptop": "17px",
+            "tablet": "16px",
+            "phone": "16px"
+          }
+        },
+        "typography/s/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "11px",
+            "laptop": "11px",
+            "tablet": "10px",
+            "phone": "10px"
+          }
+        },
+        "typography/s/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "16px",
+            "laptop": "16px",
+            "tablet": "15px",
+            "phone": "15px"
+          }
+        },
+        "typography/xs/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "10px",
+            "laptop": "10px",
+            "tablet": "9px",
+            "phone": "9px"
+          }
+        },
+        "typography/xs/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "14px",
+            "laptop": "14px",
+            "tablet": "13px",
+            "phone": "13px"
           }
         }
       }
     }
   },
-  "_source": "figma-cli, read in 1 checked chunk",
+  "_source": "the Figma tool, read in 2 checked chunks",
   "_collections": {
     "color": "Styling",
     "colorModes": [
@@ -1568,20 +1795,22 @@
   },
   "brokenAliases": [],
   "_built": {
-    "code": "3cf1105db21d891e9fab80de0b7b4e4c14f987fa",
+    "code": "61f0d839d7c142b77a99b0b16a1546c7bafd230f",
     "dirty": true,
     "figma": null,
-    "figmaRead": "2026-10-20T09:31:22.269Z",
-    "engine": "d1f70f72703fcde21651a2e8aff4216c5f743ba9",
-    "at": "2026-10-20T09:31:22.277Z"
+    "figmaRead": "2026-12-07T16:32:59.088Z",
+    "engine": "543f48e0ec0414cc41b4d51ec2c0897247cde035",
+    "at": "2026-12-07T16:32:59.098Z"
   },
   "figmaTokens": {
     "collections": [
       {
         "name": "Sizing",
         "modes": [
-          "Desktop",
-          "Phone"
+          "Phone",
+          "Tablet",
+          "Laptop",
+          "Desktop"
         ]
       },
       {
@@ -1606,9 +1835,12 @@
         "scopes": [
           "WIDTH_HEIGHT"
         ],
+        "description": "Narrowest width a screen is designed for, on Desktop and on Phone.",
         "values": {
-          "Desktop": "1680px",
-          "Phone": "350px"
+          "Phone": "360px",
+          "Tablet": "768px",
+          "Laptop": "1280px",
+          "Desktop": "1680px"
         }
       },
       {
@@ -1618,9 +1850,12 @@
         "scopes": [
           "GAP"
         ],
+        "description": "Space between the items inside a component, size XXXL.",
         "values": {
-          "Desktop": "32px",
-          "Phone": "32px"
+          "Phone": "24px",
+          "Tablet": "24px",
+          "Laptop": "32px",
+          "Desktop": "32px"
         }
       },
       {
@@ -1630,9 +1865,12 @@
         "scopes": [
           "GAP"
         ],
+        "description": "Space between the items inside a component, size XXL.",
         "values": {
-          "Desktop": "24px",
-          "Phone": "24px"
+          "Phone": "20px",
+          "Tablet": "20px",
+          "Laptop": "24px",
+          "Desktop": "24px"
         }
       },
       {
@@ -1642,9 +1880,12 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the input component.",
         "values": {
-          "Desktop": "24px",
-          "Phone": "24px"
+          "Phone": "24px",
+          "Tablet": "24px",
+          "Laptop": "24px",
+          "Desktop": "24px"
         }
       },
       {
@@ -1654,13 +1895,18 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of buttons and of every pill-shaped control.",
         "values": {
-          "Desktop": "24px",
-          "Phone": "24px"
+          "Phone": "24px",
+          "Tablet": "24px",
+          "Laptop": "24px",
+          "Desktop": "24px"
         },
         "aliases": {
-          "Desktop": "radii/input",
-          "Phone": "radii/input"
+          "Phone": "radii/input",
+          "Tablet": "radii/input",
+          "Laptop": "radii/input",
+          "Desktop": "radii/input"
         }
       },
       {
@@ -1670,13 +1916,18 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the swatch component.",
         "values": {
-          "Desktop": "24px",
-          "Phone": "24px"
+          "Phone": "24px",
+          "Tablet": "24px",
+          "Laptop": "24px",
+          "Desktop": "24px"
         },
         "aliases": {
-          "Desktop": "radii/input",
-          "Phone": "radii/input"
+          "Phone": "radii/input",
+          "Tablet": "radii/input",
+          "Laptop": "radii/input",
+          "Desktop": "radii/input"
         }
       },
       {
@@ -1686,9 +1937,12 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the card component.",
         "values": {
-          "Desktop": "12px",
-          "Phone": "12px"
+          "Phone": "12px",
+          "Tablet": "12px",
+          "Laptop": "12px",
+          "Desktop": "12px"
         }
       },
       {
@@ -1698,9 +1952,12 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the modal component.",
         "values": {
-          "Desktop": "24px",
-          "Phone": "24px"
+          "Phone": "24px",
+          "Tablet": "24px",
+          "Laptop": "24px",
+          "Desktop": "24px"
         }
       },
       {
@@ -1710,9 +1967,12 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the tooltipPopover.",
         "values": {
-          "Desktop": "8px",
-          "Phone": "8px"
+          "Phone": "8px",
+          "Tablet": "8px",
+          "Laptop": "8px",
+          "Desktop": "8px"
         }
       },
       {
@@ -1722,9 +1982,12 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the toast and the loader.",
         "values": {
-          "Desktop": "24px",
-          "Phone": "24px"
+          "Phone": "24px",
+          "Tablet": "24px",
+          "Laptop": "24px",
+          "Desktop": "24px"
         }
       },
       {
@@ -1734,21 +1997,12 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the checkBox box.",
         "values": {
-          "Desktop": "4px",
-          "Phone": "4px"
-        }
-      },
-      {
-        "name": "gap/xl",
-        "collection": "Sizing",
-        "kind": "FLOAT",
-        "scopes": [
-          "GAP"
-        ],
-        "values": {
-          "Desktop": "16px",
-          "Phone": "16px"
+          "Phone": "4px",
+          "Tablet": "4px",
+          "Laptop": "4px",
+          "Desktop": "4px"
         }
       },
       {
@@ -1758,9 +2012,27 @@
         "scopes": [
           "WIDTH_HEIGHT"
         ],
+        "description": "Minimum height of a plugin view (no component uses it yet).",
         "values": {
-          "Desktop": "60px",
-          "Phone": "60px"
+          "Phone": "60px",
+          "Tablet": "60px",
+          "Laptop": "60px",
+          "Desktop": "60px"
+        }
+      },
+      {
+        "name": "gap/xl",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "GAP"
+        ],
+        "description": "Space between the items inside a component, size XL.",
+        "values": {
+          "Phone": "12px",
+          "Tablet": "12px",
+          "Laptop": "16px",
+          "Desktop": "16px"
         }
       },
       {
@@ -1770,9 +2042,27 @@
         "scopes": [
           "GAP"
         ],
+        "description": "Space between the items inside a component, size L.",
         "values": {
-          "Desktop": "12px",
-          "Phone": "12px"
+          "Phone": "8px",
+          "Tablet": "8px",
+          "Laptop": "12px",
+          "Desktop": "12px"
+        }
+      },
+      {
+        "name": "gap/m",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "GAP"
+        ],
+        "description": "Space between the items inside a component, size M.",
+        "values": {
+          "Phone": "4px",
+          "Tablet": "4px",
+          "Laptop": "8px",
+          "Desktop": "8px"
         }
       },
       {
@@ -1783,21 +2073,12 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Space inside a component, between its edge and its content, size XL.",
         "values": {
-          "Desktop": "24px",
-          "Phone": "20px"
-        }
-      },
-      {
-        "name": "gap/m",
-        "collection": "Sizing",
-        "kind": "FLOAT",
-        "scopes": [
-          "GAP"
-        ],
-        "values": {
-          "Desktop": "8px",
-          "Phone": "8px"
+          "Phone": "20px",
+          "Tablet": "20px",
+          "Laptop": "20px",
+          "Desktop": "24px"
         }
       },
       {
@@ -1808,9 +2089,12 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Space inside a component, between its edge and its content, size L.",
         "values": {
-          "Desktop": "16px",
-          "Phone": "16px"
+          "Phone": "16px",
+          "Tablet": "16px",
+          "Laptop": "16px",
+          "Desktop": "16px"
         }
       },
       {
@@ -1820,9 +2104,12 @@
         "scopes": [
           "GAP"
         ],
+        "description": "Space between the items inside a component, size S.",
         "values": {
-          "Desktop": "4px",
-          "Phone": "4px"
+          "Phone": "3px",
+          "Tablet": "3px",
+          "Laptop": "4px",
+          "Desktop": "4px"
         }
       },
       {
@@ -1832,9 +2119,12 @@
         "scopes": [
           "GAP"
         ],
+        "description": "Space between the items inside a component, size XS.",
         "values": {
-          "Desktop": "2px",
-          "Phone": "2px"
+          "Phone": "2px",
+          "Tablet": "2px",
+          "Laptop": "2px",
+          "Desktop": "2px"
         }
       },
       {
@@ -1845,9 +2135,12 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Space inside a component, between its edge and its content, size M.",
         "values": {
-          "Desktop": "12px",
-          "Phone": "14px"
+          "Phone": "12px",
+          "Tablet": "12px",
+          "Laptop": "12px",
+          "Desktop": "14px"
         }
       },
       {
@@ -1858,9 +2151,12 @@
           "WIDTH_HEIGHT",
           "STROKE_FLOAT"
         ],
+        "description": "Thickness of every border, divider line and focus ring.",
         "values": {
-          "Desktop": "1.5px",
-          "Phone": "1.5px"
+          "Phone": "1.5px",
+          "Tablet": "1.5px",
+          "Laptop": "1.5px",
+          "Desktop": "1.5px"
         }
       },
       {
@@ -1871,9 +2167,12 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Space inside a component, between its edge and its content, size S.",
         "values": {
-          "Desktop": "8px",
-          "Phone": "10px"
+          "Phone": "8px",
+          "Tablet": "8px",
+          "Laptop": "10px",
+          "Desktop": "10px"
         }
       },
       {
@@ -1884,9 +2183,12 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Space inside a component, between its edge and its content, size XS.",
         "values": {
-          "Desktop": "4px",
-          "Phone": "8px"
+          "Phone": "4px",
+          "Tablet": "4px",
+          "Laptop": "4px",
+          "Desktop": "4px"
         }
       },
       {
@@ -1897,9 +2199,12 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Space inside a component, between its edge and its content, size XXS.",
         "values": {
-          "Desktop": "2px",
-          "Phone": "4px"
+          "Phone": "2px",
+          "Tablet": "2px",
+          "Laptop": "2px",
+          "Desktop": "2px"
         }
       },
       {
@@ -1909,9 +2214,12 @@
         "scopes": [
           "CORNER_RADIUS"
         ],
+        "description": "Corner radius of the plugin window.",
         "values": {
-          "Desktop": "16px",
-          "Phone": "16px"
+          "Phone": "16px",
+          "Tablet": "16px",
+          "Laptop": "16px",
+          "Desktop": "16px"
         }
       },
       {
@@ -1921,9 +2229,12 @@
         "scopes": [
           "STROKE_FLOAT"
         ],
+        "description": "Stroke weight of extra-small icons.",
         "values": {
-          "Desktop": "1.2px",
-          "Phone": "1.2px"
+          "Phone": "1.2px",
+          "Tablet": "1.2px",
+          "Laptop": "1.2px",
+          "Desktop": "1.2px"
         }
       },
       {
@@ -1933,13 +2244,18 @@
         "scopes": [
           "STROKE_FLOAT"
         ],
+        "description": "Stroke weight of small icons.",
         "values": {
-          "Desktop": "1.5px",
-          "Phone": "1.5px"
+          "Phone": "1.5px",
+          "Tablet": "1.5px",
+          "Laptop": "1.5px",
+          "Desktop": "1.5px"
         },
         "aliases": {
-          "Desktop": "general/thickness",
-          "Phone": "general/thickness"
+          "Phone": "general/thickness",
+          "Tablet": "general/thickness",
+          "Laptop": "general/thickness",
+          "Desktop": "general/thickness"
         }
       },
       {
@@ -1949,9 +2265,12 @@
         "scopes": [
           "STROKE_FLOAT"
         ],
+        "description": "Stroke weight of large icons.",
         "values": {
-          "Desktop": "2px",
-          "Phone": "2px"
+          "Phone": "2px",
+          "Tablet": "2px",
+          "Laptop": "2px",
+          "Desktop": "2px"
         }
       },
       {
@@ -1963,9 +2282,12 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Height of every button and of the controls that line up with them (inputs, swatches, tooltip buttons).",
         "values": {
-          "Desktop": "24px",
-          "Phone": "32px"
+          "Phone": "32px",
+          "Tablet": "32px",
+          "Laptop": "24px",
+          "Desktop": "24px"
         }
       },
       {
@@ -1977,9 +2299,72 @@
           "WIDTH_HEIGHT",
           "GAP"
         ],
+        "description": "Size of the small status dot in a dividerSection and a segmented control segment.",
         "values": {
-          "Desktop": "6px",
-          "Phone": "6px"
+          "Phone": "6px",
+          "Tablet": "6px",
+          "Laptop": "6px",
+          "Desktop": "6px"
+        }
+      },
+      {
+        "name": "typography/xxl/font-size",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "description": "Font size of text style L.",
+        "values": {
+          "Phone": "17px",
+          "Tablet": "17px",
+          "Laptop": "19px",
+          "Desktop": "19px"
+        }
+      },
+      {
+        "name": "typography/xxl/line-height",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "description": "Line height of text style L.",
+        "values": {
+          "Phone": "19px",
+          "Tablet": "19px",
+          "Laptop": "21px",
+          "Desktop": "22px"
+        }
+      },
+      {
+        "name": "typography/xl/font-size",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "description": "Font size of text style L.",
+        "values": {
+          "Phone": "15px",
+          "Tablet": "15px",
+          "Laptop": "16px",
+          "Desktop": "16px"
+        }
+      },
+      {
+        "name": "typography/xl/line-height",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "description": "Line height of text style L.",
+        "values": {
+          "Phone": "18px",
+          "Tablet": "18px",
+          "Laptop": "19px",
+          "Desktop": "19px"
         }
       },
       {
@@ -1989,9 +2374,12 @@
         "scopes": [
           "FONT_SIZE"
         ],
+        "description": "Font size of text style L.",
         "values": {
-          "Desktop": "13px",
-          "Phone": "13px"
+          "Phone": "13px",
+          "Tablet": "13px",
+          "Laptop": "14px",
+          "Desktop": "14px"
         }
       },
       {
@@ -2001,9 +2389,12 @@
         "scopes": [
           "LINE_HEIGHT"
         ],
+        "description": "Line height of text style L.",
         "values": {
-          "Desktop": "17px",
-          "Phone": "17px"
+          "Phone": "17px",
+          "Tablet": "17px",
+          "Laptop": "18px",
+          "Desktop": "18px"
         }
       },
       {
@@ -2013,9 +2404,12 @@
         "scopes": [
           "FONT_SIZE"
         ],
+        "description": "Font size of text style M.",
         "values": {
-          "Desktop": "11px",
-          "Phone": "11px"
+          "Phone": "11px",
+          "Tablet": "11px",
+          "Laptop": "12px",
+          "Desktop": "12px"
         }
       },
       {
@@ -2025,9 +2419,12 @@
         "scopes": [
           "LINE_HEIGHT"
         ],
+        "description": "Line height of text style M.",
         "values": {
-          "Desktop": "16px",
-          "Phone": "16px"
+          "Phone": "16px",
+          "Tablet": "16px",
+          "Laptop": "17px",
+          "Desktop": "17px"
         }
       },
       {
@@ -2037,9 +2434,12 @@
         "scopes": [
           "FONT_SIZE"
         ],
+        "description": "Font size of text style S.",
         "values": {
-          "Desktop": "10px",
-          "Phone": "10px"
+          "Phone": "10px",
+          "Tablet": "10px",
+          "Laptop": "11px",
+          "Desktop": "11px"
         }
       },
       {
@@ -2049,15 +2449,49 @@
         "scopes": [
           "LINE_HEIGHT"
         ],
+        "description": "Line height of text style S.",
         "values": {
-          "Desktop": "15px",
-          "Phone": "15px"
+          "Phone": "15px",
+          "Tablet": "15px",
+          "Laptop": "16px",
+          "Desktop": "16px"
+        }
+      },
+      {
+        "name": "typography/xs/font-size",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "description": "Font size of text style S.",
+        "values": {
+          "Phone": "9px",
+          "Tablet": "9px",
+          "Laptop": "10px",
+          "Desktop": "10px"
+        }
+      },
+      {
+        "name": "typography/xs/line-height",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "description": "Line height of text style S.",
+        "values": {
+          "Phone": "13px",
+          "Tablet": "13px",
+          "Laptop": "14px",
+          "Desktop": "14px"
         }
       },
       {
         "name": "font-family",
         "collection": "Settings",
         "kind": "STRING",
+        "description": "The typeface every text style uses.",
         "values": {
           "Mode 1": "inter"
         }
@@ -2066,6 +2500,7 @@
         "name": "icon/shape",
         "collection": "Settings",
         "kind": "COLOR",
+        "description": "Colour of the shapes in the icon artwork of this file.",
         "values": {
           "Mode 1": "#000000"
         }
@@ -2074,6 +2509,7 @@
         "name": "icon/background",
         "collection": "Settings",
         "kind": "COLOR",
+        "description": "Background colour behind the icon artwork of this file.",
         "values": {
           "Mode 1": "#e3e3e3"
         }
@@ -2082,6 +2518,7 @@
         "name": "icon/backgroundpreview",
         "collection": "Settings",
         "kind": "COLOR",
+        "description": "Background colour of the icon artwork’s previews.",
         "values": {
           "Mode 1": "#ffffff"
         }
@@ -2090,6 +2527,7 @@
         "name": "semantic/surface/elevationHigh/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Surface colour at high elevation: bars that sit over the content.",
         "values": {
           "Dark": "#2c2c2c",
           "Light": "#ffffff"
@@ -2103,6 +2541,7 @@
         "name": "actionbar/background/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the actionBar.",
         "values": {
           "Dark": "#2c2c2c",
           "Light": "#ffffff"
@@ -2116,6 +2555,7 @@
         "name": "actionbar/border/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the actionBar.",
         "values": {
           "Dark": "#424242",
           "Light": "#d6d6d6"
@@ -2129,6 +2569,7 @@
         "name": "badge/background/negative/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the badge in its negative tone.",
         "values": {
           "Dark": "#fe6767",
           "Light": "#c20000"
@@ -2142,6 +2583,7 @@
         "name": "buttonList/background/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonList while hovered.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#ffffff"
@@ -2155,6 +2597,7 @@
         "name": "buttonList/background/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonList while selected.",
         "values": {
           "Dark": "#303030",
           "Light": "#ffffff"
@@ -2168,6 +2611,7 @@
         "name": "buttonList/iconPrimary/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Leading icon colour of the buttonList.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -2181,6 +2625,7 @@
         "name": "buttonList/iconSecondary/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Trailing arrow colour of the buttonList.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#404040"
@@ -2194,6 +2639,7 @@
         "name": "buttonList/text/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the buttonList at rest.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#2b2b2b"
@@ -2207,6 +2653,7 @@
         "name": "buttonList/text/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the buttonList while hovered.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -2220,6 +2667,7 @@
         "name": "buttonList/text/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the buttonList while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -2233,6 +2681,7 @@
         "name": "badge/background/warning/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the badge in its warning tone.",
         "values": {
           "Dark": "#f7c522",
           "Light": "#cf9e00"
@@ -2246,6 +2695,7 @@
         "name": "badge/background/positive/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the badge in its positive tone.",
         "values": {
           "Dark": "#0cdf88",
           "Light": "#00804b"
@@ -2259,6 +2709,7 @@
         "name": "badge/background/neutral/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the badge in its neutral tone.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#d6d6d6"
@@ -2272,6 +2723,7 @@
         "name": "badge/label/negative/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the badge in its negative tone.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#c20000"
@@ -2285,6 +2737,7 @@
         "name": "badge/label/warning/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the badge in its warning tone.",
         "values": {
           "Dark": "#f7c522",
           "Light": "#404040"
@@ -2298,6 +2751,7 @@
         "name": "badge/label/positive/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the badge in its positive tone.",
         "values": {
           "Dark": "#0cdf88",
           "Light": "#404040"
@@ -2311,6 +2765,7 @@
         "name": "badge/label/neutral/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the badge in its neutral tone.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -2324,6 +2779,7 @@
         "name": "badge/icon/negative/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the badge in its negative tone.",
         "values": {
           "Dark": "#fe6767",
           "Light": "#c20000"
@@ -2337,6 +2793,7 @@
         "name": "badge/icon/warning/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the badge in its warning tone.",
         "values": {
           "Dark": "#f7c522",
           "Light": "#cf9e00"
@@ -2350,6 +2807,7 @@
         "name": "badge/icon/positive/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the badge in its positive tone.",
         "values": {
           "Dark": "#0cdf88",
           "Light": "#00804b"
@@ -2363,6 +2821,7 @@
         "name": "badge/icon/neutral/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the badge in its neutral tone.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#d6d6d6"
@@ -2376,6 +2835,7 @@
         "name": "buttonPrimary/background/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonPrimary.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -2389,6 +2849,7 @@
         "name": "buttonPrimary/iconText/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon and label colour of the buttonPrimary.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -2402,6 +2863,7 @@
         "name": "buttonSecondary/background/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonSecondary at rest.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#ffffff"
@@ -2415,6 +2877,7 @@
         "name": "buttonSecondary/border/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the buttonSecondary at rest.",
         "values": {
           "Dark": "#454545",
           "Light": "#d6d6d6"
@@ -2428,6 +2891,7 @@
         "name": "buttonSecondary/text/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the buttonSecondary.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#2b2b2b"
@@ -2441,6 +2905,7 @@
         "name": "buttonSecondary/icon/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the buttonSecondary.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#2b2b2b"
@@ -2454,6 +2919,7 @@
         "name": "buttonTertiary/iconText/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon and label colour of the buttonTertiary at rest.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#0a0a0a"
@@ -2467,6 +2933,7 @@
         "name": "buttonQuaternary/iconText/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon and label colour of the buttonQuaternary.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -2480,6 +2947,7 @@
         "name": "card/border/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the card.",
         "values": {
           "Dark": "#303030",
           "Light": "#d6d6d6"
@@ -2493,6 +2961,7 @@
         "name": "checkbox/border/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the checkBox at rest.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -2506,6 +2975,7 @@
         "name": "checkbox/border/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the checkBox while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2519,6 +2989,7 @@
         "name": "checkbox/text/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the checkBox at rest.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#404040"
@@ -2532,6 +3003,7 @@
         "name": "checkbox/text/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the checkBox while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2545,6 +3017,7 @@
         "name": "checkbox/background/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the checkBox at rest.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#f7f7f7"
@@ -2558,6 +3031,7 @@
         "name": "checkbox/background/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the checkBox while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -2571,6 +3045,7 @@
         "name": "checkbox/icon/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the checkBox while selected.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -2584,6 +3059,7 @@
         "name": "checkbox/description/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Description colour of the checkBox.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -2597,6 +3073,7 @@
         "name": "buttonQuaternary/background/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonQuaternary while hovered.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -2610,6 +3087,7 @@
         "name": "dividerLine/border/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the dividerLine.",
         "values": {
           "Dark": "#303030",
           "Light": "#d6d6d6"
@@ -2623,6 +3101,7 @@
         "name": "dividerSection/title/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Title colour of the dividerSection.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#595959"
@@ -2636,6 +3115,7 @@
         "name": "emptyState/title/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Title colour of the emptyState.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2649,6 +3129,7 @@
         "name": "emptyState/icon/neutral/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the emptyState in its neutral tone.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -2662,6 +3143,7 @@
         "name": "figmaWindowChrome/title/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Copies the title colour of Figma’s own window, so the plugin matches the Figma window around it.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2675,6 +3157,7 @@
         "name": "figmaWindowChrome/divider/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Copies Figma’s own window divider colour, so the plugin matches the Figma window around it.",
         "values": {
           "Dark": "#424242",
           "Light": "#d6d6d6"
@@ -2687,6 +3170,7 @@
         "name": "figmaWindowChrome/background/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Copies Figma’s own window background colour, so the plugin matches the Figma window around it.",
         "values": {
           "Dark": "#2c2c2c",
           "Light": "#ffffff"
@@ -2696,6 +3180,7 @@
         "name": "figmaWindowChrome/button/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Copies Figma’s own window button colour, so the plugin matches the Figma window around it.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#2b2b2b"
@@ -2709,6 +3194,7 @@
         "name": "highlight/background/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the highlight.",
         "values": {
           "Dark": "#fe6767",
           "Light": "#c20000"
@@ -2722,6 +3208,7 @@
         "name": "highlightSelector/border/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the highlightSelector.",
         "values": {
           "Dark": "#fe6767",
           "Light": "#c20000"
@@ -2735,6 +3222,7 @@
         "name": "highlight/text/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the highlight.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -2748,6 +3236,7 @@
         "name": "input/label/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the input.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -2761,6 +3250,7 @@
         "name": "loader/spinner/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Spinner colour of the loader.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -2774,6 +3264,7 @@
         "name": "loader/title/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Title colour of the loader.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2787,6 +3278,7 @@
         "name": "loader/description/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Description colour of the loader.",
         "values": {
           "Dark": "#878787",
           "Light": "#595959"
@@ -2800,6 +3292,7 @@
         "name": "loader/background/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the loader.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -2810,9 +3303,60 @@
         }
       },
       {
+        "name": "loader/shadow/x",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "0px",
+          "Light": "0px"
+        }
+      },
+      {
+        "name": "loader/shadow/y",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "3px",
+          "Light": "3px"
+        }
+      },
+      {
+        "name": "loader/shadow/blur",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "12px",
+          "Light": "12px"
+        }
+      },
+      {
+        "name": "loader/shadow/spread",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "0px",
+          "Light": "0px"
+        }
+      },
+      {
+        "name": "loader/shadow/color",
+        "collection": "Styling",
+        "kind": "COLOR",
+        "description": "Fill of the modal.",
+        "values": {
+          "Dark": "#212121",
+          "Light": "#d6d6d6"
+        },
+        "aliases": {
+          "Dark": "primitives/Neutral 900",
+          "Light": "primitives/Neutral 700"
+        }
+      },
+      {
         "name": "listItem/icon/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the listItem.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -2826,6 +3370,7 @@
         "name": "listItem/title/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Title colour of the listItem.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2839,6 +3384,7 @@
         "name": "input/value/filled/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Value colour of the input once it holds a value.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2852,6 +3398,7 @@
         "name": "input/value/empty/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Colour of the placeholder in an empty input.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -2865,6 +3412,7 @@
         "name": "input/background/filled/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the input once it holds a value.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#f7f7f7"
@@ -2878,6 +3426,7 @@
         "name": "input/border/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the input at rest.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -2888,22 +3437,10 @@
         }
       },
       {
-        "name": "modal/background/color",
-        "collection": "Styling",
-        "kind": "COLOR",
-        "values": {
-          "Dark": "#1c1c1c",
-          "Light": "#ffffff"
-        },
-        "aliases": {
-          "Dark": "primitives/Neutral 1000",
-          "Light": "primitives/Neutral 1000"
-        }
-      },
-      {
         "name": "modal/title/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Title colour of the modal.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -2917,6 +3454,7 @@
         "name": "node/background/idle/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the node when another item is selected.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#f7f7f7"
@@ -2930,6 +3468,7 @@
         "name": "node/background/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the node while hovered.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#f7f7f7"
@@ -2943,6 +3482,7 @@
         "name": "node/background/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the node while selected.",
         "values": {
           "Dark": "#303030",
           "Light": "#ffffff"
@@ -2956,6 +3496,7 @@
         "name": "node/border/idle/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the node when another item is selected.",
         "values": {
           "Dark": "#303030",
           "Light": "#e8e8e8"
@@ -2969,6 +3510,7 @@
         "name": "node/border/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the node at rest.",
         "values": {
           "Dark": "#454545",
           "Light": "#d6d6d6"
@@ -2982,6 +3524,7 @@
         "name": "node/border/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the node while hovered.",
         "values": {
           "Dark": "#454545",
           "Light": "#d6d6d6"
@@ -2995,6 +3538,7 @@
         "name": "node/border/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the node while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3008,6 +3552,7 @@
         "name": "node/icon/idle/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the node when another item is selected.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -3021,6 +3566,7 @@
         "name": "node/icon/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the node at rest.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -3034,6 +3580,7 @@
         "name": "node/icon/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the node while hovered.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3047,6 +3594,7 @@
         "name": "node/icon/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the node while selected.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3060,6 +3608,7 @@
         "name": "node/label/idle/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the node when another item is selected.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -3073,6 +3622,7 @@
         "name": "node/label/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the node at rest.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -3086,6 +3636,7 @@
         "name": "node/label/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the node while hovered.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -3099,6 +3650,7 @@
         "name": "node/label/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the node while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -3112,6 +3664,7 @@
         "name": "overflow/background/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the overflow.",
         "values": {
           "Dark": "#303030",
           "Light": "#ffffff"
@@ -3125,6 +3678,7 @@
         "name": "overflow/border/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the overflow.",
         "values": {
           "Dark": "#454545",
           "Light": "#e8e8e8"
@@ -3138,6 +3692,7 @@
         "name": "overflowList/background/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the overflowList at rest.",
         "values": {
           "Dark": "#303030",
           "Light": "#ffffff"
@@ -3151,6 +3706,7 @@
         "name": "overflowList/label/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the overflowList at rest.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#404040"
@@ -3164,6 +3720,7 @@
         "name": "overlay/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The scrim that covers a view behind a modal or while a loader shows.",
         "values": {
           "Dark": "#NaNNaNNaN",
           "Light": "#NaNNaNNaN"
@@ -3173,6 +3730,7 @@
         "name": "panel/background/primary/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the panel for Type Primary.",
         "values": {
           "Dark": "#212121",
           "Light": "#f7f7f7"
@@ -3186,6 +3744,7 @@
         "name": "radioButton/border/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the radioButton at rest.",
         "values": {
           "Dark": "#878787",
           "Light": "#828282"
@@ -3199,6 +3758,7 @@
         "name": "radioButton/border/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the radioButton while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3212,6 +3772,7 @@
         "name": "radioButton/border/current/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the radioButton for the current step.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3225,6 +3786,7 @@
         "name": "radioButton/border/unselected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the radioButton for a step not reached.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3238,6 +3800,7 @@
         "name": "radioButton/text/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the radioButton at rest.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#404040"
@@ -3251,6 +3814,7 @@
         "name": "radioButton/text/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the radioButton while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3264,6 +3828,7 @@
         "name": "radioButton/text/current/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the radioButton for the current step.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3277,6 +3842,7 @@
         "name": "radioButton/text/unselected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the radioButton for a step not reached.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#2b2b2b"
@@ -3290,6 +3856,7 @@
         "name": "radioButton/description/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Description colour of the radioButton.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3303,6 +3870,7 @@
         "name": "radioButton/background/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the radioButton at rest.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -3316,6 +3884,7 @@
         "name": "radioButton/background/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the radioButton while selected.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -3329,6 +3898,7 @@
         "name": "segmentedControl/background/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the segmentedControl at rest.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#f7f7f7"
@@ -3342,6 +3912,7 @@
         "name": "segmentedControl/border/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the segmentedControl at rest.",
         "values": {
           "Dark": "#454545",
           "Light": "#d6d6d6"
@@ -3355,6 +3926,7 @@
         "name": "segmentedControl/border/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the pill that marks the selected segment of a segmentedControl.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3368,6 +3940,7 @@
         "name": "segmentedControl/icon/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the segmentedControl at rest.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#828282"
@@ -3381,6 +3954,7 @@
         "name": "segmentedControl/icon/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the segmentedControl while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -3394,6 +3968,7 @@
         "name": "segmentedControl/label/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the segmentedControl at rest.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3407,6 +3982,7 @@
         "name": "segmentedControl/label/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the segmentedControl while selected.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -3420,6 +3996,7 @@
         "name": "panel/border/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the panel.",
         "values": {
           "Dark": "#303030",
           "Light": "#d6d6d6"
@@ -3433,6 +4010,7 @@
         "name": "statusbar/icon/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the statusBar.",
         "values": {
           "Dark": "#878787",
           "Light": "#adadad"
@@ -3446,6 +4024,7 @@
         "name": "statusbar/text/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the statusBar.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3459,6 +4038,7 @@
         "name": "swatch/border/empty/primary",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the swatch when it has no colour to show (the hatched chip).",
         "values": {
           "Dark": "#454545",
           "Light": "#d6d6d6"
@@ -3472,6 +4052,7 @@
         "name": "switch/background/enabledOn/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the switch while on.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3485,6 +4066,7 @@
         "name": "switch/background/enabledOff/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the switch while off.",
         "values": {
           "Dark": "#5e5e5e",
           "Light": "#828282"
@@ -3498,6 +4080,7 @@
         "name": "switch/knob/enabledOn/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Knob colour of the switch while on.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -3511,6 +4094,7 @@
         "name": "switch/knob/enabledOff/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Knob colour of the switch while off.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#e8e8e8"
@@ -3524,6 +4108,7 @@
         "name": "switch/description/enabledOn/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Description colour of the switch while on.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3537,6 +4122,7 @@
         "name": "switch/description/enabledOff/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Description colour of the switch while off.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -3550,6 +4136,7 @@
         "name": "swatch/border/filled/primary",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the swatch showing a colour.",
         "values": {
           "Dark": "#454545",
           "Light": "#d6d6d6"
@@ -3563,6 +4150,7 @@
         "name": "tooltipButton/icon/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the tooltipButton.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3576,6 +4164,7 @@
         "name": "toast/background/success/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the toast for a confirmation.",
         "values": {
           "Dark": "#0cdf88",
           "Light": "#00804b"
@@ -3589,6 +4178,7 @@
         "name": "toast/title/success/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Title colour of the toast for a confirmation.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -3602,6 +4192,7 @@
         "name": "tooltipPopover/background/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the tooltipPopover.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -3615,6 +4206,7 @@
         "name": "tooltipPopover/border/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the tooltipPopover.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#e8e8e8"
@@ -3628,6 +4220,7 @@
         "name": "semantic/positive",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The positive colour: success and good news.",
         "values": {
           "Dark": "#0cdf88",
           "Light": "#00804b"
@@ -3641,6 +4234,7 @@
         "name": "semantic/negative",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The negative colour: errors and problems.",
         "values": {
           "Dark": "#fe6767",
           "Light": "#c20000"
@@ -3654,6 +4248,7 @@
         "name": "semantic/warning",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The warning colour: warnings that need attention.",
         "values": {
           "Dark": "#f7c522",
           "Light": "#cf9e00"
@@ -3667,6 +4262,7 @@
         "name": "semantic/pattern/appearance",
         "collection": "Styling",
         "kind": "FLOAT",
+        "description": "How strongly the hatched pattern of an empty value shows, in each colour mode.",
         "values": {
           "Dark": "9px",
           "Light": "100px"
@@ -3676,6 +4272,7 @@
         "name": "primitives/Neutral 1000",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 1000 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -3685,6 +4282,7 @@
         "name": "primitives/Neutral 900",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 900 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#212121",
           "Light": "#f7f7f7"
@@ -3694,6 +4292,7 @@
         "name": "primitives/Neutral 800",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 800 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#e8e8e8"
@@ -3703,6 +4302,7 @@
         "name": "primitives/Neutral 700",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 700 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#303030",
           "Light": "#d6d6d6"
@@ -3712,6 +4312,7 @@
         "name": "primitives/Neutral 600",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 600 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#454545",
           "Light": "#adadad"
@@ -3721,6 +4322,7 @@
         "name": "primitives/Neutral 500",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 500 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#5e5e5e",
           "Light": "#828282"
@@ -3730,6 +4332,7 @@
         "name": "primitives/Neutral 400",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 400 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#878787",
           "Light": "#595959"
@@ -3739,6 +4342,7 @@
         "name": "primitives/Neutral 300",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 300 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -3748,6 +4352,7 @@
         "name": "primitives/Neutral 200",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 200 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#2b2b2b"
@@ -3757,6 +4362,7 @@
         "name": "primitives/Neutral 100",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Step 100 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3766,6 +4372,7 @@
         "name": "primitives/green",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The green primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#0cdf88",
           "Light": "#00804b"
@@ -3775,6 +4382,7 @@
         "name": "primitives/red",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The red primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#fe6767",
           "Light": "#c20000"
@@ -3784,6 +4392,7 @@
         "name": "primitives/yellow",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The yellow primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
         "values": {
           "Dark": "#f7c522",
           "Light": "#cf9e00"
@@ -3793,6 +4402,7 @@
         "name": "buttonTertiary/iconText/active/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon and label colour of the buttonTertiary while hovered or active.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#2b2b2b"
@@ -3806,6 +4416,7 @@
         "name": "buttonTertiary/background/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonTertiary at rest.",
         "values": {
           "Dark": "#212121",
           "Light": "#e8e8e8"
@@ -3819,6 +4430,7 @@
         "name": "buttonTertiary/background/active/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonTertiary while hovered or active.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -3832,6 +4444,7 @@
         "name": "listItem/description/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Description colour of the listItem.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3845,6 +4458,7 @@
         "name": "dividerSection/divider/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Divider colour of the dividerSection.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3858,6 +4472,7 @@
         "name": "dividerSection/number/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Number colour of the dividerSection.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -3871,6 +4486,7 @@
         "name": "node/border/disabled/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the node while disabled.",
         "values": {
           "Dark": "#454545",
           "Light": "#d6d6d6"
@@ -3884,6 +4500,7 @@
         "name": "node/icon/disabled/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the node while disabled.",
         "values": {
           "Dark": "#454545",
           "Light": "#adadad"
@@ -3897,6 +4514,7 @@
         "name": "node/label/disabled/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the node while disabled.",
         "values": {
           "Dark": "#878787",
           "Light": "#595959"
@@ -3910,6 +4528,7 @@
         "name": "semantic/content/primary/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The primary text colour of the interface.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3923,6 +4542,7 @@
         "name": "semantic/content/secondary/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "The secondary text colour of the interface, for labels and supporting text.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -3936,6 +4556,7 @@
         "name": "input/icon/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the input.",
         "values": {
           "Dark": "#dbdbdb",
           "Light": "#595959"
@@ -3949,6 +4570,7 @@
         "name": "input/value/disabled/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Value colour of the input while disabled.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#595959"
@@ -3962,6 +4584,7 @@
         "name": "overflowList/label/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Label colour of the overflowList while hovered.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -3975,6 +4598,7 @@
         "name": "overflowList/background/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the overflowList while hovered.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#ffffff"
@@ -3988,6 +4612,7 @@
         "name": "overflowList/border/default/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the overflowList at rest.",
         "values": {
           "Dark": "#454545",
           "Light": "#e8e8e8"
@@ -4001,6 +4626,7 @@
         "name": "overflowList/border/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the overflowList while hovered.",
         "values": {
           "Dark": "#454545",
           "Light": "#e8e8e8"
@@ -4014,6 +4640,7 @@
         "name": "overflow/text/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the overflow.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -4027,6 +4654,7 @@
         "name": "highlight/icon/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the highlight.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -4040,6 +4668,7 @@
         "name": "tooltipPopover/text/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Text colour of the tooltipPopover.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -4053,6 +4682,7 @@
         "name": "input/border/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the input while hovered.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#595959"
@@ -4066,6 +4696,7 @@
         "name": "toast/icon/success/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the toast for a confirmation.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -4079,6 +4710,7 @@
         "name": "segmentedControl/background/selected/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the pill that marks the selected segment of a segmentedControl.",
         "values": {
           "Dark": "#303030",
           "Light": "#ffffff"
@@ -4092,6 +4724,7 @@
         "name": "buttonSecondary/background/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the buttonSecondary while hovered.",
         "values": {
           "Dark": "#303030",
           "Light": "#ffffff"
@@ -4105,6 +4738,7 @@
         "name": "buttonSecondary/border/hover/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the buttonSecondary while hovered.",
         "values": {
           "Dark": "#5e5e5e",
           "Light": "#d6d6d6"
@@ -4118,6 +4752,7 @@
         "name": "emptyState/icon/positive/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the emptyState in its positive tone.",
         "values": {
           "Dark": "#0cdf88",
           "Light": "#00804b"
@@ -4131,6 +4766,7 @@
         "name": "emptyState/description/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Description colour of the emptyState.",
         "values": {
           "Dark": "#bfbfbf",
           "Light": "#404040"
@@ -4144,6 +4780,7 @@
         "name": "toast/background/error/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the toast for a failure.",
         "values": {
           "Dark": "#fe6767",
           "Light": "#c20000"
@@ -4157,6 +4794,7 @@
         "name": "toast/icon/error/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the toast for a failure.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -4170,6 +4808,7 @@
         "name": "toast/title/error/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Title colour of the toast for a failure.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#ffffff"
@@ -4183,6 +4822,7 @@
         "name": "input/border/focus/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the input while it has the keyboard focus (also the system’s focus ring).",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -4196,6 +4836,7 @@
         "name": "input/border/disabled/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Border of the input while disabled.",
         "values": {
           "Dark": "#2b2b2b",
           "Light": "#e8e8e8"
@@ -4209,6 +4850,7 @@
         "name": "modal/icon/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Icon colour of the modal.",
         "values": {
           "Dark": "#f5f5f5",
           "Light": "#0a0a0a"
@@ -4219,9 +4861,24 @@
         }
       },
       {
+        "name": "modal/background/color",
+        "collection": "Styling",
+        "kind": "COLOR",
+        "description": "Fill of the modal.",
+        "values": {
+          "Dark": "#1c1c1c",
+          "Light": "#ffffff"
+        },
+        "aliases": {
+          "Dark": "primitives/Neutral 1000",
+          "Light": "primitives/Neutral 1000"
+        }
+      },
+      {
         "name": "semantic/surface/elevationMedium/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Surface colour at medium elevation: the main panel and the base of the plugin.",
         "values": {
           "Dark": "#212121",
           "Light": "#f7f7f7"
@@ -4235,6 +4892,7 @@
         "name": "semantic/surface/elevationLow/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Surface colour at low elevation: a panel that recedes.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#e8e8e8"
@@ -4248,6 +4906,7 @@
         "name": "panel/background/secondary/color",
         "collection": "Styling",
         "kind": "COLOR",
+        "description": "Fill of the panel for Type Secondary.",
         "values": {
           "Dark": "#1c1c1c",
           "Light": "#e8e8e8"
@@ -4255,6 +4914,56 @@
         "aliases": {
           "Dark": "semantic/surface/elevationLow/color",
           "Light": "semantic/surface/elevationLow/color"
+        }
+      },
+      {
+        "name": "modal/shadow/x",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "0px",
+          "Light": "0px"
+        }
+      },
+      {
+        "name": "modal/shadow/y",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "3px",
+          "Light": "3px"
+        }
+      },
+      {
+        "name": "modal/shadow/blur",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "12px",
+          "Light": "12px"
+        }
+      },
+      {
+        "name": "modal/shadow/spread",
+        "collection": "Styling",
+        "kind": "FLOAT",
+        "values": {
+          "Dark": "0px",
+          "Light": "0px"
+        }
+      },
+      {
+        "name": "modal/shadow/color",
+        "collection": "Styling",
+        "kind": "COLOR",
+        "description": "Fill of the modal.",
+        "values": {
+          "Dark": "#212121",
+          "Light": "#d6d6d6"
+        },
+        "aliases": {
+          "Dark": "primitives/Neutral 900",
+          "Light": "primitives/Neutral 700"
         }
       }
     ]
@@ -4329,16 +5038,16 @@
         "CORNER_RADIUS"
       ]
     },
-    "VariableID:140:37419": {
-      "name": "gap/xl",
-      "scopes": [
-        "GAP"
-      ]
-    },
     "VariableID:1:39": {
       "name": "general/min-height",
       "scopes": [
         "WIDTH_HEIGHT"
+      ]
+    },
+    "VariableID:140:37419": {
+      "name": "gap/xl",
+      "scopes": [
+        "GAP"
       ]
     },
     "VariableID:402:61662": {
@@ -4347,16 +5056,16 @@
         "GAP"
       ]
     },
+    "VariableID:1:49": {
+      "name": "gap/m",
+      "scopes": [
+        "GAP"
+      ]
+    },
     "VariableID:1:316": {
       "name": "padding/xl",
       "scopes": [
         "WIDTH_HEIGHT",
-        "GAP"
-      ]
-    },
-    "VariableID:1:49": {
-      "name": "gap/m",
-      "scopes": [
         "GAP"
       ]
     },
@@ -4454,6 +5163,30 @@
         "GAP"
       ]
     },
+    "VariableID:2589:21466": {
+      "name": "typography/xxl/font-size",
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    "VariableID:2589:21467": {
+      "name": "typography/xxl/line-height",
+      "scopes": [
+        "LINE_HEIGHT"
+      ]
+    },
+    "VariableID:2589:21464": {
+      "name": "typography/xl/font-size",
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    "VariableID:2589:21465": {
+      "name": "typography/xl/line-height",
+      "scopes": [
+        "LINE_HEIGHT"
+      ]
+    },
     "VariableID:2201:26375": {
       "name": "typography/l/font-size",
       "scopes": [
@@ -4486,6 +5219,18 @@
     },
     "VariableID:2201:26380": {
       "name": "typography/s/line-height",
+      "scopes": [
+        "LINE_HEIGHT"
+      ]
+    },
+    "VariableID:2589:21468": {
+      "name": "typography/xs/font-size",
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    "VariableID:2589:21469": {
+      "name": "typography/xs/line-height",
       "scopes": [
         "LINE_HEIGHT"
       ]
@@ -4850,6 +5595,36 @@
         "ALL_SCOPES"
       ]
     },
+    "VariableID:2588:669": {
+      "name": "loader/shadow/x",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2588:670": {
+      "name": "loader/shadow/y",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2588:671": {
+      "name": "loader/shadow/blur",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2588:672": {
+      "name": "loader/shadow/spread",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2588:673": {
+      "name": "loader/shadow/color",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
     "VariableID:505:61001": {
       "name": "listItem/icon/color",
       "scopes": [
@@ -4882,12 +5657,6 @@
     },
     "VariableID:47:7784": {
       "name": "input/border/default/color",
-      "scopes": [
-        "ALL_SCOPES"
-      ]
-    },
-    "VariableID:719:29922": {
-      "name": "modal/background/color",
       "scopes": [
         "ALL_SCOPES"
       ]
@@ -5528,6 +6297,12 @@
         "ALL_SCOPES"
       ]
     },
+    "VariableID:719:29922": {
+      "name": "modal/background/color",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
     "VariableID:2004:49911": {
       "name": "semantic/surface/elevationMedium/color",
       "scopes": [
@@ -5545,9 +6320,227 @@
       "scopes": [
         "ALL_SCOPES"
       ]
+    },
+    "VariableID:2587:28911": {
+      "name": "modal/shadow/x",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2587:28912": {
+      "name": "modal/shadow/y",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2587:28909": {
+      "name": "modal/shadow/blur",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2587:28910": {
+      "name": "modal/shadow/spread",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
+    },
+    "VariableID:2587:28908": {
+      "name": "modal/shadow/color",
+      "scopes": [
+        "ALL_SCOPES"
+      ]
     }
   },
   "tokenMeta": {
+    "viewport/min-width": {
+      "description": "Narrowest width a screen is designed for, on Desktop and on Phone.",
+      "deprecated": false
+    },
+    "gap/xxxl": {
+      "description": "Space between the items inside a component, size XXXL.",
+      "deprecated": false
+    },
+    "gap/xxl": {
+      "description": "Space between the items inside a component, size XXL.",
+      "deprecated": false
+    },
+    "radii/input": {
+      "description": "Corner radius of the input component.",
+      "deprecated": false
+    },
+    "radii/button": {
+      "description": "Corner radius of buttons and of every pill-shaped control.",
+      "deprecated": false
+    },
+    "radii/swatch": {
+      "description": "Corner radius of the swatch component.",
+      "deprecated": false
+    },
+    "radii/card": {
+      "description": "Corner radius of the card component.",
+      "deprecated": false
+    },
+    "radii/modal": {
+      "description": "Corner radius of the modal component.",
+      "deprecated": false
+    },
+    "radii/tooltip": {
+      "description": "Corner radius of the tooltipPopover.",
+      "deprecated": false
+    },
+    "radii/toast": {
+      "description": "Corner radius of the toast and the loader.",
+      "deprecated": false
+    },
+    "radii/checkbox": {
+      "description": "Corner radius of the checkBox box.",
+      "deprecated": false
+    },
+    "general/min-height": {
+      "description": "Minimum height of a plugin view (no component uses it yet).",
+      "deprecated": false
+    },
+    "gap/xl": {
+      "description": "Space between the items inside a component, size XL.",
+      "deprecated": false
+    },
+    "gap/l": {
+      "description": "Space between the items inside a component, size L.",
+      "deprecated": false
+    },
+    "gap/m": {
+      "description": "Space between the items inside a component, size M.",
+      "deprecated": false
+    },
+    "padding/xl": {
+      "description": "Space inside a component, between its edge and its content, size XL.",
+      "deprecated": false
+    },
+    "padding/l": {
+      "description": "Space inside a component, between its edge and its content, size L.",
+      "deprecated": false
+    },
+    "gap/s": {
+      "description": "Space between the items inside a component, size S.",
+      "deprecated": false
+    },
+    "gap/xs": {
+      "description": "Space between the items inside a component, size XS.",
+      "deprecated": false
+    },
+    "padding/m": {
+      "description": "Space inside a component, between its edge and its content, size M.",
+      "deprecated": false
+    },
+    "general/thickness": {
+      "description": "Thickness of every border, divider line and focus ring.",
+      "deprecated": false
+    },
+    "padding/s": {
+      "description": "Space inside a component, between its edge and its content, size S.",
+      "deprecated": false
+    },
+    "padding/xs": {
+      "description": "Space inside a component, between its edge and its content, size XS.",
+      "deprecated": false
+    },
+    "padding/xxs": {
+      "description": "Space inside a component, between its edge and its content, size XXS.",
+      "deprecated": false
+    },
+    "general/window-radii": {
+      "description": "Corner radius of the plugin window.",
+      "deprecated": false
+    },
+    "icon/xsmall": {
+      "description": "Stroke weight of extra-small icons.",
+      "deprecated": false
+    },
+    "icon/small": {
+      "description": "Stroke weight of small icons.",
+      "deprecated": false
+    },
+    "icon/large": {
+      "description": "Stroke weight of large icons.",
+      "deprecated": false
+    },
+    "button/min-height": {
+      "description": "Height of every button and of the controls that line up with them (inputs, swatches, tooltip buttons).",
+      "deprecated": false
+    },
+    "dividerSection/height": {
+      "description": "Size of the small status dot in a dividerSection and a segmented control segment.",
+      "deprecated": false
+    },
+    "typography/xxl/font-size": {
+      "description": "Font size of text style L.",
+      "deprecated": false
+    },
+    "typography/xxl/line-height": {
+      "description": "Line height of text style L.",
+      "deprecated": false
+    },
+    "typography/xl/font-size": {
+      "description": "Font size of text style L.",
+      "deprecated": false
+    },
+    "typography/xl/line-height": {
+      "description": "Line height of text style L.",
+      "deprecated": false
+    },
+    "typography/l/font-size": {
+      "description": "Font size of text style L.",
+      "deprecated": false
+    },
+    "typography/l/line-height": {
+      "description": "Line height of text style L.",
+      "deprecated": false
+    },
+    "typography/m/font-size": {
+      "description": "Font size of text style M.",
+      "deprecated": false
+    },
+    "typography/m/line-height": {
+      "description": "Line height of text style M.",
+      "deprecated": false
+    },
+    "typography/s/font-size": {
+      "description": "Font size of text style S.",
+      "deprecated": false
+    },
+    "typography/s/line-height": {
+      "description": "Line height of text style S.",
+      "deprecated": false
+    },
+    "typography/xs/font-size": {
+      "description": "Font size of text style S.",
+      "deprecated": false
+    },
+    "typography/xs/line-height": {
+      "description": "Line height of text style S.",
+      "deprecated": false
+    },
+    "font-family": {
+      "description": "The typeface every text style uses.",
+      "deprecated": false
+    },
+    "icon/shape": {
+      "description": "Colour of the shapes in the icon artwork of this file.",
+      "deprecated": false
+    },
+    "icon/background": {
+      "description": "Background colour behind the icon artwork of this file.",
+      "deprecated": false
+    },
+    "icon/backgroundpreview": {
+      "description": "Background colour of the icon artwork’s previews.",
+      "deprecated": false
+    },
+    "semantic/surface/elevationHigh/color": {
+      "description": "Surface colour at high elevation: bars that sit over the content.",
+      "deprecated": false
+    },
     "actionbar/background/color": {
       "description": "Fill of the actionBar.",
       "deprecated": false
@@ -5558,54 +6551,6 @@
     },
     "badge/background/negative/color": {
       "description": "Fill of the badge in its negative tone.",
-      "deprecated": false
-    },
-    "badge/background/neutral/color": {
-      "description": "Fill of the badge in its neutral tone.",
-      "deprecated": false
-    },
-    "badge/background/positive/color": {
-      "description": "Fill of the badge in its positive tone.",
-      "deprecated": false
-    },
-    "badge/background/warning/color": {
-      "description": "Fill of the badge in its warning tone.",
-      "deprecated": false
-    },
-    "badge/icon/negative/color": {
-      "description": "Icon colour of the badge in its negative tone.",
-      "deprecated": false
-    },
-    "badge/icon/neutral/color": {
-      "description": "Icon colour of the badge in its neutral tone.",
-      "deprecated": false
-    },
-    "badge/icon/positive/color": {
-      "description": "Icon colour of the badge in its positive tone.",
-      "deprecated": false
-    },
-    "badge/icon/warning/color": {
-      "description": "Icon colour of the badge in its warning tone.",
-      "deprecated": false
-    },
-    "badge/label/negative/color": {
-      "description": "Label colour of the badge in its negative tone.",
-      "deprecated": false
-    },
-    "badge/label/neutral/color": {
-      "description": "Label colour of the badge in its neutral tone.",
-      "deprecated": false
-    },
-    "badge/label/positive/color": {
-      "description": "Label colour of the badge in its positive tone.",
-      "deprecated": false
-    },
-    "badge/label/warning/color": {
-      "description": "Label colour of the badge in its warning tone.",
-      "deprecated": false
-    },
-    "button/min-height": {
-      "description": "Height of every button and of the controls that line up with them (inputs, swatches, tooltip buttons).",
       "deprecated": false
     },
     "buttonList/background/hover/color": {
@@ -5636,6 +6581,50 @@
       "description": "Text colour of the buttonList while selected.",
       "deprecated": false
     },
+    "badge/background/warning/color": {
+      "description": "Fill of the badge in its warning tone.",
+      "deprecated": false
+    },
+    "badge/background/positive/color": {
+      "description": "Fill of the badge in its positive tone.",
+      "deprecated": false
+    },
+    "badge/background/neutral/color": {
+      "description": "Fill of the badge in its neutral tone.",
+      "deprecated": false
+    },
+    "badge/label/negative/color": {
+      "description": "Label colour of the badge in its negative tone.",
+      "deprecated": false
+    },
+    "badge/label/warning/color": {
+      "description": "Label colour of the badge in its warning tone.",
+      "deprecated": false
+    },
+    "badge/label/positive/color": {
+      "description": "Label colour of the badge in its positive tone.",
+      "deprecated": false
+    },
+    "badge/label/neutral/color": {
+      "description": "Label colour of the badge in its neutral tone.",
+      "deprecated": false
+    },
+    "badge/icon/negative/color": {
+      "description": "Icon colour of the badge in its negative tone.",
+      "deprecated": false
+    },
+    "badge/icon/warning/color": {
+      "description": "Icon colour of the badge in its warning tone.",
+      "deprecated": false
+    },
+    "badge/icon/positive/color": {
+      "description": "Icon colour of the badge in its positive tone.",
+      "deprecated": false
+    },
+    "badge/icon/neutral/color": {
+      "description": "Icon colour of the badge in its neutral tone.",
+      "deprecated": false
+    },
     "buttonPrimary/background/color": {
       "description": "Fill of the buttonPrimary.",
       "deprecated": false
@@ -5644,64 +6633,32 @@
       "description": "Icon and label colour of the buttonPrimary.",
       "deprecated": false
     },
-    "buttonQuaternary/background/hover/color": {
-      "description": "Fill of the buttonQuaternary while hovered.",
-      "deprecated": false
-    },
-    "buttonQuaternary/iconText/color": {
-      "description": "Icon and label colour of the buttonQuaternary.",
-      "deprecated": false
-    },
     "buttonSecondary/background/default/color": {
       "description": "Fill of the buttonSecondary at rest.",
-      "deprecated": false
-    },
-    "buttonSecondary/background/hover/color": {
-      "description": "Fill of the buttonSecondary while hovered.",
       "deprecated": false
     },
     "buttonSecondary/border/default/color": {
       "description": "Border of the buttonSecondary at rest.",
       "deprecated": false
     },
-    "buttonSecondary/border/hover/color": {
-      "description": "Border of the buttonSecondary while hovered.",
+    "buttonSecondary/text/color": {
+      "description": "Text colour of the buttonSecondary.",
       "deprecated": false
     },
     "buttonSecondary/icon/color": {
       "description": "Icon colour of the buttonSecondary.",
       "deprecated": false
     },
-    "buttonSecondary/text/color": {
-      "description": "Text colour of the buttonSecondary.",
-      "deprecated": false
-    },
-    "buttonTertiary/background/active/color": {
-      "description": "Fill of the buttonTertiary while hovered or active.",
-      "deprecated": false
-    },
-    "buttonTertiary/background/default/color": {
-      "description": "Fill of the buttonTertiary at rest.",
-      "deprecated": false
-    },
-    "buttonTertiary/iconText/active/color": {
-      "description": "Icon and label colour of the buttonTertiary while hovered or active.",
-      "deprecated": false
-    },
     "buttonTertiary/iconText/default/color": {
       "description": "Icon and label colour of the buttonTertiary at rest.",
       "deprecated": false
     },
+    "buttonQuaternary/iconText/color": {
+      "description": "Icon and label colour of the buttonQuaternary.",
+      "deprecated": false
+    },
     "card/border/color": {
       "description": "Border of the card.",
-      "deprecated": false
-    },
-    "checkbox/background/default/color": {
-      "description": "Fill of the checkBox at rest.",
-      "deprecated": false
-    },
-    "checkbox/background/selected/color": {
-      "description": "Fill of the checkBox while selected.",
       "deprecated": false
     },
     "checkbox/border/default/color": {
@@ -5712,14 +6669,6 @@
       "description": "Border of the checkBox while selected.",
       "deprecated": false
     },
-    "checkbox/description/color": {
-      "description": "Description colour of the checkBox.",
-      "deprecated": false
-    },
-    "checkbox/icon/selected/color": {
-      "description": "Icon colour of the checkBox while selected.",
-      "deprecated": false
-    },
     "checkbox/text/default/color": {
       "description": "Text colour of the checkBox at rest.",
       "deprecated": false
@@ -5728,40 +6677,48 @@
       "description": "Text colour of the checkBox while selected.",
       "deprecated": false
     },
+    "checkbox/background/default/color": {
+      "description": "Fill of the checkBox at rest.",
+      "deprecated": false
+    },
+    "checkbox/background/selected/color": {
+      "description": "Fill of the checkBox while selected.",
+      "deprecated": false
+    },
+    "checkbox/icon/selected/color": {
+      "description": "Icon colour of the checkBox while selected.",
+      "deprecated": false
+    },
+    "checkbox/description/color": {
+      "description": "Description colour of the checkBox.",
+      "deprecated": false
+    },
+    "buttonQuaternary/background/hover/color": {
+      "description": "Fill of the buttonQuaternary while hovered.",
+      "deprecated": false
+    },
     "dividerLine/border/color": {
       "description": "Border of the dividerLine.",
-      "deprecated": false
-    },
-    "dividerSection/divider/color": {
-      "description": "Divider colour of the dividerSection.",
-      "deprecated": false
-    },
-    "dividerSection/height": {
-      "description": "Size of the small status dot in a dividerSection and a segmented control segment.",
-      "deprecated": false
-    },
-    "dividerSection/number/color": {
-      "description": "Number colour of the dividerSection.",
       "deprecated": false
     },
     "dividerSection/title/color": {
       "description": "Title colour of the dividerSection.",
       "deprecated": false
     },
-    "emptyState/description/color": {
-      "description": "Description colour of the emptyState.",
+    "emptyState/title/color": {
+      "description": "Title colour of the emptyState.",
       "deprecated": false
     },
     "emptyState/icon/neutral/color": {
       "description": "Icon colour of the emptyState in its neutral tone.",
       "deprecated": false
     },
-    "emptyState/icon/positive/color": {
-      "description": "Icon colour of the emptyState in its positive tone.",
+    "figmaWindowChrome/title/color": {
+      "description": "Copies the title colour of Figma’s own window, so the plugin matches the Figma window around it.",
       "deprecated": false
     },
-    "emptyState/title/color": {
-      "description": "Title colour of the emptyState.",
+    "figmaWindowChrome/divider/color": {
+      "description": "Copies Figma’s own window divider colour, so the plugin matches the Figma window around it.",
       "deprecated": false
     },
     "figmaWindowChrome/background/color": {
@@ -5772,108 +6729,20 @@
       "description": "Copies Figma’s own window button colour, so the plugin matches the Figma window around it.",
       "deprecated": false
     },
-    "figmaWindowChrome/divider/color": {
-      "description": "Copies Figma’s own window divider colour, so the plugin matches the Figma window around it.",
-      "deprecated": false
-    },
-    "gap/l": {
-      "description": "Space between the items inside a component, size L.",
-      "deprecated": false
-    },
-    "gap/m": {
-      "description": "Space between the items inside a component, size M.",
-      "deprecated": false
-    },
-    "gap/s": {
-      "description": "Space between the items inside a component, size S.",
-      "deprecated": false
-    },
-    "gap/xl": {
-      "description": "Space between the items inside a component, size XL.",
-      "deprecated": false
-    },
-    "gap/xs": {
-      "description": "Space between the items inside a component, size XS.",
-      "deprecated": false
-    },
-    "gap/xxxl": {
-      "description": "Space between the items inside a component, size XXXL.",
-      "deprecated": false
-    },
     "highlight/background/color": {
       "description": "Fill of the highlight.",
-      "deprecated": false
-    },
-    "highlight/icon/color": {
-      "description": "Icon colour of the highlight.",
-      "deprecated": false
-    },
-    "highlight/text/color": {
-      "description": "Text colour of the highlight.",
       "deprecated": false
     },
     "highlightSelector/border/color": {
       "description": "Border of the highlightSelector.",
       "deprecated": false
     },
-    "input/background/filled/color": {
-      "description": "Fill of the input once it holds a value.",
-      "deprecated": false
-    },
-    "input/border/default/color": {
-      "description": "Border of the input at rest.",
-      "deprecated": false
-    },
-    "input/border/disabled/color": {
-      "description": "Border of the input while disabled.",
-      "deprecated": false
-    },
-    "input/border/focus/color": {
-      "description": "Border of the input while it has the keyboard focus (also the system’s focus ring).",
-      "deprecated": false
-    },
-    "input/border/hover/color": {
-      "description": "Border of the input while hovered.",
-      "deprecated": false
-    },
-    "input/icon/color": {
-      "description": "Icon colour of the input.",
+    "highlight/text/color": {
+      "description": "Text colour of the highlight.",
       "deprecated": false
     },
     "input/label/color": {
       "description": "Label colour of the input.",
-      "deprecated": false
-    },
-    "input/value/disabled/color": {
-      "description": "Value colour of the input while disabled.",
-      "deprecated": false
-    },
-    "input/value/empty/color": {
-      "description": "Colour of the placeholder in an empty input.",
-      "deprecated": false
-    },
-    "input/value/filled/color": {
-      "description": "Value colour of the input once it holds a value.",
-      "deprecated": false
-    },
-    "listItem/description/color": {
-      "description": "Description colour of the listItem.",
-      "deprecated": false
-    },
-    "listItem/icon/color": {
-      "description": "Icon colour of the listItem.",
-      "deprecated": false
-    },
-    "listItem/title/color": {
-      "description": "Title colour of the listItem.",
-      "deprecated": false
-    },
-    "loader/background/color": {
-      "description": "Fill of the loader.",
-      "deprecated": false
-    },
-    "loader/description/color": {
-      "description": "Description colour of the loader.",
       "deprecated": false
     },
     "loader/spinner/color": {
@@ -5884,84 +6753,100 @@
       "description": "Title colour of the loader.",
       "deprecated": false
     },
-    "modal/background/color": {
+    "loader/description/color": {
+      "description": "Description colour of the loader.",
+      "deprecated": false
+    },
+    "loader/background/color": {
+      "description": "Fill of the loader.",
+      "deprecated": false
+    },
+    "loader/shadow/color": {
       "description": "Fill of the modal.",
       "deprecated": false
     },
-    "modal/icon/color": {
-      "description": "Icon colour of the modal.",
+    "listItem/icon/color": {
+      "description": "Icon colour of the listItem.",
+      "deprecated": false
+    },
+    "listItem/title/color": {
+      "description": "Title colour of the listItem.",
+      "deprecated": false
+    },
+    "input/value/filled/color": {
+      "description": "Value colour of the input once it holds a value.",
+      "deprecated": false
+    },
+    "input/value/empty/color": {
+      "description": "Colour of the placeholder in an empty input.",
+      "deprecated": false
+    },
+    "input/background/filled/color": {
+      "description": "Fill of the input once it holds a value.",
+      "deprecated": false
+    },
+    "input/border/default/color": {
+      "description": "Border of the input at rest.",
       "deprecated": false
     },
     "modal/title/color": {
       "description": "Title colour of the modal.",
       "deprecated": false
     },
-    "node/background/hover/color": {
-      "description": "Fill of the node while hovered.",
-      "deprecated": false
-    },
     "node/background/idle/color": {
       "description": "Fill of the node when another item is selected.",
+      "deprecated": false
+    },
+    "node/background/hover/color": {
+      "description": "Fill of the node while hovered.",
       "deprecated": false
     },
     "node/background/selected/color": {
       "description": "Fill of the node while selected.",
       "deprecated": false
     },
-    "node/border/default/color": {
-      "description": "Border of the node at rest.",
+    "node/border/idle/color": {
+      "description": "Border of the node when another item is selected.",
       "deprecated": false
     },
-    "node/border/disabled/color": {
-      "description": "Border of the node while disabled.",
+    "node/border/default/color": {
+      "description": "Border of the node at rest.",
       "deprecated": false
     },
     "node/border/hover/color": {
       "description": "Border of the node while hovered.",
       "deprecated": false
     },
-    "node/border/idle/color": {
-      "description": "Border of the node when another item is selected.",
-      "deprecated": false
-    },
     "node/border/selected/color": {
       "description": "Border of the node while selected.",
-      "deprecated": false
-    },
-    "node/icon/default/color": {
-      "description": "Icon colour of the node at rest.",
-      "deprecated": false
-    },
-    "node/icon/disabled/color": {
-      "description": "Icon colour of the node while disabled.",
-      "deprecated": false
-    },
-    "node/icon/hover/color": {
-      "description": "Icon colour of the node while hovered.",
       "deprecated": false
     },
     "node/icon/idle/color": {
       "description": "Icon colour of the node when another item is selected.",
       "deprecated": false
     },
+    "node/icon/default/color": {
+      "description": "Icon colour of the node at rest.",
+      "deprecated": false
+    },
+    "node/icon/hover/color": {
+      "description": "Icon colour of the node while hovered.",
+      "deprecated": false
+    },
     "node/icon/selected/color": {
       "description": "Icon colour of the node while selected.",
+      "deprecated": false
+    },
+    "node/label/idle/color": {
+      "description": "Label colour of the node when another item is selected.",
       "deprecated": false
     },
     "node/label/default/color": {
       "description": "Label colour of the node at rest.",
       "deprecated": false
     },
-    "node/label/disabled/color": {
-      "description": "Label colour of the node while disabled.",
-      "deprecated": false
-    },
     "node/label/hover/color": {
       "description": "Label colour of the node while hovered.",
-      "deprecated": false
-    },
-    "node/label/idle/color": {
-      "description": "Label colour of the node when another item is selected.",
       "deprecated": false
     },
     "node/label/selected/color": {
@@ -5976,116 +6861,20 @@
       "description": "Border of the overflow.",
       "deprecated": false
     },
-    "overflow/text/color": {
-      "description": "Text colour of the overflow.",
-      "deprecated": false
-    },
     "overflowList/background/default/color": {
       "description": "Fill of the overflowList at rest.",
-      "deprecated": false
-    },
-    "overflowList/background/hover/color": {
-      "description": "Fill of the overflowList while hovered.",
-      "deprecated": false
-    },
-    "overflowList/border/default/color": {
-      "description": "Border of the overflowList at rest.",
-      "deprecated": false
-    },
-    "overflowList/border/hover/color": {
-      "description": "Border of the overflowList while hovered.",
       "deprecated": false
     },
     "overflowList/label/default/color": {
       "description": "Label colour of the overflowList at rest.",
       "deprecated": false
     },
-    "overflowList/label/hover/color": {
-      "description": "Label colour of the overflowList while hovered.",
-      "deprecated": false
-    },
     "overlay/color": {
       "description": "The scrim that covers a view behind a modal or while a loader shows.",
       "deprecated": false
     },
-    "padding/l": {
-      "description": "Space inside a component, between its edge and its content, size L.",
-      "deprecated": false
-    },
-    "padding/m": {
-      "description": "Space inside a component, between its edge and its content, size M.",
-      "deprecated": false
-    },
-    "padding/s": {
-      "description": "Space inside a component, between its edge and its content, size S.",
-      "deprecated": false
-    },
-    "padding/xl": {
-      "description": "Space inside a component, between its edge and its content, size XL.",
-      "deprecated": false
-    },
-    "padding/xs": {
-      "description": "Space inside a component, between its edge and its content, size XS.",
-      "deprecated": false
-    },
-    "padding/xxs": {
-      "description": "Space inside a component, between its edge and its content, size XXS.",
-      "deprecated": false
-    },
     "panel/background/primary/color": {
       "description": "Fill of the panel for Type Primary.",
-      "deprecated": false
-    },
-    "panel/background/secondary/color": {
-      "description": "Fill of the panel for Type Secondary.",
-      "deprecated": false
-    },
-    "panel/border/color": {
-      "description": "Border of the panel.",
-      "deprecated": false
-    },
-    "radii/button": {
-      "description": "Corner radius of buttons and of every pill-shaped control.",
-      "deprecated": false
-    },
-    "radii/card": {
-      "description": "Corner radius of the card component.",
-      "deprecated": false
-    },
-    "radii/checkbox": {
-      "description": "Corner radius of the checkBox box.",
-      "deprecated": false
-    },
-    "radii/input": {
-      "description": "Corner radius of the input component.",
-      "deprecated": false
-    },
-    "radii/modal": {
-      "description": "Corner radius of the modal component.",
-      "deprecated": false
-    },
-    "radii/swatch": {
-      "description": "Corner radius of the swatch component.",
-      "deprecated": false
-    },
-    "radii/toast": {
-      "description": "Corner radius of the toast and the loader.",
-      "deprecated": false
-    },
-    "radii/tooltip": {
-      "description": "Corner radius of the tooltipPopover.",
-      "deprecated": false
-    },
-    "radioButton/background/default/color": {
-      "description": "Fill of the radioButton at rest.",
-      "deprecated": false
-    },
-    "radioButton/background/selected/color": {
-      "description": "Fill of the radioButton while selected.",
-      "deprecated": false
-    },
-    "radioButton/border/current/color": {
-      "description": "Border of the radioButton for the current step.",
       "deprecated": false
     },
     "radioButton/border/default/color": {
@@ -6096,16 +6885,12 @@
       "description": "Border of the radioButton while selected.",
       "deprecated": false
     },
+    "radioButton/border/current/color": {
+      "description": "Border of the radioButton for the current step.",
+      "deprecated": false
+    },
     "radioButton/border/unselected/color": {
       "description": "Border of the radioButton for a step not reached.",
-      "deprecated": false
-    },
-    "radioButton/description/color": {
-      "description": "Description colour of the radioButton.",
-      "deprecated": false
-    },
-    "radioButton/text/current/color": {
-      "description": "Text colour of the radioButton for the current step.",
       "deprecated": false
     },
     "radioButton/text/default/color": {
@@ -6116,16 +6901,28 @@
       "description": "Text colour of the radioButton while selected.",
       "deprecated": false
     },
+    "radioButton/text/current/color": {
+      "description": "Text colour of the radioButton for the current step.",
+      "deprecated": false
+    },
     "radioButton/text/unselected/color": {
       "description": "Text colour of the radioButton for a step not reached.",
       "deprecated": false
     },
-    "segmentedControl/background/default/color": {
-      "description": "Fill of the segmentedControl at rest.",
+    "radioButton/description/color": {
+      "description": "Description colour of the radioButton.",
       "deprecated": false
     },
-    "segmentedControl/background/selected/color": {
-      "description": "Fill of the pill that marks the selected segment of a segmentedControl.",
+    "radioButton/background/default/color": {
+      "description": "Fill of the radioButton at rest.",
+      "deprecated": false
+    },
+    "radioButton/background/selected/color": {
+      "description": "Fill of the radioButton while selected.",
+      "deprecated": false
+    },
+    "segmentedControl/background/default/color": {
+      "description": "Fill of the segmentedControl at rest.",
       "deprecated": false
     },
     "segmentedControl/border/default/color": {
@@ -6152,36 +6949,8 @@
       "description": "Label colour of the segmentedControl while selected.",
       "deprecated": false
     },
-    "semantic/content/primary/color": {
-      "description": "The primary text colour of the interface.",
-      "deprecated": false
-    },
-    "semantic/content/secondary/color": {
-      "description": "The secondary text colour of the interface, for labels and supporting text.",
-      "deprecated": false
-    },
-    "semantic/negative": {
-      "description": "The negative colour: errors and problems.",
-      "deprecated": false
-    },
-    "semantic/positive": {
-      "description": "The positive colour: success and good news.",
-      "deprecated": false
-    },
-    "semantic/surface/elevationHigh/color": {
-      "description": "Surface colour at high elevation: bars that sit over the content.",
-      "deprecated": false
-    },
-    "semantic/surface/elevationLow/color": {
-      "description": "Surface colour at low elevation: a panel that recedes.",
-      "deprecated": false
-    },
-    "semantic/surface/elevationMedium/color": {
-      "description": "Surface colour at medium elevation: the main panel and the base of the plugin.",
-      "deprecated": false
-    },
-    "semantic/warning": {
-      "description": "The warning colour: warnings that need attention.",
+    "panel/border/color": {
+      "description": "Border of the panel.",
       "deprecated": false
     },
     "statusbar/icon/color": {
@@ -6196,60 +6965,44 @@
       "description": "Border of the swatch when it has no colour to show (the hatched chip).",
       "deprecated": false
     },
-    "swatch/border/filled/primary": {
-      "description": "Border of the swatch showing a colour.",
+    "switch/background/enabledOn/color": {
+      "description": "Fill of the switch while on.",
       "deprecated": false
     },
     "switch/background/enabledOff/color": {
       "description": "Fill of the switch while off.",
       "deprecated": false
     },
-    "switch/background/enabledOn/color": {
-      "description": "Fill of the switch while on.",
-      "deprecated": false
-    },
-    "switch/description/enabledOff/color": {
-      "description": "Description colour of the switch while off.",
-      "deprecated": false
-    },
-    "switch/description/enabledOn/color": {
-      "description": "Description colour of the switch while on.",
+    "switch/knob/enabledOn/color": {
+      "description": "Knob colour of the switch while on.",
       "deprecated": false
     },
     "switch/knob/enabledOff/color": {
       "description": "Knob colour of the switch while off.",
       "deprecated": false
     },
-    "switch/knob/enabledOn/color": {
-      "description": "Knob colour of the switch while on.",
+    "switch/description/enabledOn/color": {
+      "description": "Description colour of the switch while on.",
       "deprecated": false
     },
-    "toast/background/error/color": {
-      "description": "Fill of the toast for a failure.",
+    "switch/description/enabledOff/color": {
+      "description": "Description colour of the switch while off.",
+      "deprecated": false
+    },
+    "swatch/border/filled/primary": {
+      "description": "Border of the swatch showing a colour.",
+      "deprecated": false
+    },
+    "tooltipButton/icon/color": {
+      "description": "Icon colour of the tooltipButton.",
       "deprecated": false
     },
     "toast/background/success/color": {
       "description": "Fill of the toast for a confirmation.",
       "deprecated": false
     },
-    "toast/icon/error/color": {
-      "description": "Icon colour of the toast for a failure.",
-      "deprecated": false
-    },
-    "toast/icon/success/color": {
-      "description": "Icon colour of the toast for a confirmation.",
-      "deprecated": false
-    },
-    "toast/title/error/color": {
-      "description": "Title colour of the toast for a failure.",
-      "deprecated": false
-    },
     "toast/title/success/color": {
       "description": "Title colour of the toast for a confirmation.",
-      "deprecated": false
-    },
-    "tooltipButton/icon/color": {
-      "description": "Icon colour of the tooltipButton.",
       "deprecated": false
     },
     "tooltipPopover/background/color": {
@@ -6260,88 +7013,60 @@
       "description": "Border of the tooltipPopover.",
       "deprecated": false
     },
-    "tooltipPopover/text/color": {
-      "description": "Text colour of the tooltipPopover.",
+    "semantic/positive": {
+      "description": "The positive colour: success and good news.",
       "deprecated": false
     },
-    "typography/l/font-size": {
-      "description": "Font size of text style L.",
+    "semantic/negative": {
+      "description": "The negative colour: errors and problems.",
       "deprecated": false
     },
-    "typography/l/line-height": {
-      "description": "Line height of text style L.",
-      "deprecated": false
-    },
-    "typography/m/font-size": {
-      "description": "Font size of text style M.",
-      "deprecated": false
-    },
-    "typography/m/line-height": {
-      "description": "Line height of text style M.",
-      "deprecated": false
-    },
-    "typography/s/font-size": {
-      "description": "Font size of text style S.",
-      "deprecated": false
-    },
-    "typography/s/line-height": {
-      "description": "Line height of text style S.",
-      "deprecated": false
-    },
-    "general/min-height": {
-      "description": "Minimum height of a plugin view (no component uses it yet).",
-      "deprecated": false
-    },
-    "font-family": {
-      "description": "The typeface every text style uses.",
-      "deprecated": false
-    },
-    "general/thickness": {
-      "description": "Thickness of every border, divider line and focus ring.",
-      "deprecated": false
-    },
-    "figmaWindowChrome/title/color": {
-      "description": "Copies the title colour of Figma’s own window, so the plugin matches the Figma window around it.",
-      "deprecated": false
-    },
-    "general/window-radii": {
-      "description": "Corner radius of the plugin window.",
-      "deprecated": false
-    },
-    "gap/xxl": {
-      "description": "Space between the items inside a component, size XXL.",
+    "semantic/warning": {
+      "description": "The warning colour: warnings that need attention.",
       "deprecated": false
     },
     "semantic/pattern/appearance": {
       "description": "How strongly the hatched pattern of an empty value shows, in each colour mode.",
       "deprecated": false
     },
-    "icon/shape": {
-      "description": "Colour of the shapes in the icon artwork of this file.",
+    "primitives/Neutral 1000": {
+      "description": "Step 1000 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
-    "icon/background": {
-      "description": "Background colour behind the icon artwork of this file.",
+    "primitives/Neutral 900": {
+      "description": "Step 900 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
-    "icon/backgroundpreview": {
-      "description": "Background colour of the icon artwork’s previews.",
+    "primitives/Neutral 800": {
+      "description": "Step 800 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
-    "icon/small": {
-      "description": "Stroke weight of small icons.",
+    "primitives/Neutral 700": {
+      "description": "Step 700 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
-    "icon/large": {
-      "description": "Stroke weight of large icons.",
+    "primitives/Neutral 600": {
+      "description": "Step 600 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
-    "icon/xsmall": {
-      "description": "Stroke weight of extra-small icons.",
+    "primitives/Neutral 500": {
+      "description": "Step 500 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
-    "viewport/min-width": {
-      "description": "Narrowest width a screen is designed for, on Desktop and on Phone.",
+    "primitives/Neutral 400": {
+      "description": "Step 400 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+      "deprecated": false
+    },
+    "primitives/Neutral 300": {
+      "description": "Step 300 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+      "deprecated": false
+    },
+    "primitives/Neutral 200": {
+      "description": "Step 200 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+      "deprecated": false
+    },
+    "primitives/Neutral 100": {
+      "description": "Step 100 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
     "primitives/green": {
@@ -6356,48 +7081,168 @@
       "description": "The yellow primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
       "deprecated": false
     },
-    "primitives/Neutral 100": {
-      "description": "Step 100 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "buttonTertiary/iconText/active/color": {
+      "description": "Icon and label colour of the buttonTertiary while hovered or active.",
       "deprecated": false
     },
-    "primitives/Neutral 200": {
-      "description": "Step 200 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "buttonTertiary/background/default/color": {
+      "description": "Fill of the buttonTertiary at rest.",
       "deprecated": false
     },
-    "primitives/Neutral 300": {
-      "description": "Step 300 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "buttonTertiary/background/active/color": {
+      "description": "Fill of the buttonTertiary while hovered or active.",
       "deprecated": false
     },
-    "primitives/Neutral 400": {
-      "description": "Step 400 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "listItem/description/color": {
+      "description": "Description colour of the listItem.",
       "deprecated": false
     },
-    "primitives/Neutral 500": {
-      "description": "Step 500 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "dividerSection/divider/color": {
+      "description": "Divider colour of the dividerSection.",
       "deprecated": false
     },
-    "primitives/Neutral 600": {
-      "description": "Step 600 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "dividerSection/number/color": {
+      "description": "Number colour of the dividerSection.",
       "deprecated": false
     },
-    "primitives/Neutral 700": {
-      "description": "Step 700 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "node/border/disabled/color": {
+      "description": "Border of the node while disabled.",
       "deprecated": false
     },
-    "primitives/Neutral 800": {
-      "description": "Step 800 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "node/icon/disabled/color": {
+      "description": "Icon colour of the node while disabled.",
       "deprecated": false
     },
-    "primitives/Neutral 900": {
-      "description": "Step 900 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "node/label/disabled/color": {
+      "description": "Label colour of the node while disabled.",
       "deprecated": false
     },
-    "primitives/Neutral 1000": {
-      "description": "Step 1000 of the neutral grey scale, a primitive colour. Components take their colours from their own tokens and the semantic ones, never from a primitive directly.",
+    "semantic/content/primary/color": {
+      "description": "The primary text colour of the interface.",
+      "deprecated": false
+    },
+    "semantic/content/secondary/color": {
+      "description": "The secondary text colour of the interface, for labels and supporting text.",
+      "deprecated": false
+    },
+    "input/icon/color": {
+      "description": "Icon colour of the input.",
+      "deprecated": false
+    },
+    "input/value/disabled/color": {
+      "description": "Value colour of the input while disabled.",
+      "deprecated": false
+    },
+    "overflowList/label/hover/color": {
+      "description": "Label colour of the overflowList while hovered.",
+      "deprecated": false
+    },
+    "overflowList/background/hover/color": {
+      "description": "Fill of the overflowList while hovered.",
+      "deprecated": false
+    },
+    "overflowList/border/default/color": {
+      "description": "Border of the overflowList at rest.",
+      "deprecated": false
+    },
+    "overflowList/border/hover/color": {
+      "description": "Border of the overflowList while hovered.",
+      "deprecated": false
+    },
+    "overflow/text/color": {
+      "description": "Text colour of the overflow.",
+      "deprecated": false
+    },
+    "highlight/icon/color": {
+      "description": "Icon colour of the highlight.",
+      "deprecated": false
+    },
+    "tooltipPopover/text/color": {
+      "description": "Text colour of the tooltipPopover.",
+      "deprecated": false
+    },
+    "input/border/hover/color": {
+      "description": "Border of the input while hovered.",
+      "deprecated": false
+    },
+    "toast/icon/success/color": {
+      "description": "Icon colour of the toast for a confirmation.",
+      "deprecated": false
+    },
+    "segmentedControl/background/selected/color": {
+      "description": "Fill of the pill that marks the selected segment of a segmentedControl.",
+      "deprecated": false
+    },
+    "buttonSecondary/background/hover/color": {
+      "description": "Fill of the buttonSecondary while hovered.",
+      "deprecated": false
+    },
+    "buttonSecondary/border/hover/color": {
+      "description": "Border of the buttonSecondary while hovered.",
+      "deprecated": false
+    },
+    "emptyState/icon/positive/color": {
+      "description": "Icon colour of the emptyState in its positive tone.",
+      "deprecated": false
+    },
+    "emptyState/description/color": {
+      "description": "Description colour of the emptyState.",
+      "deprecated": false
+    },
+    "toast/background/error/color": {
+      "description": "Fill of the toast for a failure.",
+      "deprecated": false
+    },
+    "toast/icon/error/color": {
+      "description": "Icon colour of the toast for a failure.",
+      "deprecated": false
+    },
+    "toast/title/error/color": {
+      "description": "Title colour of the toast for a failure.",
+      "deprecated": false
+    },
+    "input/border/focus/color": {
+      "description": "Border of the input while it has the keyboard focus (also the system’s focus ring).",
+      "deprecated": false
+    },
+    "input/border/disabled/color": {
+      "description": "Border of the input while disabled.",
+      "deprecated": false
+    },
+    "modal/icon/color": {
+      "description": "Icon colour of the modal.",
+      "deprecated": false
+    },
+    "modal/background/color": {
+      "description": "Fill of the modal.",
+      "deprecated": false
+    },
+    "semantic/surface/elevationMedium/color": {
+      "description": "Surface colour at medium elevation: the main panel and the base of the plugin.",
+      "deprecated": false
+    },
+    "semantic/surface/elevationLow/color": {
+      "description": "Surface colour at low elevation: a panel that recedes.",
+      "deprecated": false
+    },
+    "panel/background/secondary/color": {
+      "description": "Fill of the panel for Type Secondary.",
+      "deprecated": false
+    },
+    "modal/shadow/color": {
+      "description": "Fill of the modal.",
       "deprecated": false
     }
   },
   "textStyleMeta": {
+    "xxl": {
+      "description": "Text style L: titles, such as a modal’s.",
+      "deprecated": false
+    },
+    "xl": {
+      "description": "Text style L: titles, such as a modal’s.",
+      "deprecated": false
+    },
     "l": {
       "description": "Text style L: titles, such as a modal’s.",
       "deprecated": false
@@ -6409,6 +7254,248 @@
     "s": {
       "description": "Text style S: small text, for labels, descriptions and section titles.",
       "deprecated": false
+    },
+    "xs": {
+      "description": "Text style S: small text, for labels, descriptions and section titles.",
+      "deprecated": false
     }
+  },
+  "tokenIds": {
+    "viewport/min-width": "VariableID:2201:25938",
+    "gap/xxxl": "VariableID:2120:52318",
+    "gap/xxl": "VariableID:402:61663",
+    "radii/input": "VariableID:1:58",
+    "radii/button": "VariableID:31:22591",
+    "radii/swatch": "VariableID:31:22590",
+    "radii/card": "VariableID:622:18618",
+    "radii/modal": "VariableID:723:139714",
+    "radii/tooltip": "VariableID:821:72509",
+    "radii/toast": "VariableID:836:101500",
+    "radii/checkbox": "VariableID:1992:24153",
+    "general/min-height": "VariableID:1:39",
+    "gap/xl": "VariableID:140:37419",
+    "gap/l": "VariableID:402:61662",
+    "gap/m": "VariableID:1:49",
+    "padding/xl": "VariableID:1:316",
+    "padding/l": "VariableID:3:3808",
+    "gap/s": "VariableID:1:57",
+    "gap/xs": "VariableID:2:3467",
+    "padding/m": "VariableID:308:19953",
+    "general/thickness": "VariableID:2:255",
+    "padding/s": "VariableID:1:50",
+    "padding/xs": "VariableID:2:254",
+    "padding/xxs": "VariableID:444:21524",
+    "general/window-radii": "VariableID:162:29607",
+    "icon/xsmall": "VariableID:1695:38765",
+    "icon/small": "VariableID:1695:22631",
+    "icon/large": "VariableID:1695:22632",
+    "button/min-height": "VariableID:1810:27407",
+    "dividerSection/height": "VariableID:1886:22184",
+    "typography/xxl/font-size": "VariableID:2589:21466",
+    "typography/xxl/line-height": "VariableID:2589:21467",
+    "typography/xl/font-size": "VariableID:2589:21464",
+    "typography/xl/line-height": "VariableID:2589:21465",
+    "typography/l/font-size": "VariableID:2201:26375",
+    "typography/l/line-height": "VariableID:2201:26376",
+    "typography/m/font-size": "VariableID:2201:26377",
+    "typography/m/line-height": "VariableID:2201:26378",
+    "typography/s/font-size": "VariableID:2201:26379",
+    "typography/s/line-height": "VariableID:2201:26380",
+    "typography/xs/font-size": "VariableID:2589:21468",
+    "typography/xs/line-height": "VariableID:2589:21469",
+    "font-family": "VariableID:1:73",
+    "icon/shape": "VariableID:789:35607",
+    "icon/background": "VariableID:789:35608",
+    "icon/backgroundpreview": "VariableID:789:35609",
+    "semantic/surface/elevationHigh/color": "VariableID:109:179417",
+    "actionbar/background/color": "VariableID:1880:41634",
+    "actionbar/border/color": "VariableID:1880:41635",
+    "badge/background/negative/color": "VariableID:789:16788",
+    "buttonList/background/hover/color": "VariableID:789:35433",
+    "buttonList/background/selected/color": "VariableID:1045:16556",
+    "buttonList/iconPrimary/color": "VariableID:789:35436",
+    "buttonList/iconSecondary/color": "VariableID:1167:27819",
+    "buttonList/text/default/color": "VariableID:789:35437",
+    "buttonList/text/hover/color": "VariableID:1045:17032",
+    "buttonList/text/selected/color": "VariableID:1045:17033",
+    "badge/background/warning/color": "VariableID:789:16789",
+    "badge/background/positive/color": "VariableID:789:16790",
+    "badge/background/neutral/color": "VariableID:789:16791",
+    "badge/label/negative/color": "VariableID:789:16792",
+    "badge/label/warning/color": "VariableID:789:16793",
+    "badge/label/positive/color": "VariableID:789:16794",
+    "badge/label/neutral/color": "VariableID:789:16795",
+    "badge/icon/negative/color": "VariableID:789:16796",
+    "badge/icon/warning/color": "VariableID:789:16797",
+    "badge/icon/positive/color": "VariableID:789:16798",
+    "badge/icon/neutral/color": "VariableID:789:16799",
+    "buttonPrimary/background/color": "VariableID:166:35919",
+    "buttonPrimary/iconText/color": "VariableID:166:35920",
+    "buttonSecondary/background/default/color": "VariableID:383:51785",
+    "buttonSecondary/border/default/color": "VariableID:49:9664",
+    "buttonSecondary/text/color": "VariableID:853:16331",
+    "buttonSecondary/icon/color": "VariableID:49:9802",
+    "buttonTertiary/iconText/default/color": "VariableID:67:46535",
+    "buttonQuaternary/iconText/color": "VariableID:937:16208",
+    "card/border/color": "VariableID:2120:62603",
+    "checkbox/border/default/color": "VariableID:1967:23380",
+    "checkbox/border/selected/color": "VariableID:1967:23381",
+    "checkbox/text/default/color": "VariableID:1967:23384",
+    "checkbox/text/selected/color": "VariableID:1967:23385",
+    "checkbox/background/default/color": "VariableID:1967:23389",
+    "checkbox/background/selected/color": "VariableID:1967:23390",
+    "checkbox/icon/selected/color": "VariableID:1967:23395",
+    "checkbox/description/color": "VariableID:2064:28413",
+    "buttonQuaternary/background/hover/color": "VariableID:937:16211",
+    "dividerLine/border/color": "VariableID:58:10490",
+    "dividerSection/title/color": "VariableID:507:90984",
+    "emptyState/title/color": "VariableID:789:35432",
+    "emptyState/icon/neutral/color": "VariableID:789:35431",
+    "figmaWindowChrome/title/color": "VariableID:45:250388",
+    "figmaWindowChrome/divider/color": "VariableID:45:250389",
+    "figmaWindowChrome/background/color": "VariableID:45:250390",
+    "figmaWindowChrome/button/color": "VariableID:45:250391",
+    "highlight/background/color": "VariableID:146:83284",
+    "highlightSelector/border/color": "VariableID:789:35604",
+    "highlight/text/color": "VariableID:146:83285",
+    "input/label/color": "VariableID:45:217739",
+    "loader/spinner/color": "VariableID:2004:55126",
+    "loader/title/color": "VariableID:2004:55125",
+    "loader/description/color": "VariableID:2004:55130",
+    "loader/background/color": "VariableID:2004:55124",
+    "loader/shadow/x": "VariableID:2588:669",
+    "loader/shadow/y": "VariableID:2588:670",
+    "loader/shadow/blur": "VariableID:2588:671",
+    "loader/shadow/spread": "VariableID:2588:672",
+    "loader/shadow/color": "VariableID:2588:673",
+    "listItem/icon/color": "VariableID:505:61001",
+    "listItem/title/color": "VariableID:505:61000",
+    "input/value/filled/color": "VariableID:45:217740",
+    "input/value/empty/color": "VariableID:45:217742",
+    "input/background/filled/color": "VariableID:47:7783",
+    "input/border/default/color": "VariableID:47:7784",
+    "modal/title/color": "VariableID:719:29926",
+    "node/background/idle/color": "VariableID:2020:24114",
+    "node/background/hover/color": "VariableID:1758:42516",
+    "node/background/selected/color": "VariableID:665:1325469",
+    "node/border/idle/color": "VariableID:723:147509",
+    "node/border/default/color": "VariableID:665:1325465",
+    "node/border/hover/color": "VariableID:853:16329",
+    "node/border/selected/color": "VariableID:665:1325466",
+    "node/icon/idle/color": "VariableID:723:147510",
+    "node/icon/default/color": "VariableID:665:1325464",
+    "node/icon/hover/color": "VariableID:1758:42515",
+    "node/icon/selected/color": "VariableID:665:1325474",
+    "node/label/idle/color": "VariableID:723:147511",
+    "node/label/default/color": "VariableID:665:1325470",
+    "node/label/hover/color": "VariableID:1758:42514",
+    "node/label/selected/color": "VariableID:665:1325476",
+    "overflow/background/color": "VariableID:65:12323",
+    "overflow/border/color": "VariableID:65:12324",
+    "overflowList/background/default/color": "VariableID:789:35418",
+    "overflowList/label/default/color": "VariableID:789:35419",
+    "overlay/color": "VariableID:162:29608",
+    "panel/background/primary/color": "VariableID:109:179416",
+    "radioButton/border/default/color": "VariableID:725:17621",
+    "radioButton/border/selected/color": "VariableID:725:17622",
+    "radioButton/border/current/color": "VariableID:725:17623",
+    "radioButton/border/unselected/color": "VariableID:725:17624",
+    "radioButton/text/default/color": "VariableID:725:17625",
+    "radioButton/text/selected/color": "VariableID:725:17626",
+    "radioButton/text/current/color": "VariableID:725:17627",
+    "radioButton/text/unselected/color": "VariableID:725:17628",
+    "radioButton/description/color": "VariableID:725:17629",
+    "radioButton/background/default/color": "VariableID:727:18102",
+    "radioButton/background/selected/color": "VariableID:727:18103",
+    "segmentedControl/background/default/color": "VariableID:665:1353074",
+    "segmentedControl/border/default/color": "VariableID:665:1353087",
+    "segmentedControl/border/selected/color": "VariableID:665:1353078",
+    "segmentedControl/icon/default/color": "VariableID:665:1353080",
+    "segmentedControl/icon/selected/color": "VariableID:665:1353082",
+    "segmentedControl/label/default/color": "VariableID:665:1353084",
+    "segmentedControl/label/selected/color": "VariableID:665:1353086",
+    "panel/border/color": "VariableID:383:16887",
+    "statusbar/icon/color": "VariableID:789:38387",
+    "statusbar/text/color": "VariableID:789:38386",
+    "swatch/border/empty/primary": "VariableID:112:456839",
+    "switch/background/enabledOn/color": "VariableID:2120:3399",
+    "switch/background/enabledOff/color": "VariableID:2120:3402",
+    "switch/knob/enabledOn/color": "VariableID:2120:3400",
+    "switch/knob/enabledOff/color": "VariableID:2120:3403",
+    "switch/description/enabledOn/color": "VariableID:2120:3401",
+    "switch/description/enabledOff/color": "VariableID:2120:3509",
+    "swatch/border/filled/primary": "VariableID:112:456837",
+    "tooltipButton/icon/color": "VariableID:1810:27213",
+    "toast/background/success/color": "VariableID:68:51978",
+    "toast/title/success/color": "VariableID:68:51980",
+    "tooltipPopover/background/color": "VariableID:821:72510",
+    "tooltipPopover/border/color": "VariableID:821:72512",
+    "semantic/positive": "VariableID:2:200",
+    "semantic/negative": "VariableID:137:115592",
+    "semantic/warning": "VariableID:364:64508",
+    "semantic/pattern/appearance": "VariableID:665:1352674",
+    "primitives/Neutral 1000": "VariableID:3:4325",
+    "primitives/Neutral 900": "VariableID:17:1083805",
+    "primitives/Neutral 800": "VariableID:1:378",
+    "primitives/Neutral 700": "VariableID:17:1086662",
+    "primitives/Neutral 600": "VariableID:1:77",
+    "primitives/Neutral 500": "VariableID:2:3727",
+    "primitives/Neutral 400": "VariableID:1:165",
+    "primitives/Neutral 300": "VariableID:1:137",
+    "primitives/Neutral 200": "VariableID:1:75",
+    "primitives/Neutral 100": "VariableID:1:76",
+    "primitives/green": "VariableID:45:217738",
+    "primitives/red": "VariableID:137:115396",
+    "primitives/yellow": "VariableID:137:115397",
+    "buttonTertiary/iconText/active/color": "VariableID:109:375352",
+    "buttonTertiary/background/default/color": "VariableID:112:456835",
+    "buttonTertiary/background/active/color": "VariableID:112:456836",
+    "listItem/description/color": "VariableID:505:61002",
+    "dividerSection/divider/color": "VariableID:507:90986",
+    "dividerSection/number/color": "VariableID:507:90985",
+    "node/border/disabled/color": "VariableID:786:16691",
+    "node/icon/disabled/color": "VariableID:786:16692",
+    "node/label/disabled/color": "VariableID:786:16693",
+    "semantic/content/primary/color": "VariableID:789:16800",
+    "semantic/content/secondary/color": "VariableID:789:16801",
+    "input/icon/color": "VariableID:789:35374",
+    "input/value/disabled/color": "VariableID:789:35375",
+    "overflowList/label/hover/color": "VariableID:789:35420",
+    "overflowList/background/hover/color": "VariableID:789:35421",
+    "overflowList/border/default/color": "VariableID:789:35426",
+    "overflowList/border/hover/color": "VariableID:789:35427",
+    "overflow/text/color": "VariableID:789:35429",
+    "highlight/icon/color": "VariableID:789:35606",
+    "tooltipPopover/text/color": "VariableID:821:72511",
+    "input/border/hover/color": "VariableID:821:72599",
+    "toast/icon/success/color": "VariableID:836:101596",
+    "segmentedControl/background/selected/color": "VariableID:959:17841",
+    "buttonSecondary/background/hover/color": "VariableID:1002:36587",
+    "buttonSecondary/border/hover/color": "VariableID:1002:36588",
+    "emptyState/icon/positive/color": "VariableID:1431:21239",
+    "emptyState/description/color": "VariableID:1813:21614",
+    "toast/background/error/color": "VariableID:1860:822",
+    "toast/icon/error/color": "VariableID:1860:823",
+    "toast/title/error/color": "VariableID:1860:824",
+    "input/border/focus/color": "VariableID:1868:443",
+    "input/border/disabled/color": "VariableID:1992:24246",
+    "modal/icon/color": "VariableID:2004:36133",
+    "modal/background/color": "VariableID:719:29922",
+    "semantic/surface/elevationMedium/color": "VariableID:2004:49911",
+    "semantic/surface/elevationLow/color": "VariableID:2004:49912",
+    "panel/background/secondary/color": "VariableID:2287:68245",
+    "modal/shadow/x": "VariableID:2587:28911",
+    "modal/shadow/y": "VariableID:2587:28912",
+    "modal/shadow/blur": "VariableID:2587:28909",
+    "modal/shadow/spread": "VariableID:2587:28910",
+    "modal/shadow/color": "VariableID:2587:28908"
+  },
+  "textStyleIds": {
+    "xxl": "S:8dad8c50f5b14f38a5ea6ea96b1a75cd184099fe,",
+    "xl": "S:1b8d8722d56de2640459e5dc78985ba9f21a4dc5,",
+    "l": "S:2db72aaf833b9c26433358f45ea51aca40b17bf4,",
+    "m": "S:7daeb45f670efa6ae3d542cf6d99c7224dc524c2,",
+    "s": "S:e64beb0f011485fd0338c6c9485e49a4128e665c,",
+    "xs": "S:a99fcc1cf79e9acadd56dbf52f937b2f51acd7c0,"
   }
 }
