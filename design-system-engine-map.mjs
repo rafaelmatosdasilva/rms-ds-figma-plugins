@@ -133,6 +133,9 @@ export const SYSTEM_VARS = new Set([
   '--typography-m-font-size', '--typography-m-font-weight', '--typography-m-line-height',
   '--typography-s-font-size', '--typography-s-font-weight', '--typography-s-line-height',
   '--typography-l-font-size', '--typography-l-font-weight', '--typography-l-line-height',
+  '--typography-xxl-font-size', '--typography-xxl-font-weight', '--typography-xxl-line-height',
+  '--typography-xl-font-size', '--typography-xl-font-weight', '--typography-xl-line-height',
+  '--typography-xs-font-size', '--typography-xs-font-weight', '--typography-xs-line-height',
   // Structural sizing
   '--general-min-height', '--general-thickness',
   '--radii-button', '--radii-swatch', '--radii-modal', '--radii-toast',
@@ -202,6 +205,15 @@ export const TYPO = {
   '--typography-l-font-size':   ['l', 'size'],
   '--typography-l-font-weight': ['l', 'weight'],
   '--typography-l-line-height':     ['l', 'lh'],
+  '--typography-xxl-font-size':   ['xxl', 'size'],
+  '--typography-xxl-font-weight': ['xxl', 'weight'],
+  '--typography-xxl-line-height': ['xxl', 'lh'],
+  '--typography-xl-font-size':    ['xl', 'size'],
+  '--typography-xl-font-weight':  ['xl', 'weight'],
+  '--typography-xl-line-height':  ['xl', 'lh'],
+  '--typography-xs-font-size':    ['xs', 'size'],
+  '--typography-xs-font-weight':  ['xs', 'weight'],
+  '--typography-xs-line-height':  ['xs', 'lh'],
 };
 
 // ─── EFFECTS: hardcoded CSS effects that must be present per selector ─────────

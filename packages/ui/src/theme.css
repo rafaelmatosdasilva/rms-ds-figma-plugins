@@ -2,16 +2,26 @@
     /* Font family */
     --font-family: Inter;
 
-    /* Type scale — mirrors Figma font-scale variables m / s / l */
-    --typography-m-font-size:   11px;
-    --typography-m-font-weight: 600;
-    --typography-m-line-height:     16px;
-    --typography-s-font-size:   10px;
-    --typography-s-font-weight: 700;
-    --typography-s-line-height:     15px;
-    --typography-l-font-size:   13px;
+    /* Type scale — Figma's six text styles (typography/xxl to xs), Desktop values here; the smaller
+       breakpoints below. */
+    --typography-xxl-font-size:   19px;
+    --typography-xxl-font-weight: 600;
+    --typography-xxl-line-height: 22px;
+    --typography-xl-font-size:    16px;
+    --typography-xl-font-weight:  600;
+    --typography-xl-line-height:  19px;
+    --typography-l-font-size:   14px;
     --typography-l-font-weight: 600;
-    --typography-l-line-height:     17px;
+    --typography-l-line-height:     18px;
+    --typography-m-font-size:   12px;
+    --typography-m-font-weight: 600;
+    --typography-m-line-height:     17px;
+    --typography-s-font-size:   11px;
+    --typography-s-font-weight: 700;
+    --typography-s-line-height:     16px;
+    --typography-xs-font-size:    10px;
+    --typography-xs-font-weight:  700;
+    --typography-xs-line-height:  14px;
 
     /* Radius scale — aligned to Figma DS */
     --radii-button:    24px;  /* radii/button: buttons, nodes, badges and every other pill */
@@ -50,8 +60,9 @@
 
     /* Spacing tokens — Figma DS (gap/*, padding/*, general/*) */
     --general-min-height:  60px;  /* general/min-height */
-    --button-min-height: 24px; /* button/min-height — the 24px control height (was --general-min-height before the DS split the two) */
+    --button-min-height: 24px; /* button/min-height: 24px on Desktop and Laptop, 32px on Tablet and Phone (was --general-min-height before the DS split the two) */
     --dividerSection-height: 6px; /* dividerSection/height — the level/priority dot box (DS 135:46577 binds it to the Level ellipse) */
+    /* Desktop values; the smaller breakpoints below. */
     --gap-xs:      2px;
     --gap-s:       4px;
     --gap-m:       8px;
@@ -61,8 +72,8 @@
     --gap-xxxl:    32px;   /* gap/xxxl */
     --padding-xxs:  2px;
     --padding-xs:  4px;
-    --padding-s:   8px;
-    --padding-m:   12px;
+    --padding-s:   10px;
+    --padding-m:   14px;
     --padding-l:   16px;
     --padding-xl:  24px;
 
@@ -291,19 +302,34 @@
        in COVERED; declare a var again when a plugin actually renders a listItem. */
   }
 
-  /* Sizing, Phone mode: Figma draws Phone frames at 350px and Desktop at 1680px (viewport/min-width).
-     Phone applies on a phone or tablet (a touch screen with no hover) and in any window narrower than
-     480px. The plugin windows are 600 to 1000px wide on a desktop, so they keep Desktop. */
-  @media (max-width: 480px), (hover: none) and (pointer: coarse) {
-    :root {
-      --padding-xxs: 4px;          /* padding/xxs, Phone */
-      --padding-xs: 8px;           /* padding/xs, Phone */
-      --padding-s: 10px;           /* padding/s, Phone */
-      --padding-m: 14px;           /* padding/m, Phone */
-      --padding-xl: 20px;          /* padding/xl, Phone */
-      --button-min-height: 32px;   /* button/min-height, Phone */
-    }
+  /* Sizing, by breakpoint (Figma's Sizing collection, viewport/min-width: Phone 360px, Tablet 768px, Laptop 1280px,
+     Desktop 1680px). Desktop is the base above, as the components are drawn. A plugin window is 600-1000px wide inside
+     Figma, so it keeps Desktop whatever its width: the other breakpoints apply only where a page opts in with
+     data-breakpoint on the root. Each block sets all that differs from Desktop, so it reads whole; Tablet and Phone
+     have the same values. */
+  :root[data-breakpoint="laptop"] {
+    --padding-m: 12px;  --padding-xl: 20px;
+    --typography-xxl-line-height: 21px;
   }
+  :root[data-breakpoint="tablet"] {
+    --gap-s: 3px;  --gap-m: 4px;  --gap-l: 8px;  --gap-xl: 12px;  --gap-xxl: 20px;  --gap-xxxl: 24px;
+    --padding-s: 8px;  --padding-m: 12px;  --padding-xl: 20px;
+    --button-min-height: 32px;
+    --typography-xxl-font-size: 17px;  --typography-xl-font-size: 15px;  --typography-l-font-size: 13px;
+    --typography-m-font-size: 11px;  --typography-s-font-size: 10px;  --typography-xs-font-size: 9px;
+    --typography-xxl-line-height: 19px;  --typography-xl-line-height: 18px;  --typography-l-line-height: 17px;
+    --typography-m-line-height: 16px;  --typography-s-line-height: 15px;  --typography-xs-line-height: 13px;
+  }
+  :root[data-breakpoint="phone"] {
+    --gap-s: 3px;  --gap-m: 4px;  --gap-l: 8px;  --gap-xl: 12px;  --gap-xxl: 20px;  --gap-xxxl: 24px;
+    --padding-s: 8px;  --padding-m: 12px;  --padding-xl: 20px;
+    --button-min-height: 32px;
+    --typography-xxl-font-size: 17px;  --typography-xl-font-size: 15px;  --typography-l-font-size: 13px;
+    --typography-m-font-size: 11px;  --typography-s-font-size: 10px;  --typography-xs-font-size: 9px;
+    --typography-xxl-line-height: 19px;  --typography-xl-line-height: 18px;  --typography-l-line-height: 17px;
+    --typography-m-line-height: 16px;  --typography-s-line-height: 15px;  --typography-xs-line-height: 13px;
+  }
+
 
   @media (prefers-color-scheme: dark) {
     :root {

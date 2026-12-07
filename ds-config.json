@@ -107,7 +107,35 @@
     ],
     "namingConvention": {
       "iconTextAlias": false
-    }
+    },
+    "collections": [
+      {
+        "name": "Sizing",
+        "kind": "scalar",
+        "modes": [
+          {
+            "name": "Desktop",
+            "snapshotKey": "desktop",
+            "cssSelector": "root"
+          },
+          {
+            "name": "Laptop",
+            "snapshotKey": "laptop",
+            "cssSelector": "data:breakpoint=laptop"
+          },
+          {
+            "name": "Tablet",
+            "snapshotKey": "tablet",
+            "cssSelector": "data:breakpoint=tablet"
+          },
+          {
+            "name": "Phone",
+            "snapshotKey": "phone",
+            "cssSelector": "data:breakpoint=phone"
+          }
+        ]
+      }
+    ]
   },
   "paths": {
     "themeCSS": "packages/ui/src/theme.css",
@@ -282,7 +310,16 @@
     "--icon-small",
     "--icon-large",
     "--gap-xxl",
-    "--panel-border"
+    "--panel-border",
+    "--typography-xxl-font-size",
+    "--typography-xxl-font-weight",
+    "--typography-xxl-line-height",
+    "--typography-xl-font-size",
+    "--typography-xl-font-weight",
+    "--typography-xl-line-height",
+    "--typography-xs-font-size",
+    "--typography-xs-font-weight",
+    "--typography-xs-line-height"
   ],
   "knownPhantomBorderExceptions": [
     ".switch-input:focus-visible + .switch-track",
@@ -457,7 +494,7 @@
       ".sb-type-icon"
     ]
   },
-  "_knownUnusedVarsNote": "DS tokens with no consumer in these plugins yet. general/min-height (60px) and the icon/* stroke weights arrived 2026-07-30; the 24px control height is --button-min-height. emptyState/description has no rendered description element (emptyState is in knownUnimplementedComponents). gap/xxl lost its one consumer on 2026-10-06, when Tokens to Ink's Format radios moved into the system's radioButtonGroup (its slot is gap/xxxl in Figma). panel/border lost its consumer on 2026-10-12: the panel draws no border, as Figma has it, though Figma keeps the variable.",
+  "_knownUnusedVarsNote": "DS tokens with no consumer in these plugins yet. general/min-height (60px) and the icon/* stroke weights arrived 2026-07-30; the 24px control height is --button-min-height. emptyState/description has no rendered description element (emptyState is in knownUnimplementedComponents). gap/xxl lost its one consumer on 2026-10-06, when Tokens to Ink's Format radios moved into the system's radioButtonGroup (its slot is gap/xxxl in Figma). panel/border lost its consumer on 2026-10-12: the panel draws no border, as Figma has it, though Figma keeps the variable. The xxl, xl and xs text styles arrived in Figma on 2026-12-07; no plugin text uses them yet.",
   "frameworkComponents": false,
   "htmlRealization": true,
   "htmlRealizationStrict": false,

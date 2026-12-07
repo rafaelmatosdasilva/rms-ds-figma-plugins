@@ -1,5 +1,5 @@
 {
-  "_updated": "2026-12-07T15:50:00.015Z",
+  "_updated": "2026-12-07T16:32:59.088Z",
   "_modeOrder": {
     "Sizing": [
       "phone",
@@ -354,8 +354,8 @@
     "general/min-height": "60px",
     "gap/xl": "12px",
     "gap/l": "8px",
-    "padding/xl": "20px",
     "gap/m": "4px",
+    "padding/xl": "20px",
     "padding/l": "16px",
     "gap/s": "3px",
     "gap/xs": "2px",
@@ -370,18 +370,46 @@
     "icon/large": "2px",
     "button/min-height": "32px",
     "dividerSection/height": "6px",
+    "typography/xxl/font-size": "17px",
+    "typography/xxl/line-height": "19px",
+    "typography/xl/font-size": "15px",
+    "typography/xl/line-height": "18px",
     "typography/l/font-size": "13px",
     "typography/l/line-height": "17px",
     "typography/m/font-size": "11px",
     "typography/m/line-height": "16px",
     "typography/s/font-size": "10px",
-    "typography/s/line-height": "15px"
+    "typography/s/line-height": "15px",
+    "typography/xs/font-size": "9px",
+    "typography/xs/line-height": "13px"
   },
   "typography": {
-    "l": {
-      "size": "13px",
+    "xxl": {
+      "size": "19px",
       "weight": "600",
-      "lh": "17px",
+      "lh": "22px",
+      "family": "inter",
+      "vars": {
+        "size": "typography/xxl/font-size",
+        "lh": "typography/xxl/line-height",
+        "family": "font-family"
+      }
+    },
+    "xl": {
+      "size": "16px",
+      "weight": "600",
+      "lh": "19px",
+      "family": "inter",
+      "vars": {
+        "size": "typography/xl/font-size",
+        "lh": "typography/xl/line-height",
+        "family": "font-family"
+      }
+    },
+    "l": {
+      "size": "14px",
+      "weight": "600",
+      "lh": "18px",
       "family": "inter",
       "vars": {
         "size": "typography/l/font-size",
@@ -390,9 +418,9 @@
       }
     },
     "m": {
-      "size": "11px",
+      "size": "12px",
       "weight": "600",
-      "lh": "16px",
+      "lh": "17px",
       "family": "inter",
       "vars": {
         "size": "typography/m/font-size",
@@ -401,13 +429,24 @@
       }
     },
     "s": {
-      "size": "10px",
+      "size": "11px",
       "weight": "700",
-      "lh": "15px",
+      "lh": "16px",
       "family": "inter",
       "vars": {
         "size": "typography/s/font-size",
         "lh": "typography/s/line-height",
+        "family": "font-family"
+      }
+    },
+    "xs": {
+      "size": "10px",
+      "weight": "700",
+      "lh": "14px",
+      "family": "inter",
+      "vars": {
+        "size": "typography/xs/font-size",
+        "lh": "typography/xs/line-height",
         "family": "font-family"
       }
     }
@@ -1501,120 +1540,232 @@
     "Sizing": {
       "modes": [
         {
-          "name": "Phone",
-          "snapshotKey": "phone"
-        },
-        {
-          "name": "Tablet",
-          "snapshotKey": "tablet"
+          "name": "Desktop",
+          "snapshotKey": "desktop",
+          "cssSelector": "root"
         },
         {
           "name": "Laptop",
-          "snapshotKey": "laptop"
+          "snapshotKey": "laptop",
+          "cssSelector": "media:(max-width: 1679px)"
         },
         {
-          "name": "Desktop",
-          "snapshotKey": "desktop"
+          "name": "Tablet",
+          "snapshotKey": "tablet",
+          "cssSelector": "media:(max-width: 1279px)"
+        },
+        {
+          "name": "Phone",
+          "snapshotKey": "phone",
+          "cssSelector": "media:(max-width: 767px)"
         }
       ],
       "vars": {
         "viewport/min-width": {
           "kind": "scalar",
           "values": {
-            "phone": "360px",
-            "tablet": "768px",
+            "desktop": "1680px",
             "laptop": "1280px",
-            "desktop": "1680px"
+            "tablet": "768px",
+            "phone": "360px"
           }
         },
         "gap/xxxl": {
           "kind": "scalar",
           "values": {
-            "phone": "24px",
-            "tablet": "24px",
+            "desktop": "32px",
             "laptop": "32px",
-            "desktop": "32px"
+            "tablet": "24px",
+            "phone": "24px"
           }
         },
         "gap/xxl": {
           "kind": "scalar",
           "values": {
-            "phone": "20px",
-            "tablet": "20px",
+            "desktop": "24px",
             "laptop": "24px",
-            "desktop": "24px"
+            "tablet": "20px",
+            "phone": "20px"
           }
         },
         "gap/xl": {
           "kind": "scalar",
           "values": {
-            "phone": "12px",
-            "tablet": "12px",
+            "desktop": "16px",
             "laptop": "16px",
-            "desktop": "16px"
+            "tablet": "12px",
+            "phone": "12px"
           }
         },
         "gap/l": {
           "kind": "scalar",
           "values": {
-            "phone": "8px",
-            "tablet": "8px",
+            "desktop": "12px",
             "laptop": "12px",
-            "desktop": "12px"
-          }
-        },
-        "padding/xl": {
-          "kind": "scalar",
-          "values": {
-            "phone": "20px",
-            "tablet": "20px",
-            "laptop": "20px",
-            "desktop": "24px"
+            "tablet": "8px",
+            "phone": "8px"
           }
         },
         "gap/m": {
           "kind": "scalar",
           "values": {
-            "phone": "4px",
-            "tablet": "4px",
+            "desktop": "8px",
             "laptop": "8px",
-            "desktop": "8px"
+            "tablet": "4px",
+            "phone": "4px"
+          }
+        },
+        "padding/xl": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "24px",
+            "laptop": "20px",
+            "tablet": "20px",
+            "phone": "20px"
           }
         },
         "gap/s": {
           "kind": "scalar",
           "values": {
-            "phone": "3px",
-            "tablet": "3px",
+            "desktop": "4px",
             "laptop": "4px",
-            "desktop": "4px"
+            "tablet": "3px",
+            "phone": "3px"
           }
         },
         "padding/m": {
           "kind": "scalar",
           "values": {
-            "phone": "12px",
-            "tablet": "12px",
+            "desktop": "14px",
             "laptop": "12px",
-            "desktop": "14px"
+            "tablet": "12px",
+            "phone": "12px"
           }
         },
         "padding/s": {
           "kind": "scalar",
           "values": {
-            "phone": "8px",
-            "tablet": "8px",
+            "desktop": "10px",
             "laptop": "10px",
-            "desktop": "10px"
+            "tablet": "8px",
+            "phone": "8px"
           }
         },
         "button/min-height": {
           "kind": "scalar",
           "values": {
-            "phone": "32px",
-            "tablet": "32px",
+            "desktop": "24px",
             "laptop": "24px",
-            "desktop": "24px"
+            "tablet": "32px",
+            "phone": "32px"
+          }
+        },
+        "typography/xxl/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "19px",
+            "laptop": "19px",
+            "tablet": "17px",
+            "phone": "17px"
+          }
+        },
+        "typography/xxl/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "22px",
+            "laptop": "21px",
+            "tablet": "19px",
+            "phone": "19px"
+          }
+        },
+        "typography/xl/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "16px",
+            "laptop": "16px",
+            "tablet": "15px",
+            "phone": "15px"
+          }
+        },
+        "typography/xl/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "19px",
+            "laptop": "19px",
+            "tablet": "18px",
+            "phone": "18px"
+          }
+        },
+        "typography/l/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "14px",
+            "laptop": "14px",
+            "tablet": "13px",
+            "phone": "13px"
+          }
+        },
+        "typography/l/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "18px",
+            "laptop": "18px",
+            "tablet": "17px",
+            "phone": "17px"
+          }
+        },
+        "typography/m/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "12px",
+            "laptop": "12px",
+            "tablet": "11px",
+            "phone": "11px"
+          }
+        },
+        "typography/m/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "17px",
+            "laptop": "17px",
+            "tablet": "16px",
+            "phone": "16px"
+          }
+        },
+        "typography/s/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "11px",
+            "laptop": "11px",
+            "tablet": "10px",
+            "phone": "10px"
+          }
+        },
+        "typography/s/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "16px",
+            "laptop": "16px",
+            "tablet": "15px",
+            "phone": "15px"
+          }
+        },
+        "typography/xs/font-size": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "10px",
+            "laptop": "10px",
+            "tablet": "9px",
+            "phone": "9px"
+          }
+        },
+        "typography/xs/line-height": {
+          "kind": "scalar",
+          "values": {
+            "desktop": "14px",
+            "laptop": "14px",
+            "tablet": "13px",
+            "phone": "13px"
           }
         }
       }
@@ -1644,12 +1795,12 @@
   },
   "brokenAliases": [],
   "_built": {
-    "code": "0daa5c9f6f0a53d57dadacbcf0462ad8cc70b680",
+    "code": "61f0d839d7c142b77a99b0b16a1546c7bafd230f",
     "dirty": true,
     "figma": null,
-    "figmaRead": "2026-12-07T15:50:00.015Z",
-    "engine": "9ca670787913b9f46013891afa38c63dacabdacf",
-    "at": "2026-12-07T15:50:00.117Z"
+    "figmaRead": "2026-12-07T16:32:59.088Z",
+    "engine": "543f48e0ec0414cc41b4d51ec2c0897247cde035",
+    "at": "2026-12-07T16:32:59.098Z"
   },
   "figmaTokens": {
     "collections": [
@@ -1900,6 +2051,21 @@
         }
       },
       {
+        "name": "gap/m",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "GAP"
+        ],
+        "description": "Space between the items inside a component, size M.",
+        "values": {
+          "Phone": "4px",
+          "Tablet": "4px",
+          "Laptop": "8px",
+          "Desktop": "8px"
+        }
+      },
+      {
         "name": "padding/xl",
         "collection": "Sizing",
         "kind": "FLOAT",
@@ -1913,21 +2079,6 @@
           "Tablet": "20px",
           "Laptop": "20px",
           "Desktop": "24px"
-        }
-      },
-      {
-        "name": "gap/m",
-        "collection": "Sizing",
-        "kind": "FLOAT",
-        "scopes": [
-          "GAP"
-        ],
-        "description": "Space between the items inside a component, size M.",
-        "values": {
-          "Phone": "4px",
-          "Tablet": "4px",
-          "Laptop": "8px",
-          "Desktop": "8px"
         }
       },
       {
@@ -2157,6 +2308,66 @@
         }
       },
       {
+        "name": "typography/xxl/font-size",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "description": "Font size of text style L.",
+        "values": {
+          "Phone": "17px",
+          "Tablet": "17px",
+          "Laptop": "19px",
+          "Desktop": "19px"
+        }
+      },
+      {
+        "name": "typography/xxl/line-height",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "description": "Line height of text style L.",
+        "values": {
+          "Phone": "19px",
+          "Tablet": "19px",
+          "Laptop": "21px",
+          "Desktop": "22px"
+        }
+      },
+      {
+        "name": "typography/xl/font-size",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "description": "Font size of text style L.",
+        "values": {
+          "Phone": "15px",
+          "Tablet": "15px",
+          "Laptop": "16px",
+          "Desktop": "16px"
+        }
+      },
+      {
+        "name": "typography/xl/line-height",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "description": "Line height of text style L.",
+        "values": {
+          "Phone": "18px",
+          "Tablet": "18px",
+          "Laptop": "19px",
+          "Desktop": "19px"
+        }
+      },
+      {
         "name": "typography/l/font-size",
         "collection": "Sizing",
         "kind": "FLOAT",
@@ -2167,8 +2378,8 @@
         "values": {
           "Phone": "13px",
           "Tablet": "13px",
-          "Laptop": "13px",
-          "Desktop": "13px"
+          "Laptop": "14px",
+          "Desktop": "14px"
         }
       },
       {
@@ -2182,8 +2393,8 @@
         "values": {
           "Phone": "17px",
           "Tablet": "17px",
-          "Laptop": "17px",
-          "Desktop": "17px"
+          "Laptop": "18px",
+          "Desktop": "18px"
         }
       },
       {
@@ -2197,8 +2408,8 @@
         "values": {
           "Phone": "11px",
           "Tablet": "11px",
-          "Laptop": "11px",
-          "Desktop": "11px"
+          "Laptop": "12px",
+          "Desktop": "12px"
         }
       },
       {
@@ -2212,8 +2423,8 @@
         "values": {
           "Phone": "16px",
           "Tablet": "16px",
-          "Laptop": "16px",
-          "Desktop": "16px"
+          "Laptop": "17px",
+          "Desktop": "17px"
         }
       },
       {
@@ -2227,8 +2438,8 @@
         "values": {
           "Phone": "10px",
           "Tablet": "10px",
-          "Laptop": "10px",
-          "Desktop": "10px"
+          "Laptop": "11px",
+          "Desktop": "11px"
         }
       },
       {
@@ -2242,8 +2453,38 @@
         "values": {
           "Phone": "15px",
           "Tablet": "15px",
-          "Laptop": "15px",
-          "Desktop": "15px"
+          "Laptop": "16px",
+          "Desktop": "16px"
+        }
+      },
+      {
+        "name": "typography/xs/font-size",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "description": "Font size of text style S.",
+        "values": {
+          "Phone": "9px",
+          "Tablet": "9px",
+          "Laptop": "10px",
+          "Desktop": "10px"
+        }
+      },
+      {
+        "name": "typography/xs/line-height",
+        "collection": "Sizing",
+        "kind": "FLOAT",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "description": "Line height of text style S.",
+        "values": {
+          "Phone": "13px",
+          "Tablet": "13px",
+          "Laptop": "14px",
+          "Desktop": "14px"
         }
       },
       {
@@ -4815,16 +5056,16 @@
         "GAP"
       ]
     },
+    "VariableID:1:49": {
+      "name": "gap/m",
+      "scopes": [
+        "GAP"
+      ]
+    },
     "VariableID:1:316": {
       "name": "padding/xl",
       "scopes": [
         "WIDTH_HEIGHT",
-        "GAP"
-      ]
-    },
-    "VariableID:1:49": {
-      "name": "gap/m",
-      "scopes": [
         "GAP"
       ]
     },
@@ -4922,6 +5163,30 @@
         "GAP"
       ]
     },
+    "VariableID:2589:21466": {
+      "name": "typography/xxl/font-size",
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    "VariableID:2589:21467": {
+      "name": "typography/xxl/line-height",
+      "scopes": [
+        "LINE_HEIGHT"
+      ]
+    },
+    "VariableID:2589:21464": {
+      "name": "typography/xl/font-size",
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    "VariableID:2589:21465": {
+      "name": "typography/xl/line-height",
+      "scopes": [
+        "LINE_HEIGHT"
+      ]
+    },
     "VariableID:2201:26375": {
       "name": "typography/l/font-size",
       "scopes": [
@@ -4954,6 +5219,18 @@
     },
     "VariableID:2201:26380": {
       "name": "typography/s/line-height",
+      "scopes": [
+        "LINE_HEIGHT"
+      ]
+    },
+    "VariableID:2589:21468": {
+      "name": "typography/xs/font-size",
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    "VariableID:2589:21469": {
+      "name": "typography/xs/line-height",
       "scopes": [
         "LINE_HEIGHT"
       ]
@@ -6132,12 +6409,12 @@
       "description": "Space between the items inside a component, size L.",
       "deprecated": false
     },
-    "padding/xl": {
-      "description": "Space inside a component, between its edge and its content, size XL.",
-      "deprecated": false
-    },
     "gap/m": {
       "description": "Space between the items inside a component, size M.",
+      "deprecated": false
+    },
+    "padding/xl": {
+      "description": "Space inside a component, between its edge and its content, size XL.",
       "deprecated": false
     },
     "padding/l": {
@@ -6196,6 +6473,22 @@
       "description": "Size of the small status dot in a dividerSection and a segmented control segment.",
       "deprecated": false
     },
+    "typography/xxl/font-size": {
+      "description": "Font size of text style L.",
+      "deprecated": false
+    },
+    "typography/xxl/line-height": {
+      "description": "Line height of text style L.",
+      "deprecated": false
+    },
+    "typography/xl/font-size": {
+      "description": "Font size of text style L.",
+      "deprecated": false
+    },
+    "typography/xl/line-height": {
+      "description": "Line height of text style L.",
+      "deprecated": false
+    },
     "typography/l/font-size": {
       "description": "Font size of text style L.",
       "deprecated": false
@@ -6217,6 +6510,14 @@
       "deprecated": false
     },
     "typography/s/line-height": {
+      "description": "Line height of text style S.",
+      "deprecated": false
+    },
+    "typography/xs/font-size": {
+      "description": "Font size of text style S.",
+      "deprecated": false
+    },
+    "typography/xs/line-height": {
       "description": "Line height of text style S.",
       "deprecated": false
     },
@@ -6934,6 +7235,14 @@
     }
   },
   "textStyleMeta": {
+    "xxl": {
+      "description": "Text style L: titles, such as a modal’s.",
+      "deprecated": false
+    },
+    "xl": {
+      "description": "Text style L: titles, such as a modal’s.",
+      "deprecated": false
+    },
     "l": {
       "description": "Text style L: titles, such as a modal’s.",
       "deprecated": false
@@ -6943,6 +7252,10 @@
       "deprecated": false
     },
     "s": {
+      "description": "Text style S: small text, for labels, descriptions and section titles.",
+      "deprecated": false
+    },
+    "xs": {
       "description": "Text style S: small text, for labels, descriptions and section titles.",
       "deprecated": false
     }
@@ -6962,8 +7275,8 @@
     "general/min-height": "VariableID:1:39",
     "gap/xl": "VariableID:140:37419",
     "gap/l": "VariableID:402:61662",
-    "padding/xl": "VariableID:1:316",
     "gap/m": "VariableID:1:49",
+    "padding/xl": "VariableID:1:316",
     "padding/l": "VariableID:3:3808",
     "gap/s": "VariableID:1:57",
     "gap/xs": "VariableID:2:3467",
@@ -6978,12 +7291,18 @@
     "icon/large": "VariableID:1695:22632",
     "button/min-height": "VariableID:1810:27407",
     "dividerSection/height": "VariableID:1886:22184",
+    "typography/xxl/font-size": "VariableID:2589:21466",
+    "typography/xxl/line-height": "VariableID:2589:21467",
+    "typography/xl/font-size": "VariableID:2589:21464",
+    "typography/xl/line-height": "VariableID:2589:21465",
     "typography/l/font-size": "VariableID:2201:26375",
     "typography/l/line-height": "VariableID:2201:26376",
     "typography/m/font-size": "VariableID:2201:26377",
     "typography/m/line-height": "VariableID:2201:26378",
     "typography/s/font-size": "VariableID:2201:26379",
     "typography/s/line-height": "VariableID:2201:26380",
+    "typography/xs/font-size": "VariableID:2589:21468",
+    "typography/xs/line-height": "VariableID:2589:21469",
     "font-family": "VariableID:1:73",
     "icon/shape": "VariableID:789:35607",
     "icon/background": "VariableID:789:35608",
@@ -7172,8 +7491,11 @@
     "modal/shadow/color": "VariableID:2587:28908"
   },
   "textStyleIds": {
+    "xxl": "S:8dad8c50f5b14f38a5ea6ea96b1a75cd184099fe,",
+    "xl": "S:1b8d8722d56de2640459e5dc78985ba9f21a4dc5,",
     "l": "S:2db72aaf833b9c26433358f45ea51aca40b17bf4,",
     "m": "S:7daeb45f670efa6ae3d542cf6d99c7224dc524c2,",
-    "s": "S:a99fcc1cf79e9acadd56dbf52f937b2f51acd7c0,"
+    "s": "S:e64beb0f011485fd0338c6c9485e49a4128e665c,",
+    "xs": "S:a99fcc1cf79e9acadd56dbf52f937b2f51acd7c0,"
   }
 }
