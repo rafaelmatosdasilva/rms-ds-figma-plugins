@@ -179,6 +179,11 @@
     --modal-background: var(--neutral-1000);         /* modal/background N1000 */
     --modal-title: var(--neutral-100);       /* modal/title N100 */
     --modal-icon: var(--neutral-100);        /* modal/icon N100 */
+    --modal-shadow-x: 0px;                   /* modal/shadow/X */
+    --modal-shadow-y: 3px;                   /* modal/shadow/Y */
+    --modal-shadow-blur: 12px;               /* modal/shadow/blur */
+    --modal-shadow-spread: 0px;              /* modal/shadow/spread */
+    --modal-shadow: var(--neutral-700);      /* modal/shadow/color Light = N700, Dark override */
     /* Tooltip */
     --tooltipPopover-background:     var(--neutral-1000);   /* tooltip/background/color N1000 — same primitive both modes */
     --tooltipPopover-border: var(--neutral-800);    /* tooltip/border/color N800 — same primitive both modes */
@@ -276,6 +281,11 @@
     --loader-spinner:     var(--neutral-500);  /* loader/spinner L=N5, D→override */
     --loader-title:       var(--neutral-100);  /* loader/title N100 both */
     --loader-description: var(--neutral-400);  /* loader/description N400 both */
+    --loader-shadow-x: 0px;                    /* loader/shadow/X */
+    --loader-shadow-y: 3px;                    /* loader/shadow/Y */
+    --loader-shadow-blur: 12px;                /* loader/shadow/blur */
+    --loader-shadow-spread: 0px;               /* loader/shadow/spread */
+    --loader-shadow: var(--neutral-700);       /* loader/shadow/color Light = N700, Dark override */
     /* listItem component — title and description vars removed with their last consumers
        (library-atlas, then the retired Font Scaling Lab details rows). Both DS tokens are
        in COVERED; declare a var again when a plugin actually renders a listItem. */
@@ -334,6 +344,8 @@
       --checkbox-border: var(--neutral-400);   /* checkbox/border/default Dark = N400 */
       --checkbox-text:   var(--neutral-200);   /* checkbox/text/default Dark = N200 */
       --loader-spinner:  var(--neutral-400);   /* loader/spinner Dark = N400 */
+      --modal-shadow:    var(--neutral-900);   /* modal/shadow/color Dark = N900 */
+      --loader-shadow:   var(--neutral-900);   /* loader/shadow/color Dark = N900 */
       --input-value-disabled:      var(--neutral-100);   /* input/value/disabled D=N100 */
       /* input/border/disabled D=N800 (#2b2b2b) — resolves from :root --neutral-800 */
       --input-auto-border: rgba(255,255,255,0.08);
@@ -1573,6 +1585,7 @@
     gap: var(--gap-xl);                          /* DS itemSpacing = 16 */
     padding: var(--padding-l);                   /* DS padding = 16 */
     background: var(--modal-background);
+    box-shadow: var(--modal-shadow-x) var(--modal-shadow-y) var(--modal-shadow-blur) var(--modal-shadow-spread) var(--modal-shadow);   /* DS drop shadow, modal/shadow/* */
     border-radius: var(--radii-modal);
     font-size: var(--typography-l-font-size); font-weight: var(--typography-l-font-weight); line-height: var(--typography-l-line-height); /* DS modal text style l */
     width: 320px;                                /* DS modal: fixed 320 wide, height hugs its content */
@@ -1623,6 +1636,7 @@
     gap: var(--gap-xl);
     padding: var(--padding-s) var(--padding-m);
     background: var(--loader-background); color: var(--loader-title);
+    box-shadow: var(--loader-shadow-x) var(--loader-shadow-y) var(--loader-shadow-blur) var(--loader-shadow-spread) var(--loader-shadow);   /* DS drop shadow, loader/shadow/* */
     border-radius: var(--radii-toast);
     flex-shrink: 0;
   }
