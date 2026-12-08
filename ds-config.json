@@ -639,5 +639,9 @@
     "figmaWindowChrome/background/color",
     "figmaWindowChrome/divider/color"
   ],
-  "_knownRawTokensNote": "overlay/color holds a raw colour in Figma on purpose (the owner chose to follow Figma, 2026-10-06). figmaWindowChrome/background and /divider copy Figma's own window chrome (#2c2c2c and #424242 in Dark), which no primitive holds. The token layering advice leaves them out."
+  "_knownRawTokensNote": "overlay/color holds a raw colour in Figma on purpose (the owner chose to follow Figma, 2026-10-06). figmaWindowChrome/background and /divider copy Figma's own window chrome (#2c2c2c and #424242 in Dark), which no primitive holds. The token layering advice leaves them out.",
+  "intentLayer": {
+    "folder": "intent",
+    "startPages": 40
+  }
 }
