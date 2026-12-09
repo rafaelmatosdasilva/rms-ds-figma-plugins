@@ -21,31 +21,31 @@ Each one is on the Figma Community, and can be sideloaded from its repository's 
 
 **Trace token dependencies across your design system**
 
-[![Impact Atlas](docs/impact-atlas-preview.png)](https://github.com/rafaelmatosdasilva/rms-figma-impact-atlas)
+[![Impact Atlas](docs/impact-atlas-preview.png)](https://github.com/rafaelmatosdasilva/rms-impact-atlas)
 
 [Open in Figma Community](https://www.figma.com/community/plugin/1643205375147564994/impact-atlas) ·
-[Repository](https://github.com/rafaelmatosdasilva/rms-figma-impact-atlas) ·
-[Latest release](https://github.com/rafaelmatosdasilva/rms-figma-impact-atlas/releases/latest)
+[Repository](https://github.com/rafaelmatosdasilva/rms-impact-atlas) ·
+[Latest release](https://github.com/rafaelmatosdasilva/rms-impact-atlas/releases/latest)
 
 ### Tokens to Ink
 
 **Extend color tokens into print-ready output**
 
-[![Tokens to Ink](docs/tokens-to-ink-preview.png)](https://github.com/rafaelmatosdasilva/rms-figma-tokens-to-ink)
+[![Tokens to Ink](docs/tokens-to-ink-preview.png)](https://github.com/rafaelmatosdasilva/rms-tokens-to-ink)
 
 [Open in Figma Community](https://www.figma.com/community/plugin/1627749854119339734/tokens-to-ink) ·
-[Repository](https://github.com/rafaelmatosdasilva/rms-figma-tokens-to-ink) ·
-[Latest release](https://github.com/rafaelmatosdasilva/rms-figma-tokens-to-ink/releases/latest)
+[Repository](https://github.com/rafaelmatosdasilva/rms-tokens-to-ink) ·
+[Latest release](https://github.com/rafaelmatosdasilva/rms-tokens-to-ink/releases/latest)
 
 ### Font Scaling Lab
 
 **Stress test layouts under text scaling**
 
-[![Font Scaling Lab](docs/font-scaling-lab-preview.png)](https://github.com/rafaelmatosdasilva/rms-figma-font-scaling-lab)
+[![Font Scaling Lab](docs/font-scaling-lab-preview.png)](https://github.com/rafaelmatosdasilva/rms-font-scaling-lab)
 
 [Open in Figma Community](https://www.figma.com/community/plugin/1632816540279283797/font-scaling-lab) ·
-[Repository](https://github.com/rafaelmatosdasilva/rms-figma-font-scaling-lab) ·
-[Latest release](https://github.com/rafaelmatosdasilva/rms-figma-font-scaling-lab/releases/latest)
+[Repository](https://github.com/rafaelmatosdasilva/rms-font-scaling-lab) ·
+[Latest release](https://github.com/rafaelmatosdasilva/rms-font-scaling-lab/releases/latest)
 
 Releases before the split (tags like `impact-atlas-v6`) stay here, so old download links keep working.
 
@@ -105,11 +105,11 @@ Every pull request here also tests and builds each product against the change be
 the Figma file says. Its inputs are committed here, so a check needs no access to the file: `ds-config.json`, the Figma
 snapshots in `packages/ui/src/*.snapshot.json`, `bound-tokens.json`, `component-state-tokens.json`,
 `structure-contract.mjs`, `contract.authored.json` and the audit history. The products are read from their own
-repositories, checked out beside this one (`../rms-figma-impact-atlas` and the others, named in `pluginDirs`), so a
+repositories, checked out beside this one (`../rms-impact-atlas` and the others, named in `pluginDirs`), so a
 variable or class only a product uses counts as used.
 
 ```sh
-git clone https://github.com/rafaelmatosdasilva/rms-figma-impact-atlas ../rms-figma-impact-atlas   # and each product
+git clone https://github.com/rafaelmatosdasilva/rms-impact-atlas ../rms-impact-atlas   # and each product
 rms-design-system-engine
 ```
 

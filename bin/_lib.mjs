@@ -23,7 +23,7 @@ export function pluginAt(arg = '.') {
   for (const p of [manifestPath, pkgPath]) if (!existsSync(p)) { process.stderr.write(`Missing ${p}\n`); process.exit(1); }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
-  const slug = String(pkg.name ?? basename(dir)).replace(/^@[^/]+\//, '').replace(/^rms-figma-/, '');
+  const slug = String(pkg.name ?? basename(dir)).replace(/^@[^/]+\//, '').replace(/^rms-(figma-)?/, '');
   return { dir, manifestPath, pkgPath, manifest, pkg, slug, displayName: manifest.name || pkg.name, version: pkg.version };
 }
 
