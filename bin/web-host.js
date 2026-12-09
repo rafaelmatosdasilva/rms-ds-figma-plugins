@@ -62,7 +62,7 @@
       clearTimeout(thenTimer);
       thenTimer = setTimeout(function () {
         thenDone = true;
-        try { var fn = frame.contentWindow[THEN.call]; if (typeof fn === 'function') fn.apply(null, THEN.args || []); } catch (e) { console.error(e); }
+        frame.contentWindow.postMessage({ __rmsWebCall: { call: THEN.call, args: THEN.args || [] } }, '*');
       }, 400);
     }
   };
@@ -99,6 +99,9 @@
       frame.className = 'plugin-frame'; frame.title = opts.title || 'Plugin';
       frame.style.width = (opts.width || 300) + 'px'; frame.style.height = (opts.height || 200) + 'px';
       frame.addEventListener('load', function () { ready = true; var q = queue; queue = []; q.forEach(send); });
+      // The call the page asks for once the plugin is ready (rmsWeb.then) arrives as a message, never by reaching into
+      // the frame: inside a sandbox (a page shown in another, the control center's window) each frame is its own origin.
+      if (THEN) html = String(html) + '<script>addEventListener("message",function(e){var d=e.data&&e.data.__rmsWebCall;if(d&&typeof window[d.call]==="function")window[d.call].apply(null,d.args||[])})<\/script>';
       frame.srcdoc = html;
       if (opts.visible === false) frame.hidden = true;
       HOST.appendChild(frame);
