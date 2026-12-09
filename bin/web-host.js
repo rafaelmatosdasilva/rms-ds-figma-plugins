@@ -49,7 +49,23 @@
 
   // The interface, in its frame, and the messages both ways. A message sent before the frame has loaded waits for it.
   var frame = null, ready = false, queue = [];
-  var send = function (msg) { if (!frame) return; if (!ready) { queue.push(msg); return; } frame.contentWindow.postMessage({ pluginMessage: msg, pluginId: 'web' }, '*'); };
+  // What the web version does on its own once the plugin is ready (package.json "rmsWeb": { "then": { "after":
+  // "index-ready", "call": "triggerCanvasScan", "args": [3] } }): once the plugin first sends that message to its
+  // interface, the interface's own function is called, as the person would by its button. Once only.
+  var THEN = window.__FIGMA_THEN__ || null, thenDone = false, thenSeen = false, thenTimer = null;
+  var send = function (msg) {
+    if (!frame) return; if (!ready) { queue.push(msg); return; }
+    frame.contentWindow.postMessage({ pluginMessage: msg, pluginId: 'web' }, '*');
+    // Once that message has come and the plugin has gone quiet (its start finished), never in the middle of it.
+    if (THEN && !thenDone && (thenSeen || (msg && msg.type === THEN.after))) {
+      thenSeen = true;
+      clearTimeout(thenTimer);
+      thenTimer = setTimeout(function () {
+        thenDone = true;
+        try { var fn = frame.contentWindow[THEN.call]; if (typeof fn === 'function') fn.apply(null, THEN.args || []); } catch (e) { console.error(e); }
+      }, 400);
+    }
+  };
   var ui = {
     onmessage: null,
     postMessage: send,
@@ -133,8 +149,8 @@
 
   // ── The canvas beside the plugin: the file's screens to choose from, each as it is drawn ─────────────────────
   var CANVAS = document.getElementById('figma-canvas');
+  var pick = SC && window.__FIGMA_SELECT__ ? SC.find(window.__FIGMA_SELECT__) : null;
   if (SC && CANVAS) {
-    var pick = (window.__FIGMA_SELECT__ && SC.find(window.__FIGMA_SELECT__)) || null;
     var items = (pick ? [pick] : []).concat(SC.screens.filter(function (s) { return s !== pick; }));
     var btns = items.map(function (n) {
       var b = document.createElement('button');
@@ -152,6 +168,8 @@
       return { b: b, n: n };
     });
     window.__FIGMA_CANVAS__ = function (sel) { btns.forEach(function (x) { x.b.setAttribute('aria-pressed', sel.indexOf(x.n) >= 0 ? 'true' : 'false'); }); };
-    if (pick) page.selection = [pick]; else window.__FIGMA_CANVAS__([]);
+    window.__FIGMA_CANVAS__([]);
   }
+  // The layer it opens on is chosen, as if the person had selected it in Figma.
+  if (pick) page.selection = [pick];
 })();

@@ -24,8 +24,10 @@ const json = (v) => inScript(JSON.stringify(v));
 const data = readFigmaData();
 const host = readFileSync(new URL('./web-host.js', import.meta.url), 'utf8');
 const scene = readFileSync(new URL('./web-scene.js', import.meta.url), 'utf8');
-// The layer it opens on, for a plugin that works on one (package.json "rmsWeb": { "select": "modal" }).
-const select = (() => { try { return JSON.parse(read('package.json')).rmsWeb?.select ?? null; } catch { return null; } })();
+// What it opens on, from package.json "rmsWeb": the layer it works on ("select": "modal"), and whether the file's screens
+// are shown beside it to choose another ("canvas": true). By default the plugin alone, filling the window.
+const web = (() => { try { return JSON.parse(read('package.json')).rmsWeb ?? {}; } catch { return {}; } })();
+const select = web.select ?? null;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const name = manifest.name ?? p.displayName;
 
@@ -37,7 +39,7 @@ const page = `<!doctype html>
 <title>${esc(name)}</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1e1e1e; color: #e6e6e6; font: 13px/1.4 Inter, system-ui, sans-serif; }
-  /* The plugin fills the window and follows it, with nothing around it but the canvas of layers on its left. */
+  /* The plugin fills the window and follows it, with nothing around it (but the canvas of layers, when asked for). */
   body { display: flex; flex-direction: column; overflow: hidden; }
   .web-main { flex: 1 1 auto; min-height: 0; display: flex; }
   #figma-canvas { flex: none; display: flex; flex-direction: column; gap: 8px; width: 200px; padding: 8px; box-sizing: border-box; overflow: auto; border-right: 1px solid #333; }
@@ -51,8 +53,8 @@ const page = `<!doctype html>
 </style>
 </head>
 <body>
-<main class="web-main"><aside id="figma-canvas" aria-label="Layers to choose"></aside><div id="plugin-host"></div></main>
-<script>window.__PLUGIN_ID__ = ${json(manifest.id ?? name)}; window.__FIGMA_DATA__ = ${json(data)}; var __html__ = ${json(read(manifest.ui))}; window.__FIGMA_SELECT__ = ${json(select)};</script>
+<main class="web-main">${web.canvas ? '<aside id="figma-canvas" aria-label="Layers to choose"></aside>' : ''}<div id="plugin-host"></div></main>
+<script>window.__PLUGIN_ID__ = ${json(manifest.id ?? name)}; window.__FIGMA_DATA__ = ${json(data)}; var __html__ = ${json(read(manifest.ui))}; window.__FIGMA_SELECT__ = ${json(select)}; window.__FIGMA_THEN__ = ${json(web.then ?? null)};</script>
 <script>${inScript(scene)}</script>
 <script>${inScript(host)}</script>
 <script>${inScript(read(manifest.main))}</script>
