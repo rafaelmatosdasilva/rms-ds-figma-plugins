@@ -36,22 +36,21 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(name)}</title>
 <style>
-  html, body { margin: 0; min-height: 100%; background: #1e1e1e; color: #e6e6e6; font: 13px/1.4 Inter, system-ui, sans-serif; }
-  .web-bar { display: flex; gap: 12px; align-items: baseline; justify-content: center; padding: 12px 16px; color: #a3a3a3; }
-  .web-bar strong { color: #f5f5f5; font-weight: 600; }
-  .web-main { display: flex; gap: 16px; align-items: flex-start; justify-content: center; padding: 8px 16px 32px; }
-  #figma-canvas { display: flex; flex-direction: column; gap: 8px; width: 220px; max-height: calc(100vh - 80px); overflow: auto; }
+  html, body { margin: 0; height: 100%; background: #1e1e1e; color: #e6e6e6; font: 13px/1.4 Inter, system-ui, sans-serif; }
+  /* The plugin fills the window and follows it, with nothing around it but the canvas of layers on its left. */
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .web-main { flex: 1 1 auto; min-height: 0; display: flex; }
+  #figma-canvas { flex: none; display: flex; flex-direction: column; gap: 8px; width: 200px; padding: 8px; box-sizing: border-box; overflow: auto; border-right: 1px solid #333; }
   #figma-canvas:empty { display: none; }
   .web-layer { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid #333; border-radius: 10px; background: #252525; color: #d4d4d4; font: inherit; text-align: left; cursor: pointer; }
   .web-layer[aria-pressed="true"] { border-color: #0d99ff; box-shadow: 0 0 0 1px #0d99ff; }
   .web-layer-pic img { display: block; width: 100%; border-radius: 6px; }
-  #plugin-host { display: flex; justify-content: center; }
-  .plugin-frame { border: 0; border-radius: 12px; background: #fff; box-shadow: 0 4px 96px rgba(0, 0, 0, 0.4); max-width: 100%; }
+  #plugin-host { flex: 1 1 auto; min-width: 0; display: flex; }
+  .plugin-frame { flex: 1 1 auto; width: 100% !important; height: 100% !important; border: 0; background: #fff; }
   .web-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2c2c2c; color: #fff; padding: 10px 16px; border-radius: 8px; }
 </style>
 </head>
 <body>
-<header class="web-bar"><strong>${esc(name)}</strong><span>On the web, with ${esc(data.fileName)}'s own variables and screens. Choose a layer on the left. What it changes stays in this tab.</span></header>
 <main class="web-main"><aside id="figma-canvas" aria-label="Layers to choose"></aside><div id="plugin-host"></div></main>
 <script>window.__PLUGIN_ID__ = ${json(manifest.id ?? name)}; window.__FIGMA_DATA__ = ${json(data)}; var __html__ = ${json(read(manifest.ui))}; window.__FIGMA_SELECT__ = ${json(select)};</script>
 <script>${inScript(scene)}</script>

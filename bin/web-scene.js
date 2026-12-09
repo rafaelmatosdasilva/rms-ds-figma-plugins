@@ -15,7 +15,7 @@
   var STYLES = D.textStyles || {};
   var MIXED = window.__FIGMA_MIXED__ = window.__FIGMA_MIXED__ || (typeof Symbol === 'function' ? Symbol('figma.mixed') : {});
   var FONT = 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
-  var seq = 0, byId = {};
+  var seq = 0, byId = {}, MASTERS = {};
 
   // Where the layers live: a world of its own, off the screen, at full size, so the browser lays them out as they are.
   var world = document.createElement('div');
@@ -146,6 +146,13 @@
     get: function () { return this._sizeV || 'FIXED'; },
     set: function (v) { this._sizeV = v; if (v === 'FIXED') this._h = this.height; this._applySizing(); },
   });
+  // An instance's own component, the one the Components page holds under its name.
+  L.getMainComponentAsync = function () { return Promise.resolve(this.type === 'INSTANCE' && this._component ? (MASTERS[this._component] || null) : null); };
+  Object.defineProperty(L, 'mainComponent', { get: function () { return this.type === 'INSTANCE' && this._component ? (MASTERS[this._component] || null) : null; } });
+  L.remote = false;
+  Object.defineProperty(L, 'key', { get: function () { return this.type === 'COMPONENT' || this.type === 'COMPONENT_SET' ? 'web-key:' + this._name : ''; } });
+  L.componentProperties = {};
+  L.componentPropertyDefinitions = {};
   L.constraints = { horizontal: 'MIN', vertical: 'MIN' };
   L.layoutPositioning = 'AUTO';
   L.maxWidth = null; L.maxHeight = null; L.minWidth = null; L.minHeight = null;
@@ -165,6 +172,8 @@
     if (this._fills && this._fills[0] && this._fills[0].boundVariables) out.fills = [this._fills[0].boundVariables.color];
     if (this._strokes && this._strokes[0] && this._strokes[0].boundVariables) out.strokes = [this._strokes[0].boundVariables.color];
     if (this._sizeVar) out.fontSize = { type: 'VARIABLE_ALIAS', id: this._sizeVar };
+    var bv = this._bv || {};
+    Object.keys(bv).forEach(function (k) { if (bv[k]) out[k] = { type: 'VARIABLE_ALIAS', id: bv[k] }; });
     return out;
   } });
 
@@ -212,7 +221,7 @@
   };
   var copyInto = function (from, to) {
     ['_name', '_x', '_y', '_w', '_h', '_sizeH', '_sizeV', '_layout', '_gap', '_pt', '_pr', '_pb', '_pl', '_wrap', '_clips', '_radius', '_justify', '_align',
-      '_fills', '_strokes', '_sizeVar', '_component'].forEach(function (k) { if (from[k] !== undefined) to[k] = from[k]; });
+      '_fills', '_strokes', '_sizeVar', '_component', '_bv'].forEach(function (k) { if (from[k] !== undefined) to[k] = from[k]; });
     to._data = JSON.parse(JSON.stringify(from._data));
     to.constraints = from.constraints; to.layoutPositioning = from.layoutPositioning;
   };
@@ -283,7 +292,7 @@
   // A copy of a layer, its layers with it, put beside it in its parent as Figma puts one.
   L.clone = function () {
     var c = this._copy(), p = this.parent;
-    if (p === page) page.appendChild(c);
+    if (p && p.type === 'PAGE') p.appendChild(c);
     else if (p) p.insertChild(p.children.indexOf(this) + 1, c);
     return c;
   };
@@ -371,27 +380,32 @@
     return node;
   }
 
-  // ── The page: every screen, one under another ───────────────────────────────────────────────────────────────
-  var page = {
-    id: '0:1', type: 'PAGE', name: 'Page 1', children: [], removed: false, parent: null, _sel: [],
-    el: world,
-    _rect: function () { return world.getBoundingClientRect(); },
-    findAll: L.findAll, findOne: L.findOne, findAllWithCriteria: L.findAllWithCriteria, findChildren: L.findChildren, findChild: L.findChild,
-    appendChild: function (c) {
-      if (c.parent && c.parent !== page) { var a = c.parent.children; a.splice(a.indexOf(c), 1); }
-      if (page.children.indexOf(c) < 0) page.children.push(c);
-      c.parent = page; world.appendChild(c.el); c._place();
-    },
-    insertChild: function (i, c) { page.appendChild(c); },
-    loadAsync: function () { return Promise.resolve(); },
-    getPluginData: function () { return ''; }, setPluginData: function () {},
+  // ── The pages: the screens, one under another, and the system's components ─────────────────────────────────
+  var makePage = function (id, name) {
+    var pg = {
+      id: id, type: 'PAGE', name: name, children: [], removed: false, parent: null, _sel: [], visible: true,
+      el: world,
+      _rect: function () { return world.getBoundingClientRect(); },
+      findAll: L.findAll, findOne: L.findOne, findAllWithCriteria: L.findAllWithCriteria, findChildren: L.findChildren, findChild: L.findChild,
+      appendChild: function (c) {
+        if (c.parent && c.parent !== pg) { var a = c.parent.children; a.splice(a.indexOf(c), 1); }
+        if (pg.children.indexOf(c) < 0) pg.children.push(c);
+        c.parent = pg; world.appendChild(c.el); c._place();
+      },
+      insertChild: function (i, c) { pg.appendChild(c); },
+      loadAsync: function () { return Promise.resolve(); },
+      getPluginData: function () { return ''; }, setPluginData: function () {},
+    };
+    Object.defineProperty(pg, 'selection', {
+      get: function () { return pg._sel.filter(function (n) { return !n.removed; }); },
+      set: function (v) { pg._sel = (v || []).slice(); if (window.__FIGMA_SELECTED__) window.__FIGMA_SELECTED__(pg._sel); },
+    });
+    return pg;
   };
-  Object.defineProperty(page, 'selection', {
-    get: function () { return page._sel.filter(function (n) { return !n.removed; }); },
-    set: function (v) { page._sel = (v || []).slice(); if (window.__FIGMA_SELECTED__) window.__FIGMA_SELECTED__(page._sel); },
-  });
+  var page = makePage('0:1', 'Screens');
+  var compPage = makePage('0:2', 'Components');
   // A layer added inside another lands in the page when its parent is the page.
-  var appendTo = function (parent, node) { if (parent === page) page.appendChild(node); else parent.appendChild(node); };
+  var appendTo = function (parent, node) { if (parent.type === 'PAGE') parent.appendChild(node); else parent.appendChild(node); };
 
   var y = 0, screens = [];
   (D.screens || []).forEach(function (s) {
@@ -402,6 +416,32 @@
     root.x = 0; root.y = y; y += (tree.h || 0) + 200;
     screens.push(root);
   });
+  // Each component of the system as its own master: its padding, gap, corners and colours bound to the variables its
+  // layers use, and a text bound to its colour and size, so what uses a variable is found as Figma finds it.
+  var cx = 0;
+  (D.components || []).forEach(function (k) {
+    var c = new Frame('COMPONENT');
+    c._name = k.name; c._component = k.name; c._w = k.w; c._h = k.h; c._sizeH = 'FIXED'; c._sizeV = 'FIXED';
+    c.layoutMode = k.layout; c.itemSpacing = k.gap; c.counterAxisAlignItems = 'CENTER';
+    c.paddingTop = k.pad[0]; c.paddingRight = k.pad[1]; c.paddingBottom = k.pad[2]; c.paddingLeft = k.pad[3];
+    if (k.radius) c.cornerRadius = k.radius;
+    c._bv = k.vars;
+    if (k.fill) c.fills = paint(k.fill);
+    if (k.stroke) { c._strokes = paint(k.stroke); c.el.style.boxShadow = 'inset 0 0 0 1px ' + k.stroke.hex; }
+    c.el.style.width = px(k.w); c.el.style.height = px(k.h);
+    compPage.appendChild(c);
+    c.x = cx; c.y = 0; cx += k.w + 40;
+    if (k.text) {
+      var t = new Text(); t._name = 'Label'; t.characters = k.name;
+      t._weight = k.weight; t.el.style.fontWeight = String(k.weight); t.fontSize = k.size;
+      if (k.lh) t.lineHeight = { unit: 'PIXELS', value: k.lh };
+      if (k.sizeVar) t._sizeVar = k.sizeVar;
+      t.fills = paint(k.text); t._sizeH = 'HUG'; t._sizeV = 'HUG';
+      c.appendChild(t); t._textMode();
+    }
+    MASTERS[k.name] = c;
+  });
+
   // A frame made new (figma.createFrame) lands on the page.
   var createFrame = function () { var f = new Frame('FRAME'); f._w = 100; f._h = 100; f.el.style.width = '100px'; f.el.style.height = '100px'; appendTo(page, f); return f; };
 
@@ -437,7 +477,7 @@
   L.exportAsync = function (settings) { return exportNode(this, settings); };
 
   window.__FIGMA_SCENE__ = {
-    page: page, screens: screens, createFrame: createFrame, exportNode: exportNode,
+    page: page, pages: [page, compPage], screens: screens, createFrame: createFrame, exportNode: exportNode,
     nodeById: function (id) { return byId[id] || null; },
     // The layer a plugin opens on: the first named so (a component's name or a layer's), else none.
     find: function (name) {

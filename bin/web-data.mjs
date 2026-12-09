@@ -111,7 +111,24 @@ export function screensOf(vars, layout, icons = {}, structure = {}) {
   for (const [k, id] of Object.entries(vars?.textStyleIds ?? {})) textStyles[k] = { id: String(id).replace(/,$/, ''), name: k };
   const shapes = {};
   for (const [k, v] of Object.entries(icons ?? {})) if (v?.paths) shapes[v.name ?? k] = { viewBox: v.viewBox, paths: v.paths };
-  return { screens, textStyles, icons: shapes };
+  // The system's components, each with the variables its layers are bound to (figma-structure.snapshot.json): its
+  // background and text colours, its padding, gap and corners, and its text's size.
+  const id = (name) => (name && ids[name]) || null;
+  const components = Object.entries(comps).map(([name, k]) => {
+    const pv = k.paddingVar && typeof k.paddingVar === 'object' ? k.paddingVar : {};
+    const t = typo[k.fontSizeVar] ?? {};
+    return {
+      name, w: k.box?.width ?? 80, h: k.box?.height ?? k.h ?? 32, layout: k.layout === 'VERTICAL' ? 'VERTICAL' : 'HORIZONTAL',
+      pad: k.paddingPx ?? [0, 0, 0, 0], gap: k.gapPx ?? 0, radius: k.radiusPx?.[0] ?? 0,
+      vars: { paddingTop: id(pv.tb), paddingBottom: id(pv.tb), paddingLeft: id(pv.lr), paddingRight: id(pv.lr), itemSpacing: id(k.gapVar),
+        topLeftRadius: id(k.innerRadiusVar), topRightRadius: id(k.innerRadiusVar), bottomLeftRadius: id(k.innerRadiusVar), bottomRightRadius: id(k.innerRadiusVar) },
+      fill: k.colors?.fill ? { var: k.colors.fill.token, id: id(k.colors.fill.token), hex: k.colors.fill.hex } : null,
+      stroke: k.colors?.stroke ? { var: k.colors.stroke.token, id: id(k.colors.stroke.token), hex: k.colors.stroke.hex } : null,
+      text: k.colors?.text ? { var: k.colors.text.token, id: id(k.colors.text.token), hex: k.colors.text.hex } : null,
+      size: parseFloat(t.size) || 12, weight: parseFloat(t.weight) || 400, lh: parseFloat(t.lh) || null, sizeVar: id(t.vars?.size),
+    };
+  });
+  return { screens, textStyles, icons: shapes, components };
 }
 
 const readJSON = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };

@@ -43,8 +43,8 @@
   var page = SC ? SC.page : { id: '0:1', type: 'PAGE', name: 'Page 1', children: [], selection: [], removed: false,
     findAll: function () { return []; }, findOne: function () { return null; }, findAllWithCriteria: function () { return []; },
     loadAsync: function () { return later(); }, getPluginData: function () { return ''; }, setPluginData: function () {} };
-  var root = { id: '0:0', type: 'DOCUMENT', name: D.fileName, children: [page], getPluginData: function () { return ''; }, setPluginData: function () {} };
-  var nodeById = function (id) { return id === page.id ? page : id === root.id ? root : SC ? SC.nodeById(id) : null; };
+  var root = { id: '0:0', type: 'DOCUMENT', name: D.fileName, children: SC && SC.pages ? SC.pages : [page], getPluginData: function () { return ''; }, setPluginData: function () {} };
+  var nodeById = function (id) { if (id === root.id) return root; for (var i = 0; i < root.children.length; i++) if (root.children[i].id === id) return root.children[i]; return SC ? SC.nodeById(id) : null; };
   window.__FIGMA_SELECTED__ = function (sel) { emit('selectionchange'); if (window.__FIGMA_CANVAS__) window.__FIGMA_CANVAS__(sel); };
 
   // The interface, in its frame, and the messages both ways. A message sent before the frame has loaded waits for it.
@@ -56,7 +56,7 @@
     on: function (ev, fn) { if (ev === 'message') on('ui-message', fn); },
     off: function (ev, fn) { if (ev === 'message') off('ui-message', fn); },
     once: function (ev, fn) { var w = function (m) { off('ui-message', w); fn(m); }; if (ev === 'message') on('ui-message', w); },
-    resize: function (w, h) { if (frame) { frame.style.width = w + 'px'; frame.style.height = h + 'px'; } },
+    resize: function () {},   // the plugin fills the window and follows it, whatever size it asks for
     reposition: function () {}, show: function () { if (frame) frame.hidden = false; }, hide: function () { if (frame) frame.hidden = true; },
     close: function () { if (frame) frame.remove(); frame = null; },
   };
@@ -139,8 +139,8 @@
     var btns = items.map(function (n) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'web-layer';
-      b.innerHTML = '<span class="web-layer-pic"></span><span class="web-layer-name"></span>';
-      b.querySelector('.web-layer-name').textContent = n.name;
+      b.innerHTML = '<span class="web-layer-pic"></span>';
+      b.setAttribute('aria-label', n.name); b.title = n.name;
       b.addEventListener('click', function () { page.selection = [n]; });
       CANVAS.appendChild(b);
       SC.exportNode(n, { format: 'PNG', constraint: { type: 'SCALE', value: 0.5 } }).then(function (bytes) {
