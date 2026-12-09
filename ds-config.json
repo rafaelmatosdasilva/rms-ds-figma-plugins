@@ -144,9 +144,9 @@
     "snapshotFrameGeometry": "packages/ui/src/figma-frame-geometry.snapshot.json",
     "compPropsSnapshot": "packages/ui/src/figma-component-props.snapshot.json",
     "pluginCSS": [
-      "../rms-figma-impact-atlas/ui.src.html",
-      "../rms-figma-tokens-to-ink/ui.src.html",
-      "../rms-figma-font-scaling-lab/ui.src.html"
+      "../rms-impact-atlas/ui.src.html",
+      "../rms-tokens-to-ink/ui.src.html",
+      "../rms-font-scaling-lab/ui.src.html"
     ],
     "plugins": [
       "impact-atlas",
@@ -331,7 +331,7 @@
       "pattern": "height: 100vh"
     },
     {
-      "file": "rms-figma-impact-atlas/ui.src.html",
+      "file": "rms-impact-atlas/ui.src.html",
       "pattern": "height: 100vh"
     },
     {
@@ -359,7 +359,7 @@
       "pattern": "max-width: 200px"
     },
     {
-      "file": "rms-figma-font-scaling-lab/ui.src.html",
+      "file": "rms-font-scaling-lab/ui.src.html",
       "pattern": "max-width: 200px"
     },
     {
@@ -391,11 +391,11 @@
       "pattern": "width: 16px"
     },
     {
-      "file": "rms-figma-impact-atlas/ui.src.html",
+      "file": "rms-impact-atlas/ui.src.html",
       "pattern": "width: 16px"
     },
     {
-      "file": "rms-figma-tokens-to-ink/ui.src.html",
+      "file": "rms-tokens-to-ink/ui.src.html",
       "pattern": "width: 16px"
     },
     {
@@ -424,7 +424,7 @@
       "pattern": "top: 12px"
     },
     {
-      "file": "rms-figma-font-scaling-lab/ui.src.html",
+      "file": "rms-font-scaling-lab/ui.src.html",
       "pattern": "bottom: 12px"
     },
     {
@@ -602,32 +602,32 @@
   ],
   "controlCenter": {
     "out": "apps/control-center/index.html",
-    "iconSource": "../rms-figma-impact-atlas/ui.html",
+    "iconSource": "../rms-impact-atlas/ui.html",
     "plugins": [
       {
         "key": "IA",
         "match": "impact-atlas",
         "name": "Impact Atlas",
-        "href": "https://github.com/rafaelmatosdasilva/rms-figma-impact-atlas"
+        "href": "https://github.com/rafaelmatosdasilva/rms-impact-atlas"
       },
       {
         "key": "TtI",
         "match": "tokens-to-ink",
         "name": "Tokens to Ink",
-        "href": "https://github.com/rafaelmatosdasilva/rms-figma-tokens-to-ink"
+        "href": "https://github.com/rafaelmatosdasilva/rms-tokens-to-ink"
       },
       {
         "key": "FSL",
         "match": "font-scaling-lab",
         "name": "Font Scaling Lab",
-        "href": "https://github.com/rafaelmatosdasilva/rms-figma-font-scaling-lab"
+        "href": "https://github.com/rafaelmatosdasilva/rms-font-scaling-lab"
       }
     ]
   },
   "pluginDirs": {
-    "impact-atlas": "../rms-figma-impact-atlas",
-    "tokens-to-ink": "../rms-figma-tokens-to-ink",
-    "font-scaling-lab": "../rms-figma-font-scaling-lab"
+    "impact-atlas": "../rms-impact-atlas",
+    "tokens-to-ink": "../rms-tokens-to-ink",
+    "font-scaling-lab": "../rms-font-scaling-lab"
   },
   "a11y": {
     "reflow": true
