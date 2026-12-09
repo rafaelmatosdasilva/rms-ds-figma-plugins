@@ -33,7 +33,10 @@
     "packages/test-utils",
     "packages/ui/src/theme.css",
     "packages/ui/src/ui-shared.js",
-    "packages/ui/src/figma-vars.snapshot.json"
+    "packages/ui/src/figma-vars.snapshot.json",
+    "packages/ui/src/figma-screen-layout.snapshot.json",
+    "packages/ui/src/figma-icons.snapshot.json",
+    "packages/ui/src/figma-structure.snapshot.json"
   ],
   "scripts": {
     "test": "vitest run",

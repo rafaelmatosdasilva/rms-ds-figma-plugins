@@ -10,7 +10,11 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const SNAPSHOT = fileURLToPath(new URL('../packages/ui/src/figma-vars.snapshot.json', import.meta.url));
+const SRC = (f) => fileURLToPath(new URL(`../packages/ui/src/${f}`, import.meta.url));
+export const SNAPSHOT = SRC('figma-vars.snapshot.json');
+export const SCREENS = SRC('figma-screen-layout.snapshot.json');
+export const ICONS = SRC('figma-icons.snapshot.json');
+export const STRUCTURE = SRC('figma-structure.snapshot.json');
 
 // A colour as Figma gives it: each channel from 0 to 1.
 export function rgba(hex) {
@@ -56,4 +60,62 @@ export function figmaData(snapshot, { fileName = 'RMS Design System' } = {}) {
   return { fileName, collections, variables };
 }
 
-export const readFigmaData = (file = SNAPSHOT) => figmaData(JSON.parse(readFileSync(file, 'utf8')));
+/**
+ * The file's screens, as layers to draw: each screen's tree (figma-screen-layout.snapshot.json) with every fill's
+ * variable given its id and its colour in that screen's own mode, each text its style's line height and font-size
+ * variable, and each icon its drawing (figma-icons.snapshot.json).
+ *
+ *   screensOf(vars, layout, icons) → { screens: [{ id, name, tree }], textStyles: { m: { id, name } }, icons: { name: { viewBox, paths } } }
+ */
+export function screensOf(vars, layout, icons = {}, structure = {}) {
+  const ids = vars?.tokenIds ?? {};
+  const typo = vars?.typography ?? {};
+  const colors = vars?.color ?? {};
+  const paint = (f, mode) => {
+    if (!f || !f.var) return null;
+    const hex = colors[mode]?.[f.var] ?? colors.dark?.[f.var] ?? colors.light?.[f.var] ?? vars?.primitives?.[mode]?.[f.var] ?? null;
+    return hex ? { var: f.var, id: ids[f.var] ?? null, hex } : null;
+  };
+  const comps = structure?.components ?? {};
+  const partOf = (c, mode) => {
+    const k = comps[c]; if (!k) return null;
+    const t = typo[k.fontSizeVar] ?? typo.m ?? {};
+    const tok = (name) => colors[mode]?.[name] ?? null;
+    return {
+      layout: k.layout === 'VERTICAL' ? 'VERTICAL' : 'HORIZONTAL', pad: k.paddingPx ?? [0, 0, 0, 0], gap: k.gapPx ?? 4,
+      radius: k.radiusPx?.[0] ?? 0, minH: k.minH ?? null,
+      fill: k.colors?.fill?.hex ?? tok(`${c}/background/default/color`) ?? tok(`${c}/background/color`),
+      text: k.colors?.text?.hex ?? tok(`${c}/text/color`) ?? null,
+      size: parseFloat(t.size) || 12, weight: parseFloat(t.weight) || 400, lh: parseFloat(t.lh) || null,
+    };
+  };
+  const node = (n, mode) => {
+    const o = { ...n };
+    if (n.fill) o.fill = paint(n.fill, mode);
+    if (n.stroke) o.stroke = paint(n.stroke, mode);
+    if (n.kind === 'text') {
+      const t = typo[n.style] ?? {};
+      o.lh = parseFloat(t.lh) || null;
+      o.sizeVar = t.vars?.size && ids[t.vars.size] ? ids[t.vars.size] : null;
+    }
+    if (n.children) o.children = n.children.map((c) => node(c, mode));
+    // A component the capture kept whole (its words, not its layers) is drawn from the component's own measures.
+    else if (n.kind === 'instance' && n.texts?.length && n.component) o.part = partOf(n.component, mode);
+    return o;
+  };
+  const screens = (layout?.screens ?? []).filter((s) => s?.tree).map((s) => {
+    const mode = String(s.modes?.Styling ?? 'Dark').toLowerCase();
+    return { id: s.id, name: s.name, tree: node(s.tree, mode) };
+  });
+  const textStyles = {};
+  for (const [k, id] of Object.entries(vars?.textStyleIds ?? {})) textStyles[k] = { id: String(id).replace(/,$/, ''), name: k };
+  const shapes = {};
+  for (const [k, v] of Object.entries(icons ?? {})) if (v?.paths) shapes[v.name ?? k] = { viewBox: v.viewBox, paths: v.paths };
+  return { screens, textStyles, icons: shapes };
+}
+
+const readJSON = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
+export const readFigmaData = (file = SNAPSHOT) => {
+  const vars = readJSON(file);
+  return { ...figmaData(vars), ...screensOf(vars, readJSON(SCREENS), readJSON(ICONS) ?? {}, readJSON(STRUCTURE) ?? {}) };
+};

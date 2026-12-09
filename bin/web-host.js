@@ -37,11 +37,15 @@
   };
   var collection = function (c) { if (!c) return null; var o = clone(c); o.remote = false; o.hiddenFromPublishing = false; return o; };
 
-  // The one page, with nothing on it: no layer is chosen, and none can be found.
-  var page = { id: '0:1', type: 'PAGE', name: 'Page 1', children: [], selection: [], removed: false,
+  // The page: the file's screens as layers (web-scene.js), else an empty one. Choosing a layer (in the canvas beside the
+  // plugin, or the one it opens on) is the selection, and says so as Figma does (selectionchange).
+  var SC = window.__FIGMA_SCENE__ || null;
+  var page = SC ? SC.page : { id: '0:1', type: 'PAGE', name: 'Page 1', children: [], selection: [], removed: false,
     findAll: function () { return []; }, findOne: function () { return null; }, findAllWithCriteria: function () { return []; },
     loadAsync: function () { return later(); }, getPluginData: function () { return ''; }, setPluginData: function () {} };
   var root = { id: '0:0', type: 'DOCUMENT', name: D.fileName, children: [page], getPluginData: function () { return ''; }, setPluginData: function () {} };
+  var nodeById = function (id) { return id === page.id ? page : id === root.id ? root : SC ? SC.nodeById(id) : null; };
+  window.__FIGMA_SELECTED__ = function (sel) { emit('selectionchange'); if (window.__FIGMA_CANVAS__) window.__FIGMA_CANVAS__(sel); };
 
   // The interface, in its frame, and the messages both ways. A message sent before the frame has loaded waits for it.
   var frame = null, ready = false, queue = [];
@@ -90,12 +94,17 @@
     openExternal: function (url) { window.open(url, '_blank', 'noopener'); },
     loadAllPagesAsync: function () { return later(); },
     setCurrentPageAsync: function () { return later(); },
-    getNodeByIdAsync: function (id) { return later(id === page.id ? page : id === root.id ? root : null); },
-    getNodeById: function (id) { return id === page.id ? page : id === root.id ? root : null; },
+    getNodeByIdAsync: function (id) { return later(nodeById(id)); },
+    getNodeById: nodeById,
+    createFrame: function () { return SC ? SC.createFrame() : null; },
+    loadFontAsync: function () { return later(); },
+    listAvailableFontsAsync: function () { return later([]); },
+    getStyleByIdAsync: function (id) { var s = null; Object.keys(D.textStyles || {}).forEach(function (k) { if (D.textStyles[k].id === String(id).replace(/,$/, '')) s = { id: id, type: 'TEXT', name: k, remote: false }; }); return later(s); },
+    mixed: window.__FIGMA_MIXED__ || {},
     getImageByHash: function () { return null; },
     getLocalTextStylesAsync: function () { return later([]); }, getLocalPaintStylesAsync: function () { return later([]); },
     getLocalEffectStylesAsync: function () { return later([]); },
-    viewport: { center: { x: 0, y: 0 }, zoom: 1, scrollAndZoomIntoView: function () {} },
+    viewport: { center: { x: 0, y: 0 }, zoom: 1, scrollAndZoomIntoView: function (nodes) { if (nodes && nodes.length) page.selection = nodes.filter(function (n) { return n && n.type !== 'PAGE'; }); } },
     clientStorage: {
       getAsync: function (k) { try { var v = localStorage.getItem(store(k)); return later(v == null ? undefined : JSON.parse(v)); } catch (e) { return later(undefined); } },
       setAsync: function (k, v) { try { localStorage.setItem(store(k), JSON.stringify(v)); } catch (e) { /* full or blocked */ } return later(); },
@@ -121,4 +130,28 @@
     },
     util: { rgb: function (c) { return c; }, rgba: function (c) { return c; }, solidPaint: function (c) { return { type: 'SOLID', color: c }; } },
   };
+
+  // ── The canvas beside the plugin: the file's screens to choose from, each as it is drawn ─────────────────────
+  var CANVAS = document.getElementById('figma-canvas');
+  if (SC && CANVAS) {
+    var pick = (window.__FIGMA_SELECT__ && SC.find(window.__FIGMA_SELECT__)) || null;
+    var items = (pick ? [pick] : []).concat(SC.screens.filter(function (s) { return s !== pick; }));
+    var btns = items.map(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'web-layer';
+      b.innerHTML = '<span class="web-layer-pic"></span><span class="web-layer-name"></span>';
+      b.querySelector('.web-layer-name').textContent = n.name;
+      b.addEventListener('click', function () { page.selection = [n]; });
+      CANVAS.appendChild(b);
+      SC.exportNode(n, { format: 'PNG', constraint: { type: 'SCALE', value: 0.5 } }).then(function (bytes) {
+        if (!bytes.length) return;
+        var img = document.createElement('img'); img.alt = '';
+        img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
+        b.querySelector('.web-layer-pic').appendChild(img);
+      });
+      return { b: b, n: n };
+    });
+    window.__FIGMA_CANVAS__ = function (sel) { btns.forEach(function (x) { x.b.setAttribute('aria-pressed', sel.indexOf(x.n) >= 0 ? 'true' : 'false'); }); };
+    if (pick) page.selection = [pick]; else window.__FIGMA_CANVAS__([]);
+  }
 })();

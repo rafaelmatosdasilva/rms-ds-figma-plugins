@@ -23,6 +23,9 @@ const inScript = (s) => String(s).replace(/<\/(script)/gi, '<\\/$1').replace(/<!
 const json = (v) => inScript(JSON.stringify(v));
 const data = readFigmaData();
 const host = readFileSync(new URL('./web-host.js', import.meta.url), 'utf8');
+const scene = readFileSync(new URL('./web-scene.js', import.meta.url), 'utf8');
+// The layer it opens on, for a plugin that works on one (package.json "rmsWeb": { "select": "modal" }).
+const select = (() => { try { return JSON.parse(read('package.json')).rmsWeb?.select ?? null; } catch { return null; } })();
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const name = manifest.name ?? p.displayName;
 
@@ -36,15 +39,22 @@ const page = `<!doctype html>
   html, body { margin: 0; min-height: 100%; background: #1e1e1e; color: #e6e6e6; font: 13px/1.4 Inter, system-ui, sans-serif; }
   .web-bar { display: flex; gap: 12px; align-items: baseline; justify-content: center; padding: 12px 16px; color: #a3a3a3; }
   .web-bar strong { color: #f5f5f5; font-weight: 600; }
-  #plugin-host { display: flex; justify-content: center; padding: 8px 16px 32px; }
+  .web-main { display: flex; gap: 16px; align-items: flex-start; justify-content: center; padding: 8px 16px 32px; }
+  #figma-canvas { display: flex; flex-direction: column; gap: 8px; width: 220px; max-height: calc(100vh - 80px); overflow: auto; }
+  #figma-canvas:empty { display: none; }
+  .web-layer { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid #333; border-radius: 10px; background: #252525; color: #d4d4d4; font: inherit; text-align: left; cursor: pointer; }
+  .web-layer[aria-pressed="true"] { border-color: #0d99ff; box-shadow: 0 0 0 1px #0d99ff; }
+  .web-layer-pic img { display: block; width: 100%; border-radius: 6px; }
+  #plugin-host { display: flex; justify-content: center; }
   .plugin-frame { border: 0; border-radius: 12px; background: #fff; box-shadow: 0 4px 96px rgba(0, 0, 0, 0.4); max-width: 100%; }
   .web-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2c2c2c; color: #fff; padding: 10px 16px; border-radius: 8px; }
 </style>
 </head>
 <body>
-<header class="web-bar"><strong>${esc(name)}</strong><span>On the web, with ${esc(data.fileName)}'s own variables. What it changes stays in this tab.</span></header>
-<main id="plugin-host"></main>
-<script>window.__PLUGIN_ID__ = ${json(manifest.id ?? name)}; window.__FIGMA_DATA__ = ${json(data)}; var __html__ = ${json(read(manifest.ui))};</script>
+<header class="web-bar"><strong>${esc(name)}</strong><span>On the web, with ${esc(data.fileName)}'s own variables and screens. Choose a layer on the left. What it changes stays in this tab.</span></header>
+<main class="web-main"><aside id="figma-canvas" aria-label="Layers to choose"></aside><div id="plugin-host"></div></main>
+<script>window.__PLUGIN_ID__ = ${json(manifest.id ?? name)}; window.__FIGMA_DATA__ = ${json(data)}; var __html__ = ${json(read(manifest.ui))}; window.__FIGMA_SELECT__ = ${json(select)};</script>
+<script>${inScript(scene)}</script>
 <script>${inScript(host)}</script>
 <script>${inScript(read(manifest.main))}</script>
 </body>
