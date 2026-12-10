@@ -60,7 +60,10 @@ One package, `@rms/ds-core`, that every product pins at a version:
 - `@rms/ds-core/core`: shared helpers (colours, print units, focus, resize, description tags, traversal);
 - `@rms/ds-core/test-utils`: a mocked `figma`, scene builders and contract checks for each product's tests;
 - the build and release commands: `rms-build`, `rms-watch`, `rms-package`, `rms-check-manifests`, `rms-release`,
-  `rms-release-notes`.
+  `rms-release-notes`;
+- `rms-build-web`: the product as a web app, `web/index.html`. It runs the product's own built code with a Figma of
+  its own that answers with this system's variables (`figma-vars.snapshot.json`), so it opens in any browser, with no
+  Figma account.
 
 A product depends on it like this:
 

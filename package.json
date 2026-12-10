@@ -24,14 +24,19 @@
     "rms-package": "bin/package.mjs",
     "rms-check-manifests": "bin/check-manifests.mjs",
     "rms-release": "bin/release.mjs",
-    "rms-release-notes": "bin/release-notes.mjs"
+    "rms-release-notes": "bin/release-notes.mjs",
+    "rms-build-web": "bin/build-web.mjs"
   },
   "files": [
     "bin",
     "packages/core",
     "packages/test-utils",
     "packages/ui/src/theme.css",
-    "packages/ui/src/ui-shared.js"
+    "packages/ui/src/ui-shared.js",
+    "packages/ui/src/figma-vars.snapshot.json",
+    "packages/ui/src/figma-screen-layout.snapshot.json",
+    "packages/ui/src/figma-icons.snapshot.json",
+    "packages/ui/src/figma-structure.snapshot.json"
   ],
   "scripts": {
     "test": "vitest run",
