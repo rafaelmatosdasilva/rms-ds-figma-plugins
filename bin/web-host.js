@@ -15,6 +15,15 @@
 (function () {
   'use strict';
   var D = window.__FIGMA_DATA__ || { fileName: 'Untitled', collections: [], variables: [] };
+  // The page as it is pictured (package.json "rmsWeb": { "picture": { "select", "then" } }): opened at #picture, it
+  // shows the screen its picture is of, chosen and stepped to as a person would, and says when it is there
+  // (data-picture="ready" on its root, "pending" until then). Opened any other way, it starts as it always does.
+  var PIC = window.location && window.location.hash === '#picture' && window.__FIGMA_PICTURE__ ? window.__FIGMA_PICTURE__ : null;
+  if (PIC) {
+    window.__FIGMA_SELECT__ = PIC.select || null; window.__FIGMA_THEN__ = PIC.then || null;
+    document.documentElement.setAttribute('data-picture', PIC.then ? 'pending' : 'ready');
+    window.addEventListener('message', function (e) { if (e.data && e.data.__rmsWebDone) document.documentElement.setAttribute('data-picture', 'ready'); });
+  }
   var HOST = document.getElementById('plugin-host') || document.body;
   var listeners = {};
   var on = function (ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); };
@@ -52,7 +61,21 @@
   // What the web version does on its own once the plugin is ready (package.json "rmsWeb": { "then": { "after":
   // "index-ready", "call": "triggerCanvasScan", "args": [3] } }): once the plugin first sends that message to its
   // interface, the interface's own function is called, as the person would by its button. Once only.
-  var THEN = window.__FIGMA_THEN__ || null, thenDone = false, thenSeen = false, thenTimer = null;
+  // "then" may also be a list of steps, run one after another, the first one's "after" starting them: a step calls the
+  // interface's own function ({ "call", "args" }), clicks what a selector finds ({ "click": ".var-item" }) or scrolls it
+  // into view, its bottom at its list's ({ "scroll": ".tableRow:last-child" }, or "block": "center" or "start"), once it is there, as the person would; again until it stays put, for a list that sizes its rows as they come into view. A
+  // step may also wait ({ "wait": 1000 }, in ms), for what the plugin does by itself first
+  // (a scan, then a token in its results, then a node of its graph).
+  var STEPS = window.__FIGMA_THEN__ ? [].concat(window.__FIGMA_THEN__) : [];
+  var THEN = STEPS[0] || null, thenDone = false, thenSeen = false, thenTimer = null;
+  var STEP_RUNNER = 'addEventListener("message",function(e){var s=e.data&&e.data.__rmsWebSteps;if(!s)return;var i=0;'
+    + 'var done=function(){try{parent.postMessage({__rmsWebDone:true},"*")}catch(x){}};'
+    + 'var next=function(){var t=s[i++];if(!t){done();return;}'
+    + 'if(t.wait){setTimeout(next,+t.wait||0);return;}'
+    + 'if(t.call){if(typeof window[t.call]==="function")window[t.call].apply(null,t.args||[]);setTimeout(next,400);return;}'
+    + 'var sel=t.click||t.scroll;if(sel){var w=0,h=setInterval(function(){var el=document.querySelector(sel);'
+    + 'if(el){clearInterval(h);if(t.click){el.click();setTimeout(next,400);return;}var n=0,y=null,go=function(){el.scrollIntoView({block:t.block||"end"});setTimeout(function(){var z=el.getBoundingClientRect().top;if(z!==y&&++n<6){y=z;go();}else next();},300);};go();}else if((w+=100)>=15000){clearInterval(h);done();}},100);return;}'
+    + 'next();};next();})';
   var send = function (msg) {
     if (!frame) return; if (!ready) { queue.push(msg); return; }
     frame.contentWindow.postMessage({ pluginMessage: msg, pluginId: 'web' }, '*');
@@ -62,7 +85,7 @@
       clearTimeout(thenTimer);
       thenTimer = setTimeout(function () {
         thenDone = true;
-        frame.contentWindow.postMessage({ __rmsWebCall: { call: THEN.call, args: THEN.args || [] } }, '*');
+        frame.contentWindow.postMessage({ __rmsWebSteps: STEPS }, '*');
       }, 400);
     }
   };
@@ -99,9 +122,11 @@
       frame.className = 'plugin-frame'; frame.title = opts.title || 'Plugin';
       frame.style.width = (opts.width || 300) + 'px'; frame.style.height = (opts.height || 200) + 'px';
       frame.addEventListener('load', function () { ready = true; var q = queue; queue = []; q.forEach(send); });
-      // The call the page asks for once the plugin is ready (rmsWeb.then) arrives as a message, never by reaching into
+      // The steps the page asks for once the plugin is ready (rmsWeb.then) arrive as a message, never by reaching into
       // the frame: inside a sandbox (a page shown in another, the control center's window) each frame is its own origin.
-      if (THEN) html = String(html) + '<script>addEventListener("message",function(e){var d=e.data&&e.data.__rmsWebCall;if(d&&typeof window[d.call]==="function")window[d.call].apply(null,d.args||[])})<\/script>';
+      // Each runs when the one before has: a click waits for what it names to be there (up to 15 seconds, then the
+      // steps stop), and the next starts once the page has had a moment to answer it.
+      if (THEN) html = String(html) + '<script>' + STEP_RUNNER + '<\/script>';
       frame.srcdoc = html;
       if (opts.visible === false) frame.hidden = true;
       HOST.appendChild(frame);

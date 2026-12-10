@@ -114,6 +114,17 @@ export function screensOf(vars, layout, icons = {}, structure = {}) {
   // The system's components, each with the variables its layers are bound to (figma-structure.snapshot.json): its
   // background and text colours, its padding, gap and corners, and its text's size.
   const id = (name) => (name && ids[name]) || null;
+  // Its variants, when its colours change with them (drawnOn: the words' colour and the ground they sit on, a pair per
+  // variant): each its own name as Figma gives it ("Type=Warning") and its own two colours, so the file holds every one.
+  const variantsOf = (k) => {
+    const names = Object.keys(k.variantHeight ?? k.variantStroke ?? {}), on = k.drawnOn ?? [];
+    if (names.length < 2 || on.length < 2) return null;
+    const word = (v) => String(v).split('=').pop().trim().toLowerCase();
+    return names.map((v, i) => {
+      const d = on.find((x) => String(x.fg).split('/').includes(word(v))) ?? on[i];
+      return d ? { name: v, fill: paint({ var: d.on }, 'dark'), text: paint({ var: d.fg }, 'dark') } : null;
+    }).filter(Boolean);
+  };
   const components = Object.entries(comps).map(([name, k]) => {
     const pv = k.paddingVar && typeof k.paddingVar === 'object' ? k.paddingVar : {};
     const t = typo[k.fontSizeVar] ?? {};
@@ -126,6 +137,7 @@ export function screensOf(vars, layout, icons = {}, structure = {}) {
       stroke: k.colors?.stroke ? { var: k.colors.stroke.token, id: id(k.colors.stroke.token), hex: k.colors.stroke.hex } : null,
       text: k.colors?.text ? { var: k.colors.text.token, id: id(k.colors.text.token), hex: k.colors.text.hex } : null,
       size: parseFloat(t.size) || 12, weight: parseFloat(t.weight) || 400, lh: parseFloat(t.lh) || null, sizeVar: id(t.vars?.size),
+      variants: variantsOf(k),
     };
   });
   return { screens, textStyles, icons: shapes, components };
