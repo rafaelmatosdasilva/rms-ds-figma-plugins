@@ -419,9 +419,11 @@
   // Each component of the system as its own master: its padding, gap, corners and colours bound to the variables its
   // layers use, and a text bound to its colour and size, so what uses a variable is found as Figma finds it.
   var cx = 0;
-  (D.components || []).forEach(function (k) {
+  // One with variants is a set of them, as Figma keeps it: each variant a component in it, named as Figma names it
+  // ("Type=Warning"), with its own colours; the first is the one an instance of it shows.
+  var master = function (k, v) {
     var c = new Frame('COMPONENT');
-    c._name = k.name; c._component = k.name; c._w = k.w; c._h = k.h; c._sizeH = 'FIXED'; c._sizeV = 'FIXED';
+    c._name = v ? v.name : k.name; c._component = k.name; c._w = k.w; c._h = k.h; c._sizeH = 'FIXED'; c._sizeV = 'FIXED';
     c.layoutMode = k.layout; c.itemSpacing = k.gap; c.counterAxisAlignItems = 'CENTER';
     c.paddingTop = k.pad[0]; c.paddingRight = k.pad[1]; c.paddingBottom = k.pad[2]; c.paddingLeft = k.pad[3];
     if (k.radius) c.cornerRadius = k.radius;
@@ -429,8 +431,6 @@
     if (k.fill) c.fills = paint(k.fill);
     if (k.stroke) { c._strokes = paint(k.stroke); c.el.style.boxShadow = 'inset 0 0 0 1px ' + k.stroke.hex; }
     c.el.style.width = px(k.w); c.el.style.height = px(k.h);
-    compPage.appendChild(c);
-    c.x = cx; c.y = 0; cx += k.w + 40;
     if (k.text) {
       var t = new Text(); t._name = 'Label'; t.characters = k.name;
       t._weight = k.weight; t.el.style.fontWeight = String(k.weight); t.fontSize = k.size;
@@ -439,7 +439,19 @@
       t.fills = paint(k.text); t._sizeH = 'HUG'; t._sizeV = 'HUG';
       c.appendChild(t); t._textMode();
     }
-    MASTERS[k.name] = c;
+    return c;
+  };
+  (D.components || []).forEach(function (k) {
+    if (!(k.variants && k.variants.length)) { var one = master(k, null); compPage.appendChild(one); one.x = cx; one.y = 0; cx += k.w + 40; MASTERS[k.name] = one; return; }
+    var set = new Frame('COMPONENT_SET'); set._name = k.name; set._sizeH = 'FIXED'; set._sizeV = 'FIXED';
+    var w = 16 + k.variants.length * (k.w + 16), h = k.h + 32;
+    set._w = w; set._h = h; set.el.style.width = px(w); set.el.style.height = px(h);
+    compPage.appendChild(set); set.x = cx; set.y = 0; cx += w + 40;
+    k.variants.forEach(function (v, i) {
+      var c = master({ name: k.name, w: k.w, h: k.h, layout: k.layout, gap: k.gap, pad: k.pad, radius: k.radius, vars: k.vars, fill: v.fill || k.fill, stroke: k.stroke, text: v.text || k.text, size: k.size, weight: k.weight, lh: k.lh, sizeVar: k.sizeVar }, v);
+      set.appendChild(c); c.x = 16 + i * (k.w + 16); c.y = 16;
+      if (!i) { MASTERS[k.name] = c; set.defaultVariant = c; }
+    });
   });
 
   // A frame made new (figma.createFrame) lands on the page.
@@ -479,9 +491,14 @@
   window.__FIGMA_SCENE__ = {
     page: page, pages: [page, compPage], screens: screens, createFrame: createFrame, exportNode: exportNode,
     nodeById: function (id) { return byId[id] || null; },
-    // The layer a plugin opens on: the first named so (a component's name or a layer's), else none.
+    // The layer a plugin opens on: the first named so (a component's name or a layer's), else none. "Components / badge"
+    // looks on that page only: the component itself, all its variants, not a screen's copy of it.
     find: function (name) {
-      var hit = null;
+      var hit = null, at = String(name).split(' / ');
+      if (at.length === 2 && at[0] === compPage.name) {
+        compPage.children.some(function (n) { if (n._name === at[1]) { hit = n; return true; } return false; });
+        return hit;
+      }
       screens.some(function (s) { if (s._component === name || s._name === name) { hit = s; return true; }
         hit = s.findOne(function (n) { return n._component === name || n._name === name; }); return !!hit; });
       return hit;

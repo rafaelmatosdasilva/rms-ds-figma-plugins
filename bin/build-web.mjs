@@ -25,7 +25,8 @@ const data = readFigmaData();
 const host = readFileSync(new URL('./web-host.js', import.meta.url), 'utf8');
 const scene = readFileSync(new URL('./web-scene.js', import.meta.url), 'utf8');
 // What it opens on, from package.json "rmsWeb": the layer it works on ("select": "modal"), and whether the file's screens
-// are shown beside it to choose another ("canvas": true). By default the plugin alone, filling the window.
+// are shown beside it to choose another ("canvas": true). By default the plugin alone, filling the window. "picture" is
+// the same, used only when the page is opened at #picture: the screen its picture shows (web-host.js).
 const web = (() => { try { return JSON.parse(read('package.json')).rmsWeb ?? {}; } catch { return {}; } })();
 const select = web.select ?? null;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -54,7 +55,7 @@ const page = `<!doctype html>
 </head>
 <body>
 <main class="web-main">${web.canvas ? '<aside id="figma-canvas" aria-label="Layers to choose"></aside>' : ''}<div id="plugin-host"></div></main>
-<script>window.__PLUGIN_ID__ = ${json(manifest.id ?? name)}; window.__FIGMA_DATA__ = ${json(data)}; var __html__ = ${json(read(manifest.ui))}; window.__FIGMA_SELECT__ = ${json(select)}; window.__FIGMA_THEN__ = ${json(web.then ?? null)};</script>
+<script>window.__PLUGIN_ID__ = ${json(manifest.id ?? name)}; window.__FIGMA_DATA__ = ${json(data)}; var __html__ = ${json(read(manifest.ui))}; window.__FIGMA_SELECT__ = ${json(select)}; window.__FIGMA_THEN__ = ${json(web.then ?? null)}; window.__FIGMA_PICTURE__ = ${json(web.picture ?? null)};</script>
 <script>${inScript(scene)}</script>
 <script>${inScript(host)}</script>
 <script>${inScript(read(manifest.main))}</script>

@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { figmaData, rgba, readFigmaData } from '../bin/web-data.mjs';
+import { figmaData, rgba, readFigmaData, screensOf } from '../bin/web-data.mjs';
 
 const SNAP = {
   figmaTokens: {
@@ -45,15 +45,17 @@ describe('figmaData', () => {
 });
 
 describe('web-host', () => {
-  const run = () => {
+  const run = (extra = {}) => {
     const posted = [];
     const frame = { style: {}, addEventListener: (ev, fn) => { if (ev === 'load') frame.load = fn; }, contentWindow: { postMessage: (m) => posted.push(m) } };
     const store = new Map();
-    const window = { __FIGMA_DATA__: figmaData(SNAP), addEventListener: () => {}, open: () => {} };
-    const document = { getElementById: () => ({ appendChild: () => {} }), body: { appendChild: () => {} }, createElement: () => frame };
+    const heard = [];
+    const window = { __FIGMA_DATA__: figmaData(SNAP), addEventListener: (ev, fn) => heard.push(fn), open: () => {}, ...extra };
+    const root = {};
+    const document = { getElementById: () => ({ appendChild: () => {} }), body: { appendChild: () => {} }, createElement: () => frame, documentElement: { setAttribute: (k, v) => { root[k] = v; } } };
     const localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k), get length() { return store.size; }, key: (i) => [...store.keys()][i] };
     vm.runInNewContext(readFileSync(new URL('../bin/web-host.js', import.meta.url), 'utf8'), { window, document, localStorage, console, setTimeout, JSON, Promise });
-    return { figma: window.figma, posted, frame };
+    return { figma: window.figma, posted, frame, window, root, heard };
   };
   it('answers with the file\'s variables, each a copy of its own', async () => {
     const { figma } = run();
@@ -78,5 +80,39 @@ describe('web-host', () => {
     expect(await figma.clientStorage.getAsync('size')).toEqual({ w: 1 });
     expect(figma.currentPage.selection).toEqual([]);
     expect(await figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync()).toEqual([]);
+  });
+  it('opens on its picture\'s screen only at #picture, and says when it is there', () => {
+    const picture = { select: 'card', then: [{ after: 'ready', click: '.row' }] };
+    const plain = run({ __FIGMA_SELECT__: 'modal', __FIGMA_THEN__: null, __FIGMA_PICTURE__: picture, location: { hash: '' } });
+    expect(plain.window.__FIGMA_SELECT__).toBe('modal');
+    expect(plain.root['data-picture']).toBeUndefined();
+    const pic = run({ __FIGMA_SELECT__: 'modal', __FIGMA_THEN__: null, __FIGMA_PICTURE__: picture, location: { hash: '#picture' } });
+    expect(pic.window.__FIGMA_SELECT__).toBe('card');
+    expect(pic.window.__FIGMA_THEN__).toEqual(picture.then);
+    expect(pic.root['data-picture']).toBe('pending');
+    pic.heard.forEach((fn) => fn({ data: { __rmsWebDone: true } }));
+    expect(pic.root['data-picture']).toBe('ready');
+  });
+  it('runs its steps in the plugin\'s frame: a wait, and a scroll again until what it scrolls to stays put', () => {
+    const { figma, frame } = run({ __FIGMA_THEN__: [{ after: 'ready', wait: 100 }, { scroll: '.row', block: 'center' }] });
+    figma.showUI('<p>ui</p>');
+    expect(frame.srcdoc).toContain('if(t.wait){setTimeout(next');
+    expect(frame.srcdoc).toContain('scrollIntoView({block:t.block||"end"})');
+    expect(frame.srcdoc).toContain('++n<6');
+  });
+});
+
+describe('screensOf', () => {
+  it('gives a component whose colours change with its variants each variant, named as Figma names it, with its own colours', () => {
+    const vars = { tokenIds: { 'b/fg/red': 'V:1', 'b/bg/red': 'V:2', 'b/fg/green': 'V:3', 'b/bg/green': 'V:4' },
+      color: { dark: { 'b/fg/red': '#ff0000', 'b/bg/red': '#330000', 'b/fg/green': '#00ff00', 'b/bg/green': '#003300' } } };
+    const structure = { components: { badge: { box: { width: 50, height: 20 }, variantHeight: { 'Type=Red': 20, 'Type=Green': 20 },
+      drawnOn: [{ fg: 'b/fg/red', on: 'b/bg/red' }, { fg: 'b/fg/green', on: 'b/bg/green' }] }, card: { box: { width: 80, height: 40 } } } };
+    const { components } = screensOf(vars, null, {}, structure);
+    const badge = components.find((c) => c.name === 'badge');
+    expect(badge.variants.map((v) => v.name)).toEqual(['Type=Red', 'Type=Green']);
+    expect(badge.variants[1].fill).toEqual({ var: 'b/bg/green', id: 'V:4', hex: '#003300' });
+    expect(badge.variants[1].text.hex).toBe('#00ff00');
+    expect(components.find((c) => c.name === 'card').variants).toBeNull();
   });
 });

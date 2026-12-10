@@ -7,6 +7,13 @@ The design system, `@rms/ds-core`. Each product keeps its own changelog in its r
 
 ---
 
+## v2.0.35 · 10 December 2026
+
+- A product runs as a web app (`rms-build-web`): its own interface, answered by a Figma made of the design system's file, its variables, its screens as layers and its components as masters. It fills the window, opens on the layer its `package.json` names (`rmsWeb.select`) and can run steps on its own once ready (`rmsWeb.then`): call one of its functions, click, scroll, or wait.
+- A scroll step scrolls again until what it scrolls to stays put, for a list that sizes its rows as they come into view.
+- A product can name the screen its picture shows (`rmsWeb.picture`), used only when the page is opened at `#picture`; it says when that screen is ready (`data-picture` on the page). Opened any other way, it starts as it always does.
+- A component whose colours change with its variants is a set of those variants in the web file, each with its own colours, as in Figma. A product's selection can name the Components page (`"Components / badge"`) to open on the component itself.
+
 ## v2.0.34 · 12 October 2026
 
 - A tip opens with a tap on a touch screen: a tap on its trigger shows it at once under the trigger, and a tap on it again or anywhere else closes it. A touch screen has no hover, so until now a tap closed the tip as it opened. On a narrow screen the tip stays whole inside the window.
