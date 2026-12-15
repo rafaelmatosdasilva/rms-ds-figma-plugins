@@ -123,7 +123,8 @@ jobs:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}   # the same Figma images as the full page, so none come and go
         run: |
           mkdir -p .design-system-engine-out ../site/data
-          for f in differences.json census.json a11y.json; do
+          # check-fires.json: how many times each check found something, so Ask on this first page can say which fire most
+          for f in differences.json census.json a11y.json check-fires.json; do
             curl -fsSL "${{ steps.pages.outputs.base_url }}/data/$f" -o ".design-system-engine-out/$f" 2>/dev/null && cp ".design-system-engine-out/$f" ../site/data/ || rm -f ".design-system-engine-out/$f"
           done
           node ../engine/audit.mjs --control-center --no-a11y-bake
