@@ -643,5 +643,11 @@
   "intentLayer": {
     "folder": "intent",
     "startPages": 40
+  },
+  "brands": {
+    "css": [
+      "demo-brands/Classic.css",
+      "demo-brands/Retro.css"
+    ]
   }
 }
