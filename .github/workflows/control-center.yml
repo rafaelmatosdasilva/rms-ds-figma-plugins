@@ -112,8 +112,9 @@ jobs:
           node-version: 24
       - name: Check out the products beside the design system
         run: |
+          # With their history: the Usage page counts each day from it.
           for repo in $(node -p 'require("./rms-ds-figma-plugins/products.json").products.map((p) => p.repo).join(" ")'); do
-            git clone --depth 1 "https://github.com/$repo.git" "${repo#*/}"
+            git clone "https://github.com/$repo.git" "${repo#*/}"
           done
       - id: pages
         uses: actions/configure-pages@v5
@@ -166,8 +167,9 @@ jobs:
           node-version: 24
       - name: Check out the products beside the design system
         run: |
+          # With their history: the Usage page counts each day from it.
           for repo in $(node -p 'require("./rms-ds-figma-plugins/products.json").products.map((p) => p.repo).join(" ")'); do
-            git clone --depth 1 "https://github.com/$repo.git" "${repo#*/}"
+            git clone "https://github.com/$repo.git" "${repo#*/}"
           done
       # The audit measures each component where the control center draws it (its whole default markup, as Figma's
       # default variant), so the page is built first; without it the audit measures bare elements and reports
