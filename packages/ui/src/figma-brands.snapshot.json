@@ -1,0 +1,3087 @@
+{
+ "_read": "2026-12-08T01:24:04.393Z",
+ "_source": "stylesheets",
+ "collections": [
+  {
+   "name": "Classic",
+   "parent": null,
+   "root": "stylesheet",
+   "source": "demo-brands/Classic.css",
+   "modes": [
+    "Light",
+    "Desktop",
+    "Dark",
+    "Laptop",
+    "Tablet",
+    "Phone"
+   ],
+   "overrides": {
+    "--neutral-100": {
+     "Light": "#0a0b0f",
+     "Desktop": "#0a0b0f",
+     "Dark": "#eeeff1"
+    },
+    "--neutral-200": {
+     "Light": "#292c3d",
+     "Desktop": "#292c3d",
+     "Dark": "#d5d7dc"
+    },
+    "--neutral-300": {
+     "Light": "#3d425c",
+     "Desktop": "#3d425c",
+     "Dark": "#aaaeba"
+    },
+    "--neutral-400": {
+     "Light": "#52587a",
+     "Desktop": "#52587a",
+     "Dark": "#8f94a3"
+    },
+    "--neutral-500": {
+     "Light": "#858bad",
+     "Desktop": "#858bad",
+     "Dark": "#5c6170"
+    },
+    "--neutral-600": {
+     "Light": "#a3a8c2",
+     "Desktop": "#a3a8c2",
+     "Dark": "#454955"
+    },
+    "--neutral-700": {
+     "Light": "#c2c5d6",
+     "Desktop": "#c2c5d6",
+     "Dark": "#272930"
+    },
+    "--neutral-800": {
+     "Light": "#e3e5ed",
+     "Desktop": "#e3e5ed",
+     "Dark": "#191a1e"
+    },
+    "--neutral-900": {
+     "Light": "#f0f1f5",
+     "Desktop": "#f0f1f5",
+     "Dark": "#101217"
+    },
+    "--neutral-1000": {
+     "Light": "#f9f9fb",
+     "Desktop": "#f9f9fb",
+     "Dark": "#0e0f11"
+    },
+    "--accent": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--buttonPrimary-background": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--node-border-selected": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--input-border-focus": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--node-icon-selected": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--node-label-selected": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--buttonList-iconPrimary": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--buttonList-text-selected": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--buttonTertiary-iconText-active": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--segmentedControl-label-selected": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--segmentedControl-icon-selected": {
+     "Light": "#1c4ed8",
+     "Desktop": "#1c4ed8",
+     "Dark": "#5e85f7"
+    },
+    "--node-background-selected": {
+     "Light": "#eef2ff",
+     "Desktop": "#eef2ff",
+     "Dark": "#0c1024"
+    },
+    "--buttonList-background-selected": {
+     "Light": "#eef2ff",
+     "Desktop": "#eef2ff",
+     "Dark": "#0c1024"
+    },
+    "--segmentedControl-background-selected": {
+     "Light": "#eef2ff",
+     "Desktop": "#eef2ff",
+     "Dark": "#0c1024"
+    },
+    "--buttonTertiary-background-active": {
+     "Light": "#eef2ff",
+     "Desktop": "#eef2ff",
+     "Dark": "#0c1024"
+    },
+    "--font-family": {
+     "Light": "Georgia",
+     "Desktop": "Georgia",
+     "Dark": "Georgia"
+    },
+    "--radii-button": {
+     "Light": "8px",
+     "Desktop": "8px",
+     "Dark": "8px"
+    },
+    "--radii-input": {
+     "Light": "8px",
+     "Desktop": "8px",
+     "Dark": "8px"
+    },
+    "--radii-card": {
+     "Light": "8px",
+     "Desktop": "8px",
+     "Dark": "8px"
+    },
+    "--radii-toast": {
+     "Light": "8px",
+     "Desktop": "8px",
+     "Dark": "8px"
+    },
+    "--radii-tooltip": {
+     "Light": "4px",
+     "Desktop": "4px",
+     "Dark": "4px"
+    },
+    "--radii-checkbox": {
+     "Light": "2px",
+     "Desktop": "2px",
+     "Dark": "2px"
+    },
+    "--radii-modal": {
+     "Light": {
+      "alias": "--radii-button"
+     },
+     "Desktop": {
+      "alias": "--radii-button"
+     }
+    },
+    "--radii-swatch": {
+     "Light": {
+      "alias": "--radii-input"
+     },
+     "Desktop": {
+      "alias": "--radii-input"
+     }
+    },
+    "--node-background-idle": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--node-background-hover": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--node-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-border-hover": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-border-disabled": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-label-disabled": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--node-icon-idle": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--node-icon-hover": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--node-icon-disabled": {
+     "Light": {
+      "alias": "--neutral-600"
+     },
+     "Desktop": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-border-idle": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--node-label-idle": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--node-label-hover": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--semantic-surface-elevationHigh": {
+     "Light": {
+      "alias": "--figmaWindowChrome-background"
+     },
+     "Desktop": {
+      "alias": "--figmaWindowChrome-background"
+     }
+    },
+    "--semantic-surface-elevationMedium": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     }
+    },
+    "--semantic-surface-elevationLow": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--bg-secondary": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-900"
+     }
+    },
+    "--input-background-filled": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--dividerLine-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--panel-border": {
+     "Light": {
+      "alias": "--dividerLine-border"
+     },
+     "Desktop": {
+      "alias": "--dividerLine-border"
+     }
+    },
+    "--semantic-content-primary": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--semantic-content-secondary": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--text-muted": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--red": {
+     "Light": "#c8102e",
+     "Desktop": "#c8102e",
+     "Dark": "#ff6b7a"
+    },
+    "--green": {
+     "Light": "#007a5e",
+     "Desktop": "#007a5e",
+     "Dark": "#1ed6a0"
+    },
+    "--yellow": {
+     "Light": "#c99200",
+     "Desktop": "#c99200",
+     "Dark": "#f5c542"
+    },
+    "--semantic-positive": {
+     "Light": {
+      "alias": "--green"
+     },
+     "Desktop": {
+      "alias": "--green"
+     }
+    },
+    "--semantic-warning": {
+     "Light": {
+      "alias": "--yellow"
+     },
+     "Desktop": {
+      "alias": "--yellow"
+     }
+    },
+    "--semantic-negative": {
+     "Light": {
+      "alias": "--red"
+     },
+     "Desktop": {
+      "alias": "--red"
+     }
+    },
+    "--toast-background-error": {
+     "Light": {
+      "alias": "--semantic-negative"
+     },
+     "Desktop": {
+      "alias": "--semantic-negative"
+     }
+    },
+    "--toast-title-error": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--toast-icon-error": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--buttonTertiary-background": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-900"
+     }
+    },
+    "--buttonTertiary-iconText": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--buttonList-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--buttonList-iconSecondary": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--buttonList-text": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--buttonList-text-hover": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--buttonSecondary-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--buttonSecondary-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--buttonSecondary-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--buttonSecondary-border-hover": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-500"
+     }
+    },
+    "--buttonSecondary-text": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--buttonSecondary-icon": {
+     "Light": {
+      "alias": "--buttonSecondary-text"
+     },
+     "Desktop": {
+      "alias": "--buttonSecondary-text"
+     }
+    },
+    "--buttonQuaternary-iconText": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--buttonQuaternary-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--buttonPrimary-iconText": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--swatch-border-filled-primary": {
+     "Light": {
+      "alias": "--buttonSecondary-border"
+     },
+     "Desktop": {
+      "alias": "--buttonSecondary-border"
+     },
+     "Dark": {
+      "alias": "--buttonSecondary-border"
+     }
+    },
+    "--swatch-border-empty-primary": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--buttonSecondary-border"
+     }
+    },
+    "--input-border": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--input-border-hover": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--input-value-empty": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--input-value-disabled": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--input-border-disabled": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--input-background": {
+     "Light": {
+      "alias": "--input-background-filled"
+     },
+     "Desktop": {
+      "alias": "--input-background-filled"
+     }
+    },
+    "--input-value-filled": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--input-label": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--input-icon": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--actionbar-background": {
+     "Light": {
+      "alias": "--semantic-surface-elevationHigh"
+     },
+     "Desktop": {
+      "alias": "--semantic-surface-elevationHigh"
+     }
+    },
+    "--figmaWindowChrome-divider": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--actionbar-border": {
+     "Light": {
+      "alias": "--figmaWindowChrome-divider"
+     },
+     "Desktop": {
+      "alias": "--figmaWindowChrome-divider"
+     }
+    },
+    "--toast-background-success": {
+     "Light": {
+      "alias": "--semantic-positive"
+     },
+     "Desktop": {
+      "alias": "--semantic-positive"
+     }
+    },
+    "--toast-title-success": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--toast-icon-success": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--modal-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--modal-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--modal-icon": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--tooltipPopover-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--tooltipPopover-border": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--tooltipPopover-text": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--tooltipButton-icon": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--overflow-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--overflow-border": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--overflow-text": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--overflowList-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--overflowList-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--overflowList-border": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--overflowList-border-hover": {
+     "Light": {
+      "alias": "--overflowList-border"
+     },
+     "Desktop": {
+      "alias": "--overflowList-border"
+     }
+    },
+    "--overflowList-label": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--overflowList-label-hover": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--segmentedControl-background": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--segmentedControl-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--segmentedControl-border-selected": {
+     "Light": {
+      "alias": "--node-border-selected"
+     },
+     "Desktop": {
+      "alias": "--node-border-selected"
+     }
+    },
+    "--segmentedControl-label": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--segmentedControl-icon": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--dividerSection-title": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--dividerSection-number": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--dividerSection-divider": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--highlight-background": {
+     "Light": {
+      "alias": "--semantic-negative"
+     },
+     "Desktop": {
+      "alias": "--semantic-negative"
+     }
+    },
+    "--highlight-text": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--highlight-icon": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--highlightSelector-border": {
+     "Light": {
+      "alias": "--highlight-background"
+     },
+     "Desktop": {
+      "alias": "--highlight-background"
+     }
+    },
+    "--listItem-icon": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--listItem-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--listItem-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--badge-background-neutral": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--badge-label-neutral": {
+     "Light": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Desktop": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Dark": {
+      "alias": "--badge-background-neutral"
+     }
+    },
+    "--badge-icon-neutral": {
+     "Light": {
+      "alias": "--badge-background-neutral"
+     },
+     "Desktop": {
+      "alias": "--badge-background-neutral"
+     }
+    },
+    "--badge-background-negative": {
+     "Light": {
+      "alias": "--semantic-negative"
+     },
+     "Desktop": {
+      "alias": "--semantic-negative"
+     }
+    },
+    "--badge-label-negative": {
+     "Light": {
+      "alias": "--badge-background-negative"
+     },
+     "Desktop": {
+      "alias": "--badge-background-negative"
+     },
+     "Dark": {
+      "alias": "--semantic-content-secondary"
+     }
+    },
+    "--badge-icon-negative": {
+     "Light": {
+      "alias": "--badge-background-negative"
+     },
+     "Desktop": {
+      "alias": "--badge-background-negative"
+     }
+    },
+    "--badge-background-warning": {
+     "Light": {
+      "alias": "--semantic-warning"
+     },
+     "Desktop": {
+      "alias": "--semantic-warning"
+     }
+    },
+    "--badge-label-warning": {
+     "Light": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Desktop": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Dark": {
+      "alias": "--badge-background-warning"
+     }
+    },
+    "--badge-icon-warning": {
+     "Light": {
+      "alias": "--badge-background-warning"
+     },
+     "Desktop": {
+      "alias": "--badge-background-warning"
+     }
+    },
+    "--badge-background-positive": {
+     "Light": {
+      "alias": "--semantic-positive"
+     },
+     "Desktop": {
+      "alias": "--semantic-positive"
+     }
+    },
+    "--badge-label-positive": {
+     "Light": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Desktop": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Dark": {
+      "alias": "--badge-background-positive"
+     }
+    },
+    "--badge-icon-positive": {
+     "Light": {
+      "alias": "--badge-background-positive"
+     },
+     "Desktop": {
+      "alias": "--badge-background-positive"
+     }
+    },
+    "--statusbar-text": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--statusbar-icon": {
+     "Light": {
+      "alias": "--neutral-600"
+     },
+     "Desktop": {
+      "alias": "--neutral-600"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--emptyState-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--emptyState-description": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--emptyState-icon-neutral": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--emptyState-icon-positive": {
+     "Light": {
+      "alias": "--semantic-positive"
+     },
+     "Desktop": {
+      "alias": "--semantic-positive"
+     }
+    },
+    "--radioButton-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--radioButton-border": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--radioButton-border-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-text": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--radioButton-text-current": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--radioButton-background-selected": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--radioButton-border-current": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-border-unselected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-text-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-text-unselected": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--checkbox-background": {
+     "Light": {
+      "alias": "--input-background-filled"
+     },
+     "Desktop": {
+      "alias": "--input-background-filled"
+     }
+    },
+    "--checkbox-border": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--checkbox-background-selected": {
+     "Light": {
+      "alias": "--buttonPrimary-background"
+     },
+     "Desktop": {
+      "alias": "--buttonPrimary-background"
+     }
+    },
+    "--checkbox-border-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--checkbox-icon-selected": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--checkbox-text": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--checkbox-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--checkbox-text-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--card-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--switch-background-enabledOn": {
+     "Light": {
+      "alias": "--radioButton-border-selected"
+     },
+     "Desktop": {
+      "alias": "--radioButton-border-selected"
+     }
+    },
+    "--switch-background-enabledOff": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     }
+    },
+    "--switch-knob-enabledOn": {
+     "Light": {
+      "alias": "--radioButton-background-selected"
+     },
+     "Desktop": {
+      "alias": "--radioButton-background-selected"
+     }
+    },
+    "--switch-knob-enabledOff": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--switch-description-enabledOn": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--switch-description-enabledOff": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--loader-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--loader-spinner": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--loader-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--loader-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     }
+    }
+   }
+  },
+  {
+   "name": "Retro",
+   "parent": null,
+   "root": "stylesheet",
+   "source": "demo-brands/Retro.css",
+   "modes": [
+    "Light",
+    "Desktop",
+    "Dark",
+    "Laptop",
+    "Tablet",
+    "Phone"
+   ],
+   "overrides": {
+    "--modal-shadow-x": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--modal-shadow-y": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--modal-shadow-blur": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--modal-shadow-spread": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--loader-shadow-x": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--loader-shadow-y": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--loader-shadow-blur": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--loader-shadow-spread": {
+     "Light": "0px",
+     "Desktop": "0px"
+    },
+    "--neutral-100": {
+     "Light": "#0f0d0a",
+     "Desktop": "#0f0d0a",
+     "Dark": "#f8f7f6"
+    },
+    "--neutral-200": {
+     "Light": "#3d3229",
+     "Desktop": "#3d3229",
+     "Dark": "#dcd8d5"
+    },
+    "--neutral-300": {
+     "Light": "#5c4b3d",
+     "Desktop": "#5c4b3d",
+     "Dark": "#bab1aa"
+    },
+    "--neutral-400": {
+     "Light": "#7a6552",
+     "Desktop": "#7a6552",
+     "Dark": "#a3988f"
+    },
+    "--neutral-500": {
+     "Light": "#ad9885",
+     "Desktop": "#ad9885",
+     "Dark": "#70655c"
+    },
+    "--neutral-600": {
+     "Light": "#c2b1a3",
+     "Desktop": "#c2b1a3",
+     "Dark": "#554c45"
+    },
+    "--neutral-700": {
+     "Light": "#d6cbc2",
+     "Desktop": "#d6cbc2",
+     "Dark": "#302b27"
+    },
+    "--neutral-800": {
+     "Light": "#ebe5e0",
+     "Desktop": "#ebe5e0",
+     "Dark": "#1e1b19"
+    },
+    "--neutral-900": {
+     "Light": "#f5f2f0",
+     "Desktop": "#f5f2f0",
+     "Dark": "#191715"
+    },
+    "--neutral-1000": {
+     "Light": "#fbfaf9",
+     "Desktop": "#fbfaf9",
+     "Dark": "#141210"
+    },
+    "--accent": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--buttonPrimary-background": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--node-border-selected": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--input-border-focus": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--node-icon-selected": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--node-label-selected": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--buttonList-iconPrimary": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--buttonList-text-selected": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--buttonTertiary-iconText-active": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--segmentedControl-label-selected": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--segmentedControl-icon-selected": {
+     "Light": "#e05200",
+     "Desktop": "#e05200",
+     "Dark": "#ee8044"
+    },
+    "--node-background-selected": {
+     "Light": "#fff5ed",
+     "Desktop": "#fff5ed",
+     "Dark": "#1a1008"
+    },
+    "--buttonList-background-selected": {
+     "Light": "#fff5ed",
+     "Desktop": "#fff5ed",
+     "Dark": "#1a1008"
+    },
+    "--segmentedControl-background-selected": {
+     "Light": "#fff5ed",
+     "Desktop": "#fff5ed",
+     "Dark": "#1a1008"
+    },
+    "--buttonTertiary-background-active": {
+     "Light": "#fff5ed",
+     "Desktop": "#fff5ed",
+     "Dark": "#1a1008"
+    },
+    "--font-family": {
+     "Light": "\"Space Grotesk\"",
+     "Desktop": "\"Space Grotesk\"",
+     "Dark": "\"Space Grotesk\""
+    },
+    "--radii-button": {
+     "Light": "4px",
+     "Desktop": "4px",
+     "Dark": "4px"
+    },
+    "--radii-input": {
+     "Light": "4px",
+     "Desktop": "4px",
+     "Dark": "4px"
+    },
+    "--radii-card": {
+     "Light": "4px",
+     "Desktop": "4px",
+     "Dark": "4px"
+    },
+    "--radii-toast": {
+     "Light": "4px",
+     "Desktop": "4px",
+     "Dark": "4px"
+    },
+    "--radii-tooltip": {
+     "Light": "2px",
+     "Desktop": "2px",
+     "Dark": "2px"
+    },
+    "--radii-checkbox": {
+     "Light": "0px",
+     "Desktop": "0px",
+     "Dark": "0px"
+    },
+    "--typography-m-font-weight": {
+     "Light": "500",
+     "Desktop": "500",
+     "Dark": "500"
+    },
+    "--typography-s-font-weight": {
+     "Light": "600",
+     "Desktop": "600",
+     "Dark": "600"
+    },
+    "--typography-l-font-weight": {
+     "Light": "700",
+     "Desktop": "700",
+     "Dark": "700"
+    },
+    "--radii-modal": {
+     "Light": {
+      "alias": "--radii-button"
+     },
+     "Desktop": {
+      "alias": "--radii-button"
+     }
+    },
+    "--radii-swatch": {
+     "Light": {
+      "alias": "--radii-input"
+     },
+     "Desktop": {
+      "alias": "--radii-input"
+     }
+    },
+    "--node-background-idle": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--node-background-hover": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--node-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-border-hover": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-border-disabled": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-label-disabled": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--node-icon-idle": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--node-icon-hover": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--node-icon-disabled": {
+     "Light": {
+      "alias": "--neutral-600"
+     },
+     "Desktop": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--node-border-idle": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--node-label-idle": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--node-label-hover": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--semantic-surface-elevationHigh": {
+     "Light": {
+      "alias": "--figmaWindowChrome-background"
+     },
+     "Desktop": {
+      "alias": "--figmaWindowChrome-background"
+     }
+    },
+    "--semantic-surface-elevationMedium": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     }
+    },
+    "--semantic-surface-elevationLow": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--bg-secondary": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-900"
+     }
+    },
+    "--input-background-filled": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--dividerLine-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--panel-border": {
+     "Light": {
+      "alias": "--dividerLine-border"
+     },
+     "Desktop": {
+      "alias": "--dividerLine-border"
+     }
+    },
+    "--semantic-content-primary": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--semantic-content-secondary": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--text-muted": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--red": {
+     "Light": "#c62d00",
+     "Desktop": "#c62d00",
+     "Dark": "#ff7a5c"
+    },
+    "--green": {
+     "Light": "#3d7d1e",
+     "Desktop": "#3d7d1e",
+     "Dark": "#6bd35a"
+    },
+    "--yellow": {
+     "Light": "#d18600",
+     "Desktop": "#d18600",
+     "Dark": "#ffbb3c"
+    },
+    "--semantic-positive": {
+     "Light": {
+      "alias": "--green"
+     },
+     "Desktop": {
+      "alias": "--green"
+     }
+    },
+    "--semantic-warning": {
+     "Light": {
+      "alias": "--yellow"
+     },
+     "Desktop": {
+      "alias": "--yellow"
+     }
+    },
+    "--semantic-negative": {
+     "Light": {
+      "alias": "--red"
+     },
+     "Desktop": {
+      "alias": "--red"
+     }
+    },
+    "--toast-background-error": {
+     "Light": {
+      "alias": "--semantic-negative"
+     },
+     "Desktop": {
+      "alias": "--semantic-negative"
+     }
+    },
+    "--toast-title-error": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--toast-icon-error": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--buttonTertiary-background": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-900"
+     }
+    },
+    "--buttonTertiary-iconText": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--buttonList-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--buttonList-iconSecondary": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--buttonList-text": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--buttonList-text-hover": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--buttonSecondary-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--buttonSecondary-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--buttonSecondary-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--buttonSecondary-border-hover": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-500"
+     }
+    },
+    "--buttonSecondary-text": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--buttonSecondary-icon": {
+     "Light": {
+      "alias": "--buttonSecondary-text"
+     },
+     "Desktop": {
+      "alias": "--buttonSecondary-text"
+     }
+    },
+    "--buttonQuaternary-iconText": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--buttonQuaternary-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--buttonPrimary-iconText": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--swatch-border-filled-primary": {
+     "Light": {
+      "alias": "--buttonSecondary-border"
+     },
+     "Desktop": {
+      "alias": "--buttonSecondary-border"
+     },
+     "Dark": {
+      "alias": "--buttonSecondary-border"
+     }
+    },
+    "--swatch-border-empty-primary": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--buttonSecondary-border"
+     }
+    },
+    "--input-border": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--input-border-hover": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--input-value-empty": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--input-value-disabled": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--input-border-disabled": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--input-background": {
+     "Light": {
+      "alias": "--input-background-filled"
+     },
+     "Desktop": {
+      "alias": "--input-background-filled"
+     }
+    },
+    "--input-value-filled": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--input-label": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--input-icon": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--actionbar-background": {
+     "Light": {
+      "alias": "--semantic-surface-elevationHigh"
+     },
+     "Desktop": {
+      "alias": "--semantic-surface-elevationHigh"
+     }
+    },
+    "--figmaWindowChrome-divider": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--actionbar-border": {
+     "Light": {
+      "alias": "--figmaWindowChrome-divider"
+     },
+     "Desktop": {
+      "alias": "--figmaWindowChrome-divider"
+     }
+    },
+    "--toast-background-success": {
+     "Light": {
+      "alias": "--semantic-positive"
+     },
+     "Desktop": {
+      "alias": "--semantic-positive"
+     }
+    },
+    "--toast-title-success": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--toast-icon-success": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--modal-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--modal-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--modal-icon": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--tooltipPopover-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--tooltipPopover-border": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--tooltipPopover-text": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--tooltipButton-icon": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--overflow-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--overflow-border": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--overflow-text": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--overflowList-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--overflowList-background-hover": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--overflowList-border": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--overflowList-border-hover": {
+     "Light": {
+      "alias": "--overflowList-border"
+     },
+     "Desktop": {
+      "alias": "--overflowList-border"
+     }
+    },
+    "--overflowList-label": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--overflowList-label-hover": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     },
+     "Dark": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--segmentedControl-background": {
+     "Light": {
+      "alias": "--neutral-900"
+     },
+     "Desktop": {
+      "alias": "--neutral-900"
+     },
+     "Dark": {
+      "alias": "--neutral-800"
+     }
+    },
+    "--segmentedControl-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-600"
+     }
+    },
+    "--segmentedControl-border-selected": {
+     "Light": {
+      "alias": "--node-border-selected"
+     },
+     "Desktop": {
+      "alias": "--node-border-selected"
+     }
+    },
+    "--segmentedControl-label": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--segmentedControl-icon": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--dividerSection-title": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--dividerSection-number": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--dividerSection-divider": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--highlight-background": {
+     "Light": {
+      "alias": "--semantic-negative"
+     },
+     "Desktop": {
+      "alias": "--semantic-negative"
+     }
+    },
+    "--highlight-text": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--highlight-icon": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--highlightSelector-border": {
+     "Light": {
+      "alias": "--highlight-background"
+     },
+     "Desktop": {
+      "alias": "--highlight-background"
+     }
+    },
+    "--listItem-icon": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--listItem-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--listItem-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--badge-background-neutral": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--badge-label-neutral": {
+     "Light": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Desktop": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Dark": {
+      "alias": "--badge-background-neutral"
+     }
+    },
+    "--badge-icon-neutral": {
+     "Light": {
+      "alias": "--badge-background-neutral"
+     },
+     "Desktop": {
+      "alias": "--badge-background-neutral"
+     }
+    },
+    "--badge-background-negative": {
+     "Light": {
+      "alias": "--semantic-negative"
+     },
+     "Desktop": {
+      "alias": "--semantic-negative"
+     }
+    },
+    "--badge-label-negative": {
+     "Light": {
+      "alias": "--badge-background-negative"
+     },
+     "Desktop": {
+      "alias": "--badge-background-negative"
+     },
+     "Dark": {
+      "alias": "--semantic-content-secondary"
+     }
+    },
+    "--badge-icon-negative": {
+     "Light": {
+      "alias": "--badge-background-negative"
+     },
+     "Desktop": {
+      "alias": "--badge-background-negative"
+     }
+    },
+    "--badge-background-warning": {
+     "Light": {
+      "alias": "--semantic-warning"
+     },
+     "Desktop": {
+      "alias": "--semantic-warning"
+     }
+    },
+    "--badge-label-warning": {
+     "Light": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Desktop": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Dark": {
+      "alias": "--badge-background-warning"
+     }
+    },
+    "--badge-icon-warning": {
+     "Light": {
+      "alias": "--badge-background-warning"
+     },
+     "Desktop": {
+      "alias": "--badge-background-warning"
+     }
+    },
+    "--badge-background-positive": {
+     "Light": {
+      "alias": "--semantic-positive"
+     },
+     "Desktop": {
+      "alias": "--semantic-positive"
+     }
+    },
+    "--badge-label-positive": {
+     "Light": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Desktop": {
+      "alias": "--semantic-content-secondary"
+     },
+     "Dark": {
+      "alias": "--badge-background-positive"
+     }
+    },
+    "--badge-icon-positive": {
+     "Light": {
+      "alias": "--badge-background-positive"
+     },
+     "Desktop": {
+      "alias": "--badge-background-positive"
+     }
+    },
+    "--statusbar-text": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--statusbar-icon": {
+     "Light": {
+      "alias": "--neutral-600"
+     },
+     "Desktop": {
+      "alias": "--neutral-600"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--emptyState-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--emptyState-description": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--emptyState-icon-neutral": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--emptyState-icon-positive": {
+     "Light": {
+      "alias": "--semantic-positive"
+     },
+     "Desktop": {
+      "alias": "--semantic-positive"
+     }
+    },
+    "--radioButton-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--radioButton-border": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--radioButton-border-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-text": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--radioButton-text-current": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--radioButton-background-selected": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--radioButton-border-current": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-border-unselected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-text-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--radioButton-text-unselected": {
+     "Light": {
+      "alias": "--neutral-200"
+     },
+     "Desktop": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--checkbox-background": {
+     "Light": {
+      "alias": "--input-background-filled"
+     },
+     "Desktop": {
+      "alias": "--input-background-filled"
+     }
+    },
+    "--checkbox-border": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--checkbox-background-selected": {
+     "Light": {
+      "alias": "--buttonPrimary-background"
+     },
+     "Desktop": {
+      "alias": "--buttonPrimary-background"
+     }
+    },
+    "--checkbox-border-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--checkbox-icon-selected": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--checkbox-text": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     },
+     "Dark": {
+      "alias": "--neutral-200"
+     }
+    },
+    "--checkbox-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     },
+     "Dark": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--checkbox-text-selected": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--card-border": {
+     "Light": {
+      "alias": "--neutral-700"
+     },
+     "Desktop": {
+      "alias": "--neutral-700"
+     }
+    },
+    "--switch-background-enabledOn": {
+     "Light": {
+      "alias": "--radioButton-border-selected"
+     },
+     "Desktop": {
+      "alias": "--radioButton-border-selected"
+     }
+    },
+    "--switch-background-enabledOff": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     }
+    },
+    "--switch-knob-enabledOn": {
+     "Light": {
+      "alias": "--radioButton-background-selected"
+     },
+     "Desktop": {
+      "alias": "--radioButton-background-selected"
+     }
+    },
+    "--switch-knob-enabledOff": {
+     "Light": {
+      "alias": "--neutral-800"
+     },
+     "Desktop": {
+      "alias": "--neutral-800"
+     },
+     "Dark": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--switch-description-enabledOn": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--switch-description-enabledOff": {
+     "Light": {
+      "alias": "--neutral-300"
+     },
+     "Desktop": {
+      "alias": "--neutral-300"
+     }
+    },
+    "--loader-background": {
+     "Light": {
+      "alias": "--neutral-1000"
+     },
+     "Desktop": {
+      "alias": "--neutral-1000"
+     }
+    },
+    "--loader-spinner": {
+     "Light": {
+      "alias": "--neutral-500"
+     },
+     "Desktop": {
+      "alias": "--neutral-500"
+     },
+     "Dark": {
+      "alias": "--neutral-400"
+     }
+    },
+    "--loader-title": {
+     "Light": {
+      "alias": "--neutral-100"
+     },
+     "Desktop": {
+      "alias": "--neutral-100"
+     }
+    },
+    "--loader-description": {
+     "Light": {
+      "alias": "--neutral-400"
+     },
+     "Desktop": {
+      "alias": "--neutral-400"
+     }
+    }
+   }
+  }
+ ]
+}
