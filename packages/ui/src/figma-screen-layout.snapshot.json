@@ -1325,7 +1325,8 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": []
   },
   {
    "id": "42:210732",
@@ -2671,7 +2672,14 @@
      }
     ]
    },
-   "cut": true
+   "cut": true,
+   "detaches": [
+    {
+     "id": "2:646",
+     "name": "variable",
+     "at": "table/row / Content / Frame 21"
+    }
+   ]
   },
   {
    "id": "106:36547",
@@ -3639,7 +3647,27 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": [
+    {
+     "id": "210:14289",
+     "name": "tagSecondary",
+     "at": "Card / Body / Tags",
+     "library": true
+    },
+    {
+     "id": "210:14424",
+     "name": "tagSecondary",
+     "at": "Card / Body / Tags",
+     "library": true
+    },
+    {
+     "id": "210:13344",
+     "name": "buttonPrimary",
+     "at": ".content/typescallinglab / stable=100% / Card",
+     "library": true
+    }
+   ]
   },
   {
    "id": "2120:48124",
@@ -4650,7 +4678,14 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": [
+    {
+     "id": "2:646",
+     "name": "variable",
+     "at": "table/row / Content / Frame 21"
+    }
+   ]
   },
   {
    "id": "2225:28241",
@@ -6024,7 +6059,14 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": [
+    {
+     "id": "2:646",
+     "name": "variable",
+     "at": "table/row / Content / Frame 21"
+    }
+   ]
   },
   {
    "id": "308:7820",
@@ -7684,7 +7726,8 @@
      }
     ]
    },
-   "cut": true
+   "cut": true,
+   "detaches": []
   },
   {
    "id": "1546:19883",
@@ -8384,7 +8427,8 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": []
   },
   {
    "id": "1820:21593",
@@ -9084,7 +9128,8 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": []
   },
   {
    "id": "1695:39826",
@@ -9850,7 +9895,8 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": []
   },
   {
    "id": "672:149542",
@@ -10147,7 +10193,8 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": []
   },
   {
    "id": "934:36296",
@@ -10229,7 +10276,8 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": []
   },
   {
    "id": "362:45664",
@@ -10477,7 +10525,27 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": [
+    {
+     "id": "210:14289",
+     "name": "tagSecondary",
+     "at": "Card / Body / Tags",
+     "library": true
+    },
+    {
+     "id": "210:14424",
+     "name": "tagSecondary",
+     "at": "Card / Body / Tags",
+     "library": true
+    },
+    {
+     "id": "210:13344",
+     "name": "buttonPrimary",
+     "at": ".content/typescallinglab / stable=100% / Card",
+     "library": true
+    }
+   ]
   },
   {
    "id": "166:31607",
@@ -10557,7 +10625,8 @@
       ]
      }
     ]
-   }
+   },
+   "detaches": []
   }
  ]
 }
