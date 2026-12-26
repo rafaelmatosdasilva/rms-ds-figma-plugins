@@ -1,0 +1,190 @@
+{
+  "_updated": "2026-12-26T12:31:58.353Z",
+  "_note": "When each component was made in Figma, and who saved the file when, from its version history (figma-created.mjs). Do not edit by hand.",
+  "since": "2026-04-11T13:05:28Z",
+  "components": {
+    "tooltipPopover": {
+      "id": "821:72473",
+      "at": "2026-06-08T15:34:49Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "tooltipButton": {
+      "id": "1810:27212",
+      "at": "2026-07-28T16:00:33Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "toast": {
+      "id": "836:101501",
+      "at": "2026-06-08T17:04:02Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "table/row": {
+      "id": "1:178",
+      "before": "2026-04-11T13:05:28Z"
+    },
+    "switch": {
+      "id": "2120:3385",
+      "at": "2026-08-15T19:16:17Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "swatch": {
+      "id": "31:38588",
+      "at": "2026-04-12T09:56:22Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "statusBar": {
+      "id": "789:38384",
+      "at": "2026-06-08T09:31:06Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "segmentedControlSegment": {
+      "id": "540:63413",
+      "at": "2026-05-24T10:38:58Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "segmentedControl": {
+      "id": "540:64924",
+      "at": "2026-05-24T10:38:58Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "radioButtonGroup": {
+      "id": "2223:36588",
+      "at": "2026-09-07T07:34:01Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "radioButton": {
+      "id": "711:18562",
+      "at": "2026-06-04T09:55:02Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "panel": {
+      "id": "2287:68241",
+      "at": "2026-09-13T07:43:11Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "overlay": {
+      "id": "166:31563",
+      "at": "2026-04-30T13:09:21Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "overflowList": {
+      "id": "789:35422",
+      "at": "2026-06-08T09:13:34Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "overflow": {
+      "id": "65:11757",
+      "at": "2026-04-19T09:26:24Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "node": {
+      "id": "544:74211",
+      "at": "2026-05-24T20:35:58Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "modal": {
+      "id": "672:141311",
+      "at": "2026-05-31T16:32:46Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "loader": {
+      "id": "68:52296",
+      "at": "2026-04-19T16:04:36Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "listItem": {
+      "id": "503:49751",
+      "at": "2026-05-17T11:37:14Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "input": {
+      "id": "1:5",
+      "before": "2026-04-11T13:05:28Z"
+    },
+    "highlightSelector": {
+      "id": "144:80986",
+      "at": "2026-04-29T07:09:37Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "highlight": {
+      "id": "146:82457",
+      "at": "2026-04-29T08:16:27Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "dividerSection": {
+      "id": "135:46577",
+      "at": "2026-04-28T15:57:31Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "dividerLine": {
+      "id": "1:102",
+      "before": "2026-04-11T13:05:28Z"
+    },
+    "checkBoxGroup": {
+      "id": "2064:29545",
+      "at": "2026-08-10T08:41:04Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "checkBox": {
+      "id": "1963:43561",
+      "at": "2026-08-05T14:07:29Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "card": {
+      "id": "2120:62601",
+      "at": "2026-08-15T19:16:17Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "buttonTertiary": {
+      "id": "1:78",
+      "before": "2026-04-11T13:05:28Z"
+    },
+    "buttonStepper": {
+      "id": "252:22089",
+      "at": "2026-05-03T10:57:24Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "buttonSecondary": {
+      "id": "1002:36578",
+      "at": "2026-06-13T21:42:55Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "buttonQuaternary": {
+      "id": "937:16191",
+      "at": "2026-06-10T13:53:23Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "buttonList": {
+      "id": "789:35349",
+      "at": "2026-06-08T09:13:34Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "badge": {
+      "id": "310:29494",
+      "at": "2026-05-10T13:11:19Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "actionBar": {
+      "id": "138:16657",
+      "at": "2026-04-28T20:27:57Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "emptyState": {
+      "id": "1431:21215",
+      "at": "2026-07-02T22:18:17Z",
+      "by": "Rafael Matos da Silva"
+    },
+    "buttonPrimary": {
+      "id": "1428:21123",
+      "at": "2026-07-02T22:18:17Z",
+      "by": "Rafael Matos da Silva"
+    }
+  },
+  "saves": [
+    {
+      "from": "2026-04-11T13:38:57Z",
+      "to": "2026-12-25T11:04:27Z",
+      "by": "Rafael Matos da Silva"
+    }
+  ]
+}
