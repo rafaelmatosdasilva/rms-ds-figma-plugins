@@ -1379,6 +1379,8 @@
     transition: background 0.3s ease-out, color 0.3s ease-out;   /* DS overflowList Default → Hover: Dissolve, 300ms, ease out */
   }
   .overflowList svg { flex-shrink: 0; }   /* DS Icon before the label (show-icon) */
+  /* Its focus ring drawn inside the row: the menu clips its content, and the row fills it side to side. */
+  .overflowList:focus-visible { outline-offset: calc(-1 * var(--general-thickness)); }
   .overflowList:hover {
     background: var(--overflowList-background-hover);
     color: var(--overflowList-label-hover);
