@@ -622,7 +622,8 @@
         "name": "Font Scaling Lab",
         "href": "https://github.com/rafaelmatosdasilva/rms-font-scaling-lab"
       }
-    ]
+    ],
+    "themes": "themes"
   },
   "pluginDirs": {
     "impact-atlas": "../rms-impact-atlas",
@@ -643,11 +644,5 @@
   "intentLayer": {
     "folder": "intent",
     "startPages": 40
-  },
-  "brands": {
-    "css": [
-      "demo-brands/Classic.css",
-      "demo-brands/Retro.css"
-    ]
   }
 }
